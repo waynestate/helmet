@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Waynestate\Helmet\Headers\SecurityHeaders;
 use Waynestate\Helmet\Platform\Presets;
+use Waynestate\Helmet\Ribbon\Ribbon;
 use Waynestate\Helmet\Support\Setting;
 
 /*
@@ -191,7 +192,24 @@ use Waynestate\Helmet\Support\Setting;
  |
  | "ribbon"      Whether the environment ribbon is injected into HTML
  |               responses in non-production environments. On by default.
-|
+ |
+ | "env_ribbon"  Force the environment ribbon on (true) or off (false)
+ |               regardless of the environment name. null (the default) lets
+ |               the environment name decide, so this is how a deploy shows
+ |               the ribbon even when APP_ENV is production, for example on
+ |               a pre-production host that runs as production. Set with the
+ |               HELMET_ENV_RIBBON env var: 1, true, on and yes force it on;
+ |               0, false, off and no force it off, case-insensitively; any
+ |               other value is treated as unset. It never overrides the
+ |               "ribbon" master switch, which still wins when it is off.
+ |
+ | "env_ribbon_label"
+ |               Text the environment ribbon shows instead of the
+ |               environment name. null (the default) keeps the name. The
+ |               data-environment attribute always carries the real name.
+ |               Set with the HELMET_ENV_RIBBON_LABEL env var. An empty
+ |               string means "not set".
+ |
 | "policy_path" The path to a CREED policy.json that the environment ribbon
 |               reads to show a version warning for the running PHP (and, in
 |               the Laravel adapter, the framework) version. null (the
@@ -437,6 +455,17 @@ $metricsSqlitePath = is_string($metricsSqlitePath) && $metricsSqlitePath !== '' 
 $policyPath = env('HELMET_POLICY_PATH');
 $policyPath = is_string($policyPath) && $policyPath !== '' ? $policyPath : null;
 
+// The environment ribbon force switch: null (the default) lets the
+// environment name decide, true forces the ribbon on, false forces it off.
+// Ribbon::force() owns the parse, so config, raw PHP and the tests share
+// one rule; a value it does not recognize comes back as null.
+$envRibbon = Ribbon::force(env('HELMET_ENV_RIBBON'));
+
+// The ribbon label: text shown instead of the environment name. An empty
+// string from env means "not set", so normalize it to null.
+$envRibbonLabel = env('HELMET_ENV_RIBBON_LABEL');
+$envRibbonLabel = is_string($envRibbonLabel) && $envRibbonLabel !== '' ? $envRibbonLabel : null;
+
 // The debug-in-production warning: on by default. A deploy that boots with
 // APP_DEBUG=true in production should show up in the logs.
 $warnDebug = (bool) env('HELMET_WARN_DEBUG', true);
@@ -525,6 +554,8 @@ return [
         'secure' => $sessionSecure,
     ],
     'ribbon' => (bool) env('HELMET_RIBBON', true),
+    'env_ribbon' => $envRibbon,
+    'env_ribbon_label' => $envRibbonLabel,
     'policy_path' => $policyPath,
     'dev_origin' => env('HELMET_DEV_ORIGIN'),
     'warn_debug' => $warnDebug,

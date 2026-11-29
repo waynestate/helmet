@@ -23,7 +23,12 @@ use Waynestate\Helmet\Ribbon\Ribbon;
  *  - when the environment is one of the non-production environments in
  *    Ribbon::ENVIRONMENTS (local, development, dev, testing, test, staging,
  *    stage, qa, uat, preprod, pre-prod, sandbox, in any case). It is never injected for production, prod, live, an
- *    empty environment or one it does not know.
+ *    empty environment or one it does not know, unless config('helmet.env_ribbon')
+ *    forces the ribbon on (true) or off (false); null (the default) keeps the
+ *    environment-name decision. When a label is set in
+ *    config('helmet.env_ribbon_label'), the ribbon shows it instead of the
+ *    environment name while the data-environment attribute keeps the real
+ *    name.
  *
  * The ribbon HTML is inserted right after the opening <body ...> tag. If the
  * content has no <body> tag, it is left unchanged. A ribbon error must never
@@ -51,7 +56,8 @@ final class InjectRibbon
             return;
         }
 
-        if (!$this->shouldShowForEnvironment()) {
+        $forced = $this->forced();
+        if (!$this->shouldShowForEnvironment($forced)) {
             return;
         }
 
@@ -65,10 +71,12 @@ final class InjectRibbon
         }
 
         $ribbon = new Ribbon(
-            (string) app()->environment(),
-            true,
-            $this->policyPath(),
-            $this->components(),
+            environment: (string) app()->environment(),
+            enabled: true,
+            policyPath: $this->policyPath(),
+            components: $this->components(),
+            forced: $forced,
+            label: $this->label(),
         );
         $ribbonHtml = $ribbon->html();
         if ($ribbonHtml === '') {
@@ -102,12 +110,37 @@ final class InjectRibbon
     }
 
     /**
-     * Whether the ribbon should be shown for the current environment. The
-     * list lives in Ribbon::ENVIRONMENTS, so raw PHP and Laravel agree.
+     * Whether the ribbon should be shown for the current environment,
+     * honoring the forced state: forced on shows it for every environment,
+     * forced off hides it for every environment, and no force (null) falls
+     * back to the environment name. The list lives in
+     * Ribbon::ENVIRONMENTS, so raw PHP and Laravel agree.
      */
-    private function shouldShowForEnvironment(): bool
+    private function shouldShowForEnvironment(?bool $forced): bool
     {
-        return Ribbon::showsFor((string) app()->environment());
+        return Ribbon::forcedShows($forced, (string) app()->environment());
+    }
+
+    /**
+     * The forced ribbon state from config('helmet.env_ribbon'): true forces
+     * the ribbon on, false forces it off, null lets the environment name
+     * decide.
+     */
+    private function forced(): ?bool
+    {
+        $forced = config('helmet.env_ribbon');
+
+        return is_bool($forced) ? $forced : null;
+    }
+
+    /**
+     * The configured ribbon label, or null for the environment name.
+     */
+    private function label(): ?string
+    {
+        $label = config('helmet.env_ribbon_label');
+
+        return is_string($label) && $label !== '' ? $label : null;
     }
 
     /**

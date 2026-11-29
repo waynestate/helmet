@@ -16,15 +16,21 @@ use Waynestate\Helmet\Policy\VersionWarning;
  *
  * The ribbon is meant to be injected near the top of the page so that a
  * developer or operator can see at a glance that they are not looking at
- * production. It shows only for the non-production environments in
- * ENVIRONMENTS (matched without regard to case or surrounding space), and
- * only when enabled. Production, prod, live, an empty name and any name it
- * does not know are all treated as production and get no ribbon, so a typo
- * in an environment name hides the ribbon instead of showing it on a live
- * site. Raw PHP (helmet_ribbon()) and Laravel (InjectRibbon) share this one
- * list.
+ * production. By default it shows only for the non-production environments
+ * in ENVIRONMENTS (matched without regard to case or surrounding space),
+ * and only when enabled. Production, prod, live, an empty name and any name
+ * it does not know are all treated as production and get no ribbon, so a
+ * typo in an environment name hides the ribbon instead of showing it on a
+ * live site; a forced state (see force()) overrides that decision in either
+ * direction. Raw PHP (helmet_ribbon()) and Laravel (InjectRibbon) share this
+ * one list.
  *
  * The environment name is escaped to prevent XSS.
+ *
+ * The ribbon can be forced on or off regardless of the environment name
+ * (for example from the HELMET_ENV_RIBBON setting, parsed with force()), and
+ * its visible text can be replaced by a label while the data-environment
+ * attribute keeps the real name.
  *
  * When a policy file is configured, the ribbon also shows a warning line for
  * each component version that is in its security-only phase or end of life,
@@ -56,6 +62,12 @@ final class Ribbon
      * @param DateTimeInterface|null $now The date to evaluate the policy
      *        against. Defaults to the current date; inject a fixed date in
      *        tests.
+     * @param bool|null $forced Force the ribbon on (true) or off (false)
+     *        regardless of the environment name; null (the default) lets the
+     *        name decide. Build it from a setting value with force().
+     * @param string|null $label Text the ribbon shows instead of the
+     *        environment name; null (the default) keeps the name. The
+     *        data-environment attribute always carries the real name.
      */
     public function __construct(
         private readonly string $environment,
@@ -63,17 +75,71 @@ final class Ribbon
         ?string $policyPath = null,
         private readonly array $components = [],
         ?DateTimeInterface $now = null,
+        private readonly ?bool $forced = null,
+        private readonly ?string $label = null,
     ) {
         $this->versionWarning = $this->buildVersionWarning($policyPath, $now);
     }
 
     /**
-     * Whether the ribbon should be shown: it is enabled and the environment
-     * is one of ENVIRONMENTS.
+     * Whether the ribbon should be shown: it is enabled, and either forced
+     * on, or not forced off and the environment is one of ENVIRONMENTS.
      */
     public function shouldShow(): bool
     {
-        return $this->enabled && self::showsFor($this->environment);
+        if (!$this->enabled) {
+            return false;
+        }
+
+        return self::forcedShows($this->forced, $this->environment);
+    }
+
+    /**
+     * Parse a forced-ribbon value, such as the HELMET_ENV_RIBBON environment
+     * variable, into the tri-state the ribbon understands.
+     *
+     * A boolean is taken as-is. A string is matched without regard to case or
+     * surrounding space: "1", "true", "on" and "yes" force the ribbon on;
+     * "0", "false", "off" and "no" force it off. Anything else (an empty
+     * string, a typo, a number that is not 1 or 0, null or a non-scalar) is
+     * treated as unset, which returns null and keeps the environment-name
+     * decision, so a bad value cannot hide or force the ribbon.
+     */
+    public static function force(mixed $value): ?bool
+    {
+        if (is_bool($value)) {
+            return $value;
+        }
+
+        if (!is_scalar($value)) {
+            return null;
+        }
+
+        return match (strtolower(trim((string) $value))) {
+            '1', 'true', 'on', 'yes' => true,
+            '0', 'false', 'off', 'no' => false,
+            default => null,
+        };
+    }
+
+    /**
+     * Whether the ribbon shows for an environment when a forced state is in
+     * play: forced on shows it for every environment, forced off hides it
+     * for every environment, and no force (null) falls back to the
+     * environment name (showsFor()). The caller still applies the master
+     * switch itself.
+     */
+    public static function forcedShows(?bool $forced, string $environment): bool
+    {
+        if ($forced === true) {
+            return true;
+        }
+
+        if ($forced === false) {
+            return false;
+        }
+
+        return self::showsFor($environment);
     }
 
     /**
@@ -97,8 +163,10 @@ final class Ribbon
     /**
      * The HTML for the ribbon, or an empty string if it should not be shown.
      *
-     * The environment name and any warning messages are escaped to prevent
-     * XSS.
+     * The visible text is the label when one is set, else the environment
+     * name; the data-environment attribute always carries the environment
+     * name. The name, the label and any warning messages are escaped to
+     * prevent XSS.
      */
     public function html(): string
     {
@@ -106,8 +174,9 @@ final class Ribbon
             return '';
         }
 
-        $label = htmlspecialchars($this->environment, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-        $html = '<div class="helmet-ribbon" data-environment="' . $label . '">' . $label;
+        $name = htmlspecialchars($this->environment, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $label = htmlspecialchars($this->label ?? $this->environment, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $html = '<div class="helmet-ribbon" data-environment="' . $name . '">' . $label;
 
         foreach ($this->warnings() as $warning) {
             $escaped = htmlspecialchars($warning, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');

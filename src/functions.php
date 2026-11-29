@@ -432,10 +432,19 @@ if (!function_exists('Waynestate\Helmet\helmet_ribbon')) {
      *
      * This is a convenience helper for raw PHP apps. The returned Ribbon can
      * be rendered with its html() method and injected near the top of the
-     * page. It renders only for the non-production environments in
-     * Ribbon::ENVIRONMENTS, the same list the Laravel adapter uses; for
+     * page. By default it renders only for the non-production environments
+     * in Ribbon::ENVIRONMENTS, the same list the Laravel adapter uses; for
      * production, an empty name or a name it does not know, html() returns
      * an empty string even when $enabled is true.
+     *
+     * $force overrides that environment-name decision: true renders the
+     * ribbon in every environment, false never does, null (the default)
+     * keeps the name decision. Build it from the HELMET_ENV_RIBBON
+     * environment variable with
+     * \Waynestate\Helmet\Ribbon\Ribbon::force(getenv('HELMET_ENV_RIBBON') ?:
+     * null), which owns the tri-state parse. $label replaces the visible
+     * text with your own; the data-environment attribute keeps the real
+     * name.
      *
      * When a policy path is given, the ribbon also shows a version warning
      * for the running PHP version (PHP_MAJOR_VERSION.PHP_MINOR_VERSION) from
@@ -444,17 +453,25 @@ if (!function_exists('Waynestate\Helmet\helmet_ribbon')) {
      *
      * @param string $environment The environment name (for example "STAGING").
      * @param bool $enabled Whether the ribbon may be shown at all (it still
-     *        never shows outside Ribbon::ENVIRONMENTS).
+     *        never shows outside Ribbon::ENVIRONMENTS unless $force is true).
      * @param string|null $policyPath The path to a CREED policy.json, or null
      *        for no version warnings.
+     * @param bool|null $force Force the ribbon on (true) or off (false)
+     *        regardless of the environment name; null keeps the name
+     *        decision. See Ribbon::force() for how a setting value becomes
+     *        this.
+     * @param string|null $label Text the ribbon shows instead of the
+     *        environment name; null keeps the name.
      */
-    function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null): \Waynestate\Helmet\Ribbon\Ribbon
+    function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null, ?bool $force = null, ?string $label = null): \Waynestate\Helmet\Ribbon\Ribbon
     {
         return new \Waynestate\Helmet\Ribbon\Ribbon(
-            $environment,
-            $enabled,
-            $policyPath,
-            [['php', PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION]],
+            environment: $environment,
+            enabled: $enabled,
+            policyPath: $policyPath,
+            components: [['php', PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION]],
+            forced: $force,
+            label: $label,
         );
     }
 }
