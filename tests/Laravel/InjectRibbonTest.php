@@ -132,6 +132,149 @@ final class InjectRibbonTest extends TestCase
         self::assertStringNotContainsString('helmet-ribbon-warning', $content);
     }
 
+    /**
+     * HELMET_ENV_RIBBON=1 forces the ribbon on even when APP_ENV is
+     * production: the pre-production case, where the host runs as
+     * production but the ribbon must prove it is not the live site. The
+     * value goes through the package config, like every other setting.
+     */
+    public function testForcedOnShowsTheRibbonInProduction(): void
+    {
+        $this->putEnv('HELMET_ENV_RIBBON', '1');
+
+        try {
+            $this->reloadPackageConfig();
+            $this->app->detectEnvironment(static fn() => 'production');
+            $this->defineHtmlRoute('/test', self::HTML);
+
+            $response = $this->get('/test');
+
+            self::assertStringContainsString(
+                '<div class="helmet-ribbon" data-environment="production">production</div>',
+                (string) $response->getContent(),
+            );
+        } finally {
+            $this->clearEnv('HELMET_ENV_RIBBON');
+        }
+    }
+
+    /**
+     * HELMET_ENV_RIBBON=off forces the ribbon off even when APP_ENV is a
+     * non-production name, so a deploy can hide it without touching the
+     * master switch.
+     */
+    public function testForcedOffHidesTheRibbonInLocal(): void
+    {
+        $this->putEnv('HELMET_ENV_RIBBON', 'off');
+
+        try {
+            $this->reloadPackageConfig();
+            $this->app->detectEnvironment(static fn() => 'local');
+            $this->defineHtmlRoute('/test', self::HTML);
+
+            $response = $this->get('/test');
+            $nonce = $this->nonceFromCsp((string) $response->headers->get('Content-Security-Policy'));
+
+            $expected = '<html><head><meta property="csp-nonce" nonce="' . $nonce . '"><title>t</title></head><body><p>hello</p></body></html>';
+            self::assertSame($expected, $response->getContent());
+        } finally {
+            $this->clearEnv('HELMET_ENV_RIBBON');
+        }
+    }
+
+    /**
+     * With the force setting unset, the environment name decides, exactly as
+     * today: local shows the ribbon, production does not.
+     */
+    public function testUnsetForceKeepsTheEnvironmentNameDecision(): void
+    {
+        $this->clearEnv('HELMET_ENV_RIBBON');
+        $this->clearEnv('HELMET_ENV_RIBBON_LABEL');
+        $this->reloadPackageConfig();
+
+        $this->app->detectEnvironment(static fn() => 'local');
+        $this->defineHtmlRoute('/local', self::HTML);
+        self::assertStringContainsString(
+            '<div class="helmet-ribbon" data-environment="local">local</div>',
+            (string) $this->get('/local')->getContent(),
+        );
+
+        $this->app->detectEnvironment(static fn() => 'production');
+        $this->defineHtmlRoute('/prod', self::HTML);
+        self::assertStringNotContainsString('helmet-ribbon', (string) $this->get('/prod')->getContent());
+    }
+
+    /**
+     * A value the ribbon does not recognize is treated as unset, so it
+     * cannot hide or force the ribbon: production stays hidden, local stays
+     * shown.
+     */
+    public function testBadForceValueIsTreatedAsUnset(): void
+    {
+        $this->putEnv('HELMET_ENV_RIBBON', 'maybe');
+
+        try {
+            $this->reloadPackageConfig();
+
+            $this->app->detectEnvironment(static fn() => 'production');
+            $this->defineHtmlRoute('/prod', self::HTML);
+            self::assertStringNotContainsString('helmet-ribbon', (string) $this->get('/prod')->getContent());
+
+            $this->app->detectEnvironment(static fn() => 'local');
+            $this->defineHtmlRoute('/local', self::HTML);
+            self::assertStringContainsString(
+                '<div class="helmet-ribbon" data-environment="local">local</div>',
+                (string) $this->get('/local')->getContent(),
+            );
+        } finally {
+            $this->clearEnv('HELMET_ENV_RIBBON');
+        }
+    }
+
+    /**
+     * HELMET_ENV_RIBBON_LABEL replaces the visible text while the
+     * data-environment attribute keeps the real name, so the page still says
+     * which environment it really is.
+     */
+    public function testLabelReplacesTheVisibleTextButNotDataEnvironment(): void
+    {
+        $this->putEnv('HELMET_ENV_RIBBON', 'true');
+        $this->putEnv('HELMET_ENV_RIBBON_LABEL', 'PRE-PROD');
+
+        try {
+            $this->reloadPackageConfig();
+            $this->app->detectEnvironment(static fn() => 'production');
+            $this->defineHtmlRoute('/test', self::HTML);
+
+            $response = $this->get('/test');
+
+            self::assertStringContainsString(
+                '<div class="helmet-ribbon" data-environment="production">PRE-PROD</div>',
+                (string) $response->getContent(),
+            );
+        } finally {
+            $this->clearEnv('HELMET_ENV_RIBBON');
+            $this->clearEnv('HELMET_ENV_RIBBON_LABEL');
+        }
+    }
+
+    /**
+     * The master switch still wins over the force: with helmet.ribbon off,
+     * even a forced-on ribbon stays hidden.
+     */
+    public function testMasterSwitchWinsOverForcedOn(): void
+    {
+        $this->app->detectEnvironment(static fn() => 'production');
+        config(['helmet.ribbon' => false, 'helmet.env_ribbon' => true]);
+        $this->defineHtmlRoute('/test', self::HTML);
+
+        $response = $this->get('/test');
+        $nonce = $this->nonceFromCsp((string) $response->headers->get('Content-Security-Policy'));
+
+        $expected = '<html><head><meta property="csp-nonce" nonce="' . $nonce . '"><title>t</title></head><body><p>hello</p></body></html>';
+        self::assertSame($expected, $response->getContent());
+    }
+
     public function testJsonResponseIsUnchanged(): void
     {
         $this->app->detectEnvironment(static fn() => 'local');

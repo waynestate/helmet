@@ -18,6 +18,8 @@ final class ConfigTest extends TestCase
         $this->clearEnv('HELMET_HSTS_MAX_AGE');
         $this->clearEnv('HELMET_HSTS_INCLUDE_SUBDOMAINS');
         $this->clearEnv('HELMET_RIBBON');
+        $this->clearEnv('HELMET_ENV_RIBBON');
+        $this->clearEnv('HELMET_ENV_RIBBON_LABEL');
         $this->clearEnv('HELMET_CSP_REPORT_URI');
         $this->clearEnv('HELMET_CSP_REPORT_ONLY');
         $this->clearEnv('HELMET_COOP');
@@ -223,6 +225,73 @@ final class ConfigTest extends TestCase
 
         self::assertSame(600, config('helmet.hsts'));
         self::assertFalse(config('helmet.ribbon'));
+    }
+
+    /**
+     * HELMET_ENV_RIBBON is a tri-state: 1/true/on/yes force the ribbon on,
+     * 0/false/off/no force it off, and unset or an unrecognized value leaves
+     * the environment name in charge (null).
+     */
+    public function testEnvRibbonEnvVarIsReadAsATriStateWithNullAsTheDefault(): void
+    {
+        self::assertNull(config('helmet.env_ribbon'));
+
+        $this->putEnv('HELMET_ENV_RIBBON', '1');
+        $this->reloadPackageConfig();
+        self::assertTrue(config('helmet.env_ribbon'));
+
+        $this->putEnv('HELMET_ENV_RIBBON', 'true');
+        $this->reloadPackageConfig();
+        self::assertTrue(config('helmet.env_ribbon'));
+
+        $this->putEnv('HELMET_ENV_RIBBON', 'on');
+        $this->reloadPackageConfig();
+        self::assertTrue(config('helmet.env_ribbon'));
+
+        $this->putEnv('HELMET_ENV_RIBBON', 'yes');
+        $this->reloadPackageConfig();
+        self::assertTrue(config('helmet.env_ribbon'));
+
+        $this->putEnv('HELMET_ENV_RIBBON', '0');
+        $this->reloadPackageConfig();
+        self::assertFalse(config('helmet.env_ribbon'));
+
+        $this->putEnv('HELMET_ENV_RIBBON', 'false');
+        $this->reloadPackageConfig();
+        self::assertFalse(config('helmet.env_ribbon'));
+
+        $this->putEnv('HELMET_ENV_RIBBON', 'off');
+        $this->reloadPackageConfig();
+        self::assertFalse(config('helmet.env_ribbon'));
+
+        $this->putEnv('HELMET_ENV_RIBBON', 'no');
+        $this->reloadPackageConfig();
+        self::assertFalse(config('helmet.env_ribbon'));
+
+        // A bad value is treated as unset, so it cannot hide or force the
+        // ribbon.
+        $this->putEnv('HELMET_ENV_RIBBON', 'maybe');
+        $this->reloadPackageConfig();
+        self::assertNull(config('helmet.env_ribbon'));
+
+        // An empty value means "not set", the same as unset.
+        $this->putEnv('HELMET_ENV_RIBBON', '');
+        $this->reloadPackageConfig();
+        self::assertNull(config('helmet.env_ribbon'));
+    }
+
+    public function testEnvRibbonLabelEnvVarIsReadWithNullAsTheDefault(): void
+    {
+        self::assertNull(config('helmet.env_ribbon_label'));
+
+        $this->putEnv('HELMET_ENV_RIBBON_LABEL', 'PRE-PROD');
+        $this->reloadPackageConfig();
+        self::assertSame('PRE-PROD', config('helmet.env_ribbon_label'));
+
+        // An empty value means "not set", the same as unset.
+        $this->putEnv('HELMET_ENV_RIBBON_LABEL', '');
+        $this->reloadPackageConfig();
+        self::assertNull(config('helmet.env_ribbon_label'));
     }
 
     public function testCspReportUriEnvVarIsReadWithNullAsTheDefault(): void

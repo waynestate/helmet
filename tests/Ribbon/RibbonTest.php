@@ -331,4 +331,146 @@ final class RibbonTest extends TestCase
             helmet_ribbon('staging', true, __DIR__ . '/does-not-exist.json')->html(),
         );
     }
+
+    /**
+     * The tri-state parser: 1, true, on and yes force the ribbon on; 0,
+     * false, off and no force it off; anything else is treated as unset so a
+     * bad value cannot hide or force the ribbon.
+     */
+    #[DataProvider('forceValues')]
+    public function testForceParsesSettingValues(?bool $expected, mixed $value): void
+    {
+        self::assertSame($expected, Ribbon::force($value));
+    }
+
+    /**
+     * @return iterable<string, array{?bool, mixed}>
+     */
+    public static function forceValues(): iterable
+    {
+        // Listed by hand, not derived from the parser, so a change to the
+        // accepted spellings fails here instead of passing quietly.
+        yield 'one' => [true, '1'];
+        yield 'true' => [true, 'true'];
+        yield 'on' => [true, 'on'];
+        yield 'yes' => [true, 'yes'];
+        yield 'zero' => [false, '0'];
+        yield 'false' => [false, 'false'];
+        yield 'off' => [false, 'off'];
+        yield 'no' => [false, 'no'];
+        yield 'case-insensitive' => [true, 'TRUE'];
+        yield 'surrounding-space' => [false, ' Off '];
+        yield 'boolean-passes-through' => [true, true];
+        yield 'boolean-false-passes-through' => [false, false];
+        yield 'unset-null' => [null, null];
+        yield 'empty-string' => [null, ''];
+        yield 'typo' => [null, 'truly'];
+        yield 'other-number' => [null, '2'];
+        yield 'array-is-unset' => [null, []];
+        yield 'object-is-unset' => [null, new \stdClass()];
+    }
+
+    /**
+     * Forced on shows the ribbon in production, where the environment name
+     * alone would never show it. This is the pre-production case: a host
+     * that runs APP_ENV=production but wants the ribbon to prove it is not
+     * the live site.
+     */
+    public function testForcedOnShowsTheRibbonInProduction(): void
+    {
+        $ribbon = new Ribbon(environment: 'production', forced: true);
+
+        self::assertTrue($ribbon->shouldShow());
+        self::assertSame(
+            '<div class="helmet-ribbon" data-environment="production">production</div>',
+            $ribbon->html(),
+        );
+    }
+
+    /**
+     * Forced off hides the ribbon in a non-production environment, so a
+     * deploy can silence it without touching the master switch.
+     */
+    public function testForcedOffHidesTheRibbonInStaging(): void
+    {
+        $ribbon = new Ribbon(environment: 'staging', forced: false);
+
+        self::assertFalse($ribbon->shouldShow());
+        self::assertSame('', $ribbon->html());
+    }
+
+    /**
+     * No force keeps today's behaviour exactly: staging shows, production
+     * does not.
+     */
+    public function testUnforcedKeepsTheEnvironmentNameDecision(): void
+    {
+        self::assertTrue((new Ribbon(environment: 'staging', forced: null))->shouldShow());
+        self::assertFalse((new Ribbon(environment: 'production', forced: null))->shouldShow());
+    }
+
+    /**
+     * The label replaces the visible text while the data-environment
+     * attribute keeps the real name, and the label is escaped like the name.
+     */
+    public function testLabelReplacesTheVisibleTextButNotDataEnvironment(): void
+    {
+        $ribbon = new Ribbon(environment: 'production', forced: true, label: 'PRE-PROD');
+
+        self::assertSame(
+            '<div class="helmet-ribbon" data-environment="production">PRE-PROD</div>',
+            $ribbon->html(),
+        );
+
+        $xss = new Ribbon(environment: 'staging', label: '<b>bold</b>');
+
+        self::assertSame(
+            '<div class="helmet-ribbon" data-environment="staging">&lt;b&gt;bold&lt;/b&gt;</div>',
+            $xss->html(),
+        );
+    }
+
+    /**
+     * The master switch still wins: a disabled ribbon stays hidden even when
+     * forced on.
+     */
+    public function testDisabledMasterSwitchWinsOverForcedOn(): void
+    {
+        $ribbon = new Ribbon(environment: 'production', enabled: false, forced: true);
+
+        self::assertFalse($ribbon->shouldShow());
+        self::assertSame('', $ribbon->html());
+    }
+
+    /**
+     * forcedShows() is the shared rule the raw PHP helper and the Laravel
+     * adapter both build on: forced on always, forced off never, no force
+     * falls back to the environment name.
+     */
+    public function testForcedShowsIsTheSharedRule(): void
+    {
+        self::assertTrue(Ribbon::forcedShows(true, 'production'));
+        self::assertTrue(Ribbon::forcedShows(true, ''));
+        self::assertFalse(Ribbon::forcedShows(false, 'staging'));
+        self::assertFalse(Ribbon::forcedShows(false, 'local'));
+        self::assertTrue(Ribbon::forcedShows(null, 'staging'));
+        self::assertFalse(Ribbon::forcedShows(null, 'production'));
+    }
+
+    /**
+     * The raw PHP helper takes the same force and label parameters and passes
+     * them through to the ribbon.
+     */
+    public function testHelperTakesForceAndLabelParameters(): void
+    {
+        self::assertSame(
+            '<div class="helmet-ribbon" data-environment="production">PRE-PROD</div>',
+            helmet_ribbon('production', true, null, true, 'PRE-PROD')->html(),
+        );
+        self::assertSame('', helmet_ribbon('staging', true, null, false)->html());
+        self::assertSame(
+            '<div class="helmet-ribbon" data-environment="staging">staging</div>',
+            helmet_ribbon('staging', true, null, null, null)->html(),
+        );
+    }
 }
