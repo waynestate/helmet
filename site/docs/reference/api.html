@@ -117,7 +117,7 @@
 </tr>
 <tr>
 <td><code>helmet_ribbon()</code></td>
-<td><code>function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null): \Waynestate\Helmet\Ribbon\Ribbon</code></td>
+<td><code>function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null, ?bool $force = null, ?string $label = null): \Waynestate\Helmet\Ribbon\Ribbon</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -146,11 +146,11 @@
 <tbody>
 <tr>
 <td><code>helmet_ribbon()</code></td>
-<td><code>function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null): Ribbon</code></td>
+<td><code>function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null, ?bool $force = null, ?string $label = null): Ribbon</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>A convenience helper for raw PHP apps: it creates a <code>Ribbon</code> for the given environment, which you render with its <code>html()</code> method and inject near the top of the page. When a policy path is given, the ribbon also shows a version warning for the running PHP version from CREED's policy.json; a missing, unreadable or invalid policy file produces no warning and never breaks the page.</p>
+<p>A convenience helper for raw PHP apps: it creates a <code>Ribbon</code> for the given environment, which you render with its <code>html()</code> method and inject near the top of the page. When a policy path is given, the ribbon also shows a version warning for the running PHP version from CREED's policy.json; a missing, unreadable or invalid policy file produces no warning and never breaks the page. <code>$force</code> overrides the environment-name decision (<code>true</code> renders in every environment, <code>false</code> never, <code>null</code> keeps the name decision; build it from the <code>HELMET_ENV_RIBBON</code> variable with <code>Ribbon::force()</code>), and <code>$label</code> replaces the visible text while the <code>data-environment</code> attribute keeps the real name.</p>
 <h2 id="advisor"><span class="docs-heading-tail"><span>Advisor</span><a class="docs-heading-link" aria-label="Link to this section" href="#advisor">#</a></span></h2>
 <h3 id="advisor-helmetmodule"><span class="docs-heading-tail"><code>Advisor\HelmetModule</code><a class="docs-heading-link" aria-label="Link to this section" href="#advisor-helmetmodule">#</a></span></h3>
 <p><code>final class HelmetModule implements Module</code> in <code>src/Advisor/HelmetModule.php</code>. HELMET's <a href="../guides/advisor.html">ADVISOR</a> module: two read-only tools, <code>helmet_headers</code> and <code>helmet_php_support</code>, that answer from HELMET's own code, in-process, about an app inside the project root. It loads only inside ADVISOR (<code>waynestate/advisor</code> is a suggestion, never a requirement) when the app's <code>modules.json</code> names it.</p>
@@ -660,7 +660,7 @@
 </tbody>
 </table></div>
 <h3 id="laravel-injectribbon"><span class="docs-heading-tail"><code>Laravel\InjectRibbon</code><a class="docs-heading-link" aria-label="Link to this section" href="#laravel-injectribbon">#</a></span></h3>
-<p><code>final class InjectRibbon</code> in <code>src/Laravel/InjectRibbon.php</code>. Injects the environment ribbon into HTML responses so a developer or operator can see at a glance that they are not looking at production. It is injected only when <code>config('helmet.ribbon')</code> is true, the response <code>Content-Type</code> is HTML, and the environment is one of the non-production ones (local, development, dev, testing, test, staging); it is never injected for production, prod, live, or an empty environment. The ribbon HTML goes right after the opening <code>&lt;body&gt;</code> tag, and a ribbon error never breaks the page.</p>
+<p><code>final class InjectRibbon</code> in <code>src/Laravel/InjectRibbon.php</code>. Injects the environment ribbon into HTML responses so a developer or operator can see at a glance that they are not looking at production. It is injected only when <code>config('helmet.ribbon')</code> is true, the response <code>Content-Type</code> is HTML, and the environment is one of the non-production ones (local, development, dev, testing, test, staging); it is never injected for production, prod, live, or an empty environment, unless <code>config('helmet.env_ribbon')</code> forces it on (<code>HELMET_ENV_RIBBON</code>). A forced-on ribbon shows the <code>HELMET_ENV_RIBBON_LABEL</code> text when set, with the real name kept in the <code>data-environment</code> attribute. The ribbon HTML goes right after the opening <code>&lt;body&gt;</code> tag, and a ribbon error never breaks the page.</p>
 <div class="docs-table" role="region" aria-label="Table" tabindex="0"><table>
 <thead>
 <tr>
@@ -1383,7 +1383,7 @@
 </table></div>
 <h2 id="ribbon"><span class="docs-heading-tail"><span>Ribbon</span><a class="docs-heading-link" aria-label="Link to this section" href="#ribbon">#</a></span></h2>
 <h3 id="ribbon-ribbon"><span class="docs-heading-tail"><code>Ribbon\Ribbon</code><a class="docs-heading-link" aria-label="Link to this section" href="#ribbon-ribbon">#</a></span></h3>
-<p><code>final class Ribbon</code> in <code>src/Ribbon/Ribbon.php</code>. An environment ribbon: a small visual indicator that shows which environment an app is running in (for example &quot;STAGING&quot; or &quot;DEVELOPMENT&quot;), meant to be injected near the top of the page so a developer or operator can see at a glance that they are not looking at production. It is disabled by default in production and enabled in every other environment. The environment name is escaped to prevent XSS. When a policy file is configured, the ribbon also shows a warning line for each component version that is in its security-only phase or end of life, from CREED's policy.json; a missing, unreadable or invalid policy file produces no warning and never breaks the page.</p>
+<p><code>final class Ribbon</code> in <code>src/Ribbon/Ribbon.php</code>. An environment ribbon: a small visual indicator that shows which environment an app is running in (for example &quot;STAGING&quot; or &quot;DEVELOPMENT&quot;), meant to be injected near the top of the page so a developer or operator can see at a glance that they are not looking at production. It is disabled by default in production and enabled in every other environment, unless <code>$forced</code> overrides that decision (<code>true</code> shows it everywhere, <code>false</code> hides it everywhere, <code>null</code> keeps the name decision), and <code>$label</code> replaces the visible text while the <code>data-environment</code> attribute keeps the real name. The environment name and the label are escaped to prevent XSS. When a policy file is configured, the ribbon also shows a warning line for each component version that is in its security-only phase or end of life, from CREED's policy.json; a missing, unreadable or invalid policy file produces no warning and never breaks the page.</p>
 <div class="docs-table" role="region" aria-label="Table" tabindex="0"><table>
 <thead>
 <tr>
@@ -1394,11 +1394,23 @@
 <tbody>
 <tr>
 <td><code>__construct()</code></td>
-<td><code>public function __construct(private readonly string $environment, private readonly bool $enabled = true, ?string $policyPath = null, private readonly array $components = [], ?DateTimeInterface $now = null)</code></td>
+<td><code>public function __construct(private readonly string $environment, private readonly bool $enabled = true, ?string $policyPath = null, private readonly array $components = [], ?DateTimeInterface $now = null, private readonly ?bool $forced = null, private readonly ?string $label = null)</code></td>
 </tr>
 <tr>
 <td><code>shouldShow()</code></td>
 <td><code>public function shouldShow(): bool</code></td>
+</tr>
+<tr>
+<td><code>force()</code></td>
+<td><code>public static function force(mixed $value): ?bool</code></td>
+</tr>
+<tr>
+<td><code>forcedShows()</code></td>
+<td><code>public static function forcedShows(?bool $forced, string $environment): bool</code></td>
+</tr>
+<tr>
+<td><code>showsFor()</code></td>
+<td><code>public static function showsFor(string $environment): bool</code></td>
 </tr>
 <tr>
 <td><code>environment()</code></td>
@@ -1410,6 +1422,7 @@
 </tr>
 </tbody>
 </table></div>
+<p><code>force()</code> owns the tri-state parse of the <code>HELMET_ENV_RIBBON</code> variable: <code>1</code>, <code>true</code>, <code>on</code> and <code>yes</code> become <code>true</code>, <code>0</code>, <code>false</code>, <code>off</code> and <code>no</code> become <code>false</code> (matched without regard to case or surrounding space), booleans pass through, and anything else becomes <code>null</code>, so a bad value is treated as unset. <code>forcedShows()</code> applies the result: forced on always shows, forced off never shows, and <code>null</code> falls back to <code>showsFor()</code>, the environment-name list.</p>
 <h2 id="session"><span class="docs-heading-tail"><span>Session</span><a class="docs-heading-link" aria-label="Link to this section" href="#session">#</a></span></h2>
 <h3 id="session-sessionhardening"><span class="docs-heading-tail"><code>Session\SessionHardening</code><a class="docs-heading-link" aria-label="Link to this section" href="#session-sessionhardening">#</a></span></h3>
 <p><code>final class SessionHardening</code> in <code>src/Session/SessionHardening.php</code>. Applies hardened session settings before the session starts: the secure cookie mode (<code>auto</code> or <code>always</code>, so in always mode the cookie is only sent over TLS), <code>cookie_lifetime</code> 0 (a browser-session cookie that ends when the browser closes), <code>cache_limiter</code> nocache (so pages cannot be cached and replayed with the session attached), <code>cookie_path</code> and <code>cookie_domain</code> of <code>/</code> and empty (so the cookie is host-only), and the name <code>__Host-WSUSESSID</code> on HTTPS or <code>WSUSESSID</code> on HTTP, but only while the name is still PHP's default <code>PHPSESSID</code> (an app-chosen name is left alone, because SESAME reads whatever <code>session_name()</code> returns). <code>session.sid_length</code> is deliberately not touched: it is deprecated as of PHP 8.4 and the platform image sets it to 26.</p>

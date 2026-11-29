@@ -601,7 +601,9 @@ The `/up` health route is Laravel's own: keep `health: '/up'` in
 | `HELMET_CSP_STYLE_SRC_ATTR` | `helmet.csp_style_src_attr` | `inline` | `inline` keeps `style-src-attr 'unsafe-inline'` for WayneUI's recipes, `report` adds a report-only probe with `style-src-attr 'none'`, `none` blocks inline style attributes. See [ADR-0001](https://github.com/waynestate/helmet/blob/HEAD/docs/adr/0001-style-src-attr.md). |
 | `HELMET_NO_STORE_ENABLED` | `helmet.no_store.enabled` | `false` | Set `true` to send `Cache-Control: no-store` on matching responses. |
 | `HELMET_NO_STORE_PATHS` | `helmet.no_store.paths` | none | Comma-separated path prefixes that carry no-store. Empty means every response. |
-| `HELMET_RIBBON` | `helmet.ribbon` | `true` | Set `false` to switch the ribbon off everywhere. |
+| `HELMET_RIBBON` | `helmet.ribbon` | `true` | Set `false` to switch the ribbon off everywhere. Wins over `HELMET_ENV_RIBBON`. |
+| `HELMET_ENV_RIBBON` | `helmet.env_ribbon` | none | Force the ribbon on or off regardless of the environment name: `1`, `true`, `on`, `yes` force it on, `0`, `false`, `off`, `no` force it off (case-insensitive), any other value is treated as unset. This is how a pre-production host that runs `APP_ENV=production` still shows the ribbon. |
+| `HELMET_ENV_RIBBON_LABEL` | `helmet.env_ribbon_label` | none | Text the ribbon shows instead of the environment name; the `data-environment` attribute keeps the real name. An empty value means "not set". |
 | `HELMET_POLICY_PATH` | `helmet.policy_path` | none | Path to a CREED `policy.json`. When set, the ribbon shows a version warning for the running PHP (and, in Laravel, the framework) version. A missing or invalid file shows no warning and never breaks the page. |
 | `HELMET_DEV_ORIGIN` | `helmet.dev_origin` | none | The Vite dev server origin, used in `local` only when the dev server is running. Must be `http` or `https` on `localhost`, `127.0.0.1` or `[::1]`. Overrides the hot file. |
 | `HELMET_CSP_REPORT_URI` | `helmet.csp_report_uri` | none | The URL browsers POST CSP violation reports to. Adds `report-uri` and `report-to` to the policy and a `Reporting-Endpoints` header. An absolute URL must be `https` with a host; a single-slash path relative to the page's origin is valid too. |
@@ -724,9 +726,21 @@ In `local`, `development`, `dev`, `testing`, `test`, `staging`, `stage`, `qa`,
 right after the opening `` tag of an HTML response, so nobody mistakes a
 test site for the real one. It never appears in `production` or an
 environment HELMET does not know, on JSON or other non-HTML responses, or on
-HTML with no ``. The package ships no
-stylesheet; style `.helmet-ribbon` in your own CSS. Even with
-`HELMET_RIBBON=true`, production never gets it, so there is no Aftertaste.
+HTML with no ``, unless `HELMET_ENV_RIBBON` forces it on (below). The
+package ships no stylesheet; style `.helmet-ribbon` in your own CSS.
+
+**Forcing and labeling.** By default the environment name decides. Set
+`HELMET_ENV_RIBBON` to override that decision: `1`, `true`, `on` and `yes`
+force the ribbon on in every environment, and `0`, `false`, `off` and `no`
+force it off everywhere, matched without regard to case or surrounding space.
+Any other value is treated as unset, so a typo cannot hide or force the
+ribbon. This is the pre-production case: a host that runs `APP_ENV=production`
+but wants the ribbon to prove it is not the live site sets
+`HELMET_ENV_RIBBON=1`. `HELMET_ENV_RIBBON_LABEL` replaces the visible text
+with your own while the `data-environment` attribute keeps the real name, so
+the page still says which environment it really is. The `HELMET_RIBBON` master
+switch still wins over both: with it off, even a forced-on ribbon stays
+hidden, so there is no Aftertaste.
 
 **Version warnings.** Point `HELMET_POLICY_PATH` at a CREED `policy.json` and
 the ribbon gains a warning line for each component version that is in its
@@ -737,20 +751,29 @@ or invalid file shows no warning and never breaks the page. Style
 `.helmet-ribbon-warning` in your own CSS.
 
 **Raw PHP.** `helmet_ribbon()` returns the same ribbon; print its `html()`
-right after your `` tag:
+right after your `` tag. Build the force value with
+`Ribbon::force()`, which owns the tri-state parse, so the raw PHP path follows
+the same rule as the Laravel adapter:
 
 ```php
+use Waynestate\Helmet\Ribbon\Ribbon;
 use function Waynestate\Helmet\helmet_ribbon;
 
-echo helmet_ribbon(getenv('APP_ENV') ?: 'production', true, getenv('HELMET_POLICY_PATH') ?: null)->html();
+echo helmet_ribbon(
+    getenv('APP_ENV') ?: 'production',
+    true,
+    getenv('HELMET_POLICY_PATH') ?: null,
+    Ribbon::force(getenv('HELMET_ENV_RIBBON') ?: null),
+    getenv('HELMET_ENV_RIBBON_LABEL') ?: null,
+)->html();
 ```
 
 The old `Waynestate\Helmet\Ribbon\helmet_ribbon` name still works for one release and raises a deprecation.
 
 Both paths read one list of non-production names (`Ribbon::ENVIRONMENTS`),
-matched in any case. Production, an empty name and any name HELMET does not
-know get an empty string, so a typo in `APP_ENV` hides the ribbon instead of
-showing it on the live site.
+matched in any case. Without a force, production, an empty name and any name
+HELMET does not know get an empty string, so a typo in `APP_ENV` hides the
+ribbon instead of showing it on the live site.
 
 ##### Raw PHP and Laravel agree
 
@@ -1811,6 +1834,9 @@ All notable changes to this project are documented in this file.
 
 ### Unreleased [#](https://helmet.apps.wayne.edu/docs/changelog.html#unreleased)
 
+#### Added [#](https://helmet.apps.wayne.edu/docs/changelog.html#added)
+
+- `HELMET_ENV_RIBBON` forces the environment ribbon on or off regardless of the environment name (`1`, `true`, `on`, `yes` force it on; `0`, `false`, `off`, `no` force it off, case-insensitive; any other value is treated as unset), and `HELMET_ENV_RIBBON_LABEL` replaces the visible text while the `data-environment` attribute keeps the real name. This is how a pre-production host that runs `APP_ENV=production` still shows the ribbon (D-133). The `HELMET_RIBBON` master switch still wins over both.
 - Security: symfony/routing 7.4.24, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755). Lock only; no code change.
 - Changed: CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in the a11y checker copy). A push runs the fast tier (composer ci, the audits, PROCTOR, secret detection, the WayneUI copies check); the full tier (PHP matrix and advisory PHP, browser a11y, the Vue fixture build and the browser-headers jobs) runs nightly, on tags and on manual runs. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.
 - Changed: `deploy/` requires PROCTOR `^0.18` (was `^0.16`, which does not allow 0.18); 0.18.0 adds the update notice, the fake-driver check and the app-env warning (D-133).
@@ -1925,7 +1951,7 @@ A minor release, backward compatible. HELMET now logs every proxy-header spoofin
 
 A patch release: no public function, option or header changes. It adds tests that hold the 1.0 promises (the CORP opt-in in a real browser, a bad config throwing before any header, BEST_PRACTICES citations), fixed CI cache keys, and docs and front-page fixes.
 
-#### Added [#](https://helmet.apps.wayne.edu/docs/changelog.html#added)
+#### Added [#](https://helmet.apps.wayne.edu/docs/changelog.html#added-1)
 
 - Added: a real-browser check (`tools/a11y/corp-check.mjs`) proves the `corp` opt-in: own assets load, another origin's embed is blocked (H13).
 - Added: a test keeps BEST_PRACTICES.md honest: one tag per practice, every Enforced practice names a test, and every test it names exists.
@@ -1948,7 +1974,7 @@ A patch release: no public function, option or header changes. It adds tests tha
 
 1.0 notes: from 1.0 HELMET follows semantic versioning, so a `^1.0` constraint gets no breaking change, with one default change announced here. Before you move from `^0.4`, know two things. An unknown quoted source in the CSP (a typo such as `'unsafe-inlined'` in the `csp` option or `HELMET_CSP`) now throws `\InvalidArgumentException` at boot, when the headers are built, instead of shipping a token the browser ignores, so boot the app once on a test host before you deploy. And `style_src_attr` stays `inline` by default: the policy still sends `style-src-attr 'unsafe-inline'` until WayneUI drops its inline `style` attributes. A later 1.x minor then moves the default to `none`; set `style_src_attr` to `inline` to keep today's header, or run `report` now to see what `none` would block. That plan is the decision recorded in [ADR-0001](https://github.com/waynestate/helmet/blob/main/docs/adr/0001-style-src-attr.md). Upgrade with `composer require waynestate/helmet:^1.0`.
 
-#### Added [#](https://helmet.apps.wayne.edu/docs/changelog.html#added-1)
+#### Added [#](https://helmet.apps.wayne.edu/docs/changelog.html#added-2)
 
 - Readiness (HELMET-7): a "send me traffic?" answer on its own path, `/ready`, apart from the liveness answer on `/up`, which is unchanged. `Health\Readiness` runs named checks and answers JSON, `no-store`, 200 while none failed and 503 once one did. HELMET's own checks report config sanity: `headers` (the header set builds and carries a CSP, in `enforce` or `report-only` mode), `trusted_proxies` (a count and a broad count, never an address; warns when empty or broad) and `debug_output` (warns when on). App checks join by name; one that throws fails, and its message goes to the log as `helmet.readiness_check_failed`, never the body. Raw PHP gains the `readiness` option to `helmet_boot()` (off by default, validated on every request) and `helmet_ready()` for a `public/ready.php`; PSR-15 gains the `ReadinessCheck` middleware; Laravel gains `Route::helmetReady()` (invokable check classes, so `route:cache` works; no throttle by default). New docs guide: "Readiness", with probe settings for Citadel, OpenShift, Coolify and Docker. An app that sets nothing behaves exactly as before.
 - Inline style attributes (HELMET-17, ADR-0001): a `style_src_attr` option (`helmet_boot()`, the last `SecurityHeadersMiddleware` argument, Laravel `csp_style_src_attr` / `HELMET_CSP_STYLE_SRC_ATTR`). `inline`, the default, sends exactly what earlier releases sent (`style-src-attr 'unsafe-inline'`, which WayneUI's recipes need). `report` keeps enforcing it and adds `Content-Security-Policy-Report-Only: style-src-attr 'none'` (plus the app's report destination), so the browser names each inline style attribute a strict policy would block. `none` sends `style-src-attr 'none'`. Both only replace HELMET's own allowance: an app that sets `style-src-attr` in `csp` keeps its value. An unknown mode throws at boot. The readiness report names the mode. New docs: "Inline style attributes" in the CSP guide, and the ADR under Decisions.
@@ -1973,7 +1999,7 @@ A patch release: no public function, option or header changes. It adds tests tha
 
 ### 0.4.0 (2026-11-07) [#](https://helmet.apps.wayne.edu/docs/changelog.html#0-4-0-2026-11-07)
 
-#### Added [#](https://helmet.apps.wayne.edu/docs/changelog.html#added-2)
+#### Added [#](https://helmet.apps.wayne.edu/docs/changelog.html#added-3)
 
 - ADVISOR module (`Waynestate\Helmet\Advisor\HelmetModule`): a coding agent that runs ADVISOR gains two read-only tools. `helmet_headers` returns the headers and CSP HELMET sends, built by `SecurityHeaders::build()`, each header and directive with its reason, plus how the app folder is wired to HELMET and the settings that change the answer. `helmet_php_support` reads the PHP constraint from the app's `composer.json` and reports the support status of its floor, and of every version it allows, from the CREED policy ADVISOR bundles, read with HELMET's own `JsonFilePolicySource` and `VersionStatus`. Both take one path inside the project, run in-process, write nothing and never read `.env`. `waynestate/advisor` is a dev dependency and a suggestion, never a requirement. New docs guide: "Your coding agent (ADVISOR)".
 - `Headers\HeaderReasons`: one reason per header and CSP directive, next to the policy; a test fails when one is added without a reason.
@@ -3455,7 +3481,9 @@ The `/up` health route is Laravel's own: keep `health: '/up'` in `withRouting()`
 | `HELMET_CSP_STYLE_SRC_ATTR` | `helmet.csp_style_src_attr` | `inline` | `inline` keeps `style-src-attr 'unsafe-inline'` for WayneUI's recipes, `report` adds a report-only probe with `style-src-attr 'none'`, `none` blocks inline style attributes. See [ADR-0001](https://helmet.apps.wayne.edu/docs/adr/0001-style-src-attr.html). |
 | `HELMET_NO_STORE_ENABLED` | `helmet.no_store.enabled` | `false` | Set `true` to send `Cache-Control: no-store` on matching responses. |
 | `HELMET_NO_STORE_PATHS` | `helmet.no_store.paths` | none | Comma-separated path prefixes that carry no-store. Empty means every response. |
-| `HELMET_RIBBON` | `helmet.ribbon` | `true` | Set `false` to switch the ribbon off everywhere. |
+| `HELMET_RIBBON` | `helmet.ribbon` | `true` | Set `false` to switch the ribbon off everywhere. Wins over `HELMET_ENV_RIBBON`. |
+| `HELMET_ENV_RIBBON` | `helmet.env_ribbon` | none | Force the ribbon on or off regardless of the environment name: `1`, `true`, `on`, `yes` force it on, `0`, `false`, `off`, `no` force it off (case-insensitive), any other value is treated as unset. This is how a pre-production host that runs `APP_ENV=production` still shows the ribbon. |
+| `HELMET_ENV_RIBBON_LABEL` | `helmet.env_ribbon_label` | none | Text the ribbon shows instead of the environment name; the `data-environment` attribute keeps the real name. An empty value means "not set". |
 | `HELMET_POLICY_PATH` | `helmet.policy_path` | none | Path to a CREED `policy.json`. When set, the ribbon shows a version warning for the running PHP (and, in Laravel, the framework) version. A missing or invalid file shows no warning and never breaks the page. |
 | `HELMET_DEV_ORIGIN` | `helmet.dev_origin` | none | The Vite dev server origin, used in `local` only when the dev server is running. Must be `http` or `https` on `localhost`, `127.0.0.1` or `[::1]`. Overrides the hot file. |
 | `HELMET_CSP_REPORT_URI` | `helmet.csp_report_uri` | none | The URL browsers POST CSP violation reports to. Adds `report-uri` and `report-to` to the policy and a `Reporting-Endpoints` header. An absolute URL must be `https` with a host; a single-slash path relative to the page's origin is valid too. |
@@ -3532,7 +3560,9 @@ The Vite dev server is allowed in the `local` environment only, and only when it
 
 ### The ribbon [#](https://helmet.apps.wayne.edu/docs/guides/usage-laravel.html#the-ribbon)
 
-In `local`, `development`, `dev`, `testing`, `test`, `staging`, `stage`, `qa`, `uat`, `preprod`, `pre-prod` and `sandbox`, `InjectRibbon` adds `<div class="helmet-ribbon" data-environment="staging">staging</div>` right after the opening `<body>` tag of an HTML response, so nobody mistakes a test site for the real one. The names match in any case. It never appears in `production` or an environment HELMET does not know (a typo counts as production), on JSON or other non-HTML responses, or on HTML with no `<body>`. The package ships no stylesheet; style `.helmet-ribbon` in your own CSS. Even with `HELMET_RIBBON=true`, production never gets it, so there is no Aftertaste.
+In `local`, `development`, `dev`, `testing`, `test`, `staging`, `stage`, `qa`, `uat`, `preprod`, `pre-prod` and `sandbox`, `InjectRibbon` adds `<div class="helmet-ribbon" data-environment="staging">staging</div>` right after the opening `<body>` tag of an HTML response, so nobody mistakes a test site for the real one. The names match in any case. It never appears in `production` or an environment HELMET does not know (a typo counts as production), on JSON or other non-HTML responses, or on HTML with no `<body>`, unless `HELMET_ENV_RIBBON` forces it on. The package ships no stylesheet; style `.helmet-ribbon` in your own CSS.
+
+**Forcing and labeling.** By default the environment name decides. Set `HELMET_ENV_RIBBON` to override that decision: `1`, `true`, `on` and `yes` force the ribbon on in every environment, and `0`, `false`, `off` and `no` force it off everywhere, matched without regard to case or surrounding space. Any other value is treated as unset, so a typo cannot hide or force the ribbon. This is the pre-production case: a host that runs `APP_ENV=production` but wants the ribbon to prove it is not the live site sets `HELMET_ENV_RIBBON=1`. `HELMET_ENV_RIBBON_LABEL` replaces the visible text with your own while the `data-environment` attribute keeps the real name, so the page still says which environment it really is. The `HELMET_RIBBON` master switch still wins over both: with it off, even a forced-on ribbon stays hidden, so there is no Aftertaste.
 
 **Version warnings.** Point `HELMET_POLICY_PATH` at a CREED `policy.json` and the ribbon gains a warning line for each component version that is in its security-only phase or end of life. The raw PHP path checks the running PHP version; the Laravel adapter also checks the framework's major version. With no policy path there is no warning and no file read, and a missing, unreadable or invalid file shows no warning and never breaks the page. Style `.helmet-ribbon-warning` in your own CSS.
 
@@ -3932,6 +3962,21 @@ The old `Waynestate\Helmet\Ribbon\helmet_ribbon` name still works for one releas
 
 It renders only for `local`, `development`, `dev`, `testing`, `test`, `staging`, `stage`, `qa`, `uat`, `preprod`, `pre-prod` and `sandbox`, in any case: the same list as Laravel (`Ribbon::ENVIRONMENTS`). Production, an empty name and any name it does not know get an empty string even when the second argument is `true`, so a typo in `APP_ENV` hides the ribbon rather than showing it on the live site. The third argument, a path to a CREED `policy.json`, adds a warning line when the running PHP version is in its security-only phase or end of life; a missing or broken file adds nothing and never breaks the page.
 
+**Forcing and labeling.** The fourth and fifth arguments override that decision, the same way `HELMET_ENV_RIBBON` and `HELMET_ENV_RIBBON_LABEL` do in the Laravel adapter. Build the force value with `Ribbon::force()`: `1`, `true`, `on` and `yes` force the ribbon on in every environment, `0`, `false`, `off` and `no` force it off everywhere, and any other value is treated as unset, so a typo cannot hide or force the ribbon. The label replaces the visible text while the `data-environment` attribute keeps the real name. The raw PHP path reads no environment itself, so the app passes the values:
+
+```php
+use Waynestate\Helmet\Ribbon\Ribbon;
+use function Waynestate\Helmet\helmet_ribbon;
+
+echo helmet_ribbon(
+    getenv('APP_ENV') ?: 'production',
+    true,
+    getenv('HELMET_POLICY_PATH') ?: null,
+    Ribbon::force(getenv('HELMET_ENV_RIBBON') ?: null),
+    getenv('HELMET_ENV_RIBBON_LABEL') ?: null,
+)->html();
+```
+
 ### Related [#](https://helmet.apps.wayne.edu/docs/guides/usage-raw-php.html#related)
 
 - [Quick start](https://helmet.apps.wayne.edu/docs/guides/quick-start.html)
@@ -4137,7 +4182,7 @@ File `src/functions.php`, namespace `Waynestate\Helmet`:
 | `helmet_metrics_env()` | `function helmet_metrics_env(): array` |
 | `helmet_metrics_requests()` | `function helmet_metrics_requests(array $config): ?RequestMetrics` |
 | `helmet_metrics_track()` | `function helmet_metrics_track(array $config): RequestTimer` |
-| `helmet_ribbon()` | `function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null): \Waynestate\Helmet\Ribbon\Ribbon` |
+| `helmet_ribbon()` | `function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null, ?bool $force = null, ?string $label = null): \Waynestate\Helmet\Ribbon\Ribbon` |
 
 What each one returns, from the docblocks:
 
@@ -4157,9 +4202,9 @@ File `src/Ribbon/functions.php`, namespace `Waynestate\Helmet\Ribbon`, deprecate
 
 | Function | Signature |
 | --- | --- |
-| `helmet_ribbon()` | `function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null): Ribbon` |
+| `helmet_ribbon()` | `function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null, ?bool $force = null, ?string $label = null): Ribbon` |
 
-A convenience helper for raw PHP apps: it creates a `Ribbon` for the given environment, which you render with its `html()` method and inject near the top of the page. When a policy path is given, the ribbon also shows a version warning for the running PHP version from CREED's policy.json; a missing, unreadable or invalid policy file produces no warning and never breaks the page.
+A convenience helper for raw PHP apps: it creates a `Ribbon` for the given environment, which you render with its `html()` method and inject near the top of the page. When a policy path is given, the ribbon also shows a version warning for the running PHP version from CREED's policy.json; a missing, unreadable or invalid policy file produces no warning and never breaks the page. `$force` overrides the environment-name decision (`true` renders in every environment, `false` never, `null` keeps the name decision; build it from the `HELMET_ENV_RIBBON` variable with `Ribbon::force()`), and `$label` replaces the visible text while the `data-environment` attribute keeps the real name.
 
 ### Advisor [#](https://helmet.apps.wayne.edu/docs/reference/api.html#advisor)
 
@@ -4372,7 +4417,7 @@ The Laravel adapter. The service provider wires the config into the app; the fou
 
 #### `Laravel\InjectRibbon` [#](https://helmet.apps.wayne.edu/docs/reference/api.html#laravel-injectribbon)
 
-`final class InjectRibbon` in `src/Laravel/InjectRibbon.php`. Injects the environment ribbon into HTML responses so a developer or operator can see at a glance that they are not looking at production. It is injected only when `config('helmet.ribbon')` is true, the response `Content-Type` is HTML, and the environment is one of the non-production ones (local, development, dev, testing, test, staging); it is never injected for production, prod, live, or an empty environment. The ribbon HTML goes right after the opening `<body>` tag, and a ribbon error never breaks the page.
+`final class InjectRibbon` in `src/Laravel/InjectRibbon.php`. Injects the environment ribbon into HTML responses so a developer or operator can see at a glance that they are not looking at production. It is injected only when `config('helmet.ribbon')` is true, the response `Content-Type` is HTML, and the environment is one of the non-production ones (local, development, dev, testing, test, staging); it is never injected for production, prod, live, or an empty environment, unless `config('helmet.env_ribbon')` forces it on (`HELMET_ENV_RIBBON`). A forced-on ribbon shows the `HELMET_ENV_RIBBON_LABEL` text when set, with the real name kept in the `data-environment` attribute. The ribbon HTML goes right after the opening `<body>` tag, and a ribbon error never breaks the page.
 
 | Member | Signature |
 | --- | --- |
@@ -4680,14 +4725,19 @@ The PHP support metrics come from a bound `PolicySource`, else from `helmet.poli
 
 #### `Ribbon\Ribbon` [#](https://helmet.apps.wayne.edu/docs/reference/api.html#ribbon-ribbon)
 
-`final class Ribbon` in `src/Ribbon/Ribbon.php`. An environment ribbon: a small visual indicator that shows which environment an app is running in (for example "STAGING" or "DEVELOPMENT"), meant to be injected near the top of the page so a developer or operator can see at a glance that they are not looking at production. It is disabled by default in production and enabled in every other environment. The environment name is escaped to prevent XSS. When a policy file is configured, the ribbon also shows a warning line for each component version that is in its security-only phase or end of life, from CREED's policy.json; a missing, unreadable or invalid policy file produces no warning and never breaks the page.
+`final class Ribbon` in `src/Ribbon/Ribbon.php`. An environment ribbon: a small visual indicator that shows which environment an app is running in (for example "STAGING" or "DEVELOPMENT"), meant to be injected near the top of the page so a developer or operator can see at a glance that they are not looking at production. It is disabled by default in production and enabled in every other environment, unless `$forced` overrides that decision (`true` shows it everywhere, `false` hides it everywhere, `null` keeps the name decision), and `$label` replaces the visible text while the `data-environment` attribute keeps the real name. The environment name and the label are escaped to prevent XSS. When a policy file is configured, the ribbon also shows a warning line for each component version that is in its security-only phase or end of life, from CREED's policy.json; a missing, unreadable or invalid policy file produces no warning and never breaks the page.
 
 | Member | Signature |
 | --- | --- |
-| `__construct()` | `public function __construct(private readonly string $environment, private readonly bool $enabled = true, ?string $policyPath = null, private readonly array $components = [], ?DateTimeInterface $now = null)` |
+| `__construct()` | `public function __construct(private readonly string $environment, private readonly bool $enabled = true, ?string $policyPath = null, private readonly array $components = [], ?DateTimeInterface $now = null, private readonly ?bool $forced = null, private readonly ?string $label = null)` |
 | `shouldShow()` | `public function shouldShow(): bool` |
+| `force()` | `public static function force(mixed $value): ?bool` |
+| `forcedShows()` | `public static function forcedShows(?bool $forced, string $environment): bool` |
+| `showsFor()` | `public static function showsFor(string $environment): bool` |
 | `environment()` | `public function environment(): string` |
 | `html()` | `public function html(): string` |
+
+`force()` owns the tri-state parse of the `HELMET_ENV_RIBBON` variable: `1`, `true`, `on` and `yes` become `true`, `0`, `false`, `off` and `no` become `false` (matched without regard to case or surrounding space), booleans pass through, and anything else becomes `null`, so a bad value is treated as unset. `forcedShows()` applies the result: forced on always shows, forced off never shows, and `null` falls back to `showsFor()`, the environment-name list.
 
 ### Session [#](https://helmet.apps.wayne.edu/docs/reference/api.html#session)
 
@@ -4760,7 +4810,9 @@ Every value above lands in the `helmet` config repo, and every other part of the
 | `no_store.paths` | Path prefixes that carry `no-store`; empty means every response. Filled from `HELMET_NO_STORE_PATHS` (comma-separated). |
 | `session` | The session cookie settings, in the shape of `helmet_boot()`'s `session` option. The Laravel adapter reads it at boot and maps it onto Laravel's own session config. `helmet_boot()` reads no environment and takes only what it is passed. |
 | `session.secure` | The session cookie Secure flag: `auto` (the default) follows the request's HTTPS detection from the trusted-proxy list, `always` forces it for apps whose TLS terminates in front of the app. In Laravel, `always` sets `session.secure` to `true` and `auto` leaves it unset, so Laravel marks the cookie `Secure` on HTTPS requests; an app that set `session.secure` itself keeps its value. Set with `HELMET_SESSION_SECURE`; an invalid value throws when the config loads. |
-| `ribbon` | Whether the environment ribbon is injected into HTML responses in non-production environments. Set with `HELMET_RIBBON`. |
+| `ribbon` | Whether the environment ribbon is injected into HTML responses in non-production environments. Set with `HELMET_RIBBON`. Wins over `env_ribbon`. |
+| `env_ribbon` | Force the environment ribbon on (`true`) or off (`false`) regardless of the environment name; `null` (the default) lets the environment name decide. Parsed from `HELMET_ENV_RIBBON` by `Ribbon::force()`: `1`, `true`, `on` and `yes` force it on, `0`, `false`, `off` and `no` force it off, case-insensitively, and any other value is treated as unset. It never overrides the `ribbon` master switch. |
+| `env_ribbon_label` | Text the environment ribbon shows instead of the environment name; `null` (the default) keeps the name. The `data-environment` attribute always carries the real name. Set with `HELMET_ENV_RIBBON_LABEL`; an empty value means not set. |
 | `policy_path` | The path to a CREED `policy.json` the ribbon reads for version warnings; null means no warning and no file read. Set with `HELMET_POLICY_PATH`. |
 | `dev_origin` | The Vite dev server origin, used in `local` only while the dev server is running; it overrides the hot file. Set with `HELMET_DEV_ORIGIN`. |
 | `warn_debug` | Whether the Laravel adapter writes the `helmet.debug_enabled_in_production` warning when the app boots with debug enabled in production. Set with `HELMET_WARN_DEBUG`. |
@@ -4808,6 +4860,8 @@ Laravel reads the preset from `HELMET_PRESET` (Playbook supplies it when the env
 | HELMET_CSRF_EXCEPT | Comma-separated path patterns that skip the guard: an exact path, a prefix ending in \*, or \* for every path. | none | config/helmet.php |
 | HELMET_CSRF_TRUSTED_ORIGINS | Comma-separated origins allowed to make state-changing requests when the Origin fallback is used. | none | config/helmet.php |
 | HELMET_DEV_ORIGIN | Vite dev server origin, used in local only while the dev server is running; must be http or https on localhost, 127.0.0.1 or \[::1\]. Overrides the hot file. | none | config/helmet.php |
+| HELMET_ENV_RIBBON | Force the environment ribbon on or off regardless of the environment name: 1, true, on and yes force it on, 0, false, off and no force it off, case-insensitive; any other value is treated as unset. The HELMET_RIBBON master switch still wins. | none | config/helmet.php |
+| HELMET_ENV_RIBBON_LABEL | Text the environment ribbon shows instead of the environment name; the data-environment attribute keeps the real name. An empty value means not set. | none | config/helmet.php |
 | HELMET_ERROR_PAGES | true makes the Laravel adapter answer a 4xx HTTP exception with HELMET's fixed client-error page; JSON clients, validation, authentication redirects and 5xx stay with Laravel. | false | config/helmet.php |
 | HELMET_HSTS_INCLUDE_SUBDOMAINS | false omits the HSTS includeSubDomains directive. | true | config/helmet.php |
 | HELMET_HSTS_MAX_AGE | HSTS max-age in seconds, sent on HTTPS only; must not be negative. | 31536000 | config/helmet.php |

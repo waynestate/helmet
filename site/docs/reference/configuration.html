@@ -143,7 +143,15 @@
 </tr>
 <tr>
 <td><code>ribbon</code></td>
-<td>Whether the environment ribbon is injected into HTML responses in non-production environments. Set with <code>HELMET_RIBBON</code>.</td>
+<td>Whether the environment ribbon is injected into HTML responses in non-production environments. Set with <code>HELMET_RIBBON</code>. Wins over <code>env_ribbon</code>.</td>
+</tr>
+<tr>
+<td><code>env_ribbon</code></td>
+<td>Force the environment ribbon on (<code>true</code>) or off (<code>false</code>) regardless of the environment name; <code>null</code> (the default) lets the environment name decide. Parsed from <code>HELMET_ENV_RIBBON</code> by <code>Ribbon::force()</code>: <code>1</code>, <code>true</code>, <code>on</code> and <code>yes</code> force it on, <code>0</code>, <code>false</code>, <code>off</code> and <code>no</code> force it off, case-insensitively, and any other value is treated as unset. It never overrides the <code>ribbon</code> master switch.</td>
+</tr>
+<tr>
+<td><code>env_ribbon_label</code></td>
+<td>Text the environment ribbon shows instead of the environment name; <code>null</code> (the default) keeps the name. The <code>data-environment</code> attribute always carries the real name. Set with <code>HELMET_ENV_RIBBON_LABEL</code>; an empty value means not set.</td>
 </tr>
 <tr>
 <td><code>policy_path</code></td>
@@ -329,6 +337,18 @@
 <tr>
 <td>HELMET_DEV_ORIGIN</td>
 <td>Vite dev server origin, used in local only while the dev server is running; must be http or https on localhost, 127.0.0.1 or [::1]. Overrides the hot file.</td>
+<td>none</td>
+<td>config/helmet.php</td>
+</tr>
+<tr>
+<td>HELMET_ENV_RIBBON</td>
+<td>Force the environment ribbon on or off regardless of the environment name: 1, true, on and yes force it on, 0, false, off and no force it off, case-insensitive; any other value is treated as unset. The HELMET_RIBBON master switch still wins.</td>
+<td>none</td>
+<td>config/helmet.php</td>
+</tr>
+<tr>
+<td>HELMET_ENV_RIBBON_LABEL</td>
+<td>Text the environment ribbon shows instead of the environment name; the data-environment attribute keeps the real name. An empty value means not set.</td>
 <td>none</td>
 <td>config/helmet.php</td>
 </tr>

@@ -222,6 +222,18 @@ echo helmet_ribbon(getenv('APP_ENV') ?: 'production', true, getenv('HELMET_POLIC
 </code></pre>
 <p>The old <code>Waynestate\Helmet\Ribbon\helmet_ribbon</code> name still works for one release and raises a deprecation.</p>
 <p>It renders only for <code>local</code>, <code>development</code>, <code>dev</code>, <code>testing</code>, <code>test</code>, <code>staging</code>, <code>stage</code>, <code>qa</code>, <code>uat</code>, <code>preprod</code>, <code>pre-prod</code> and <code>sandbox</code>, in any case: the same list as Laravel (<code>Ribbon::ENVIRONMENTS</code>). Production, an empty name and any name it does not know get an empty string even when the second argument is <code>true</code>, so a typo in <code>APP_ENV</code> hides the ribbon rather than showing it on the live site. The third argument, a path to a CREED <code>policy.json</code>, adds a warning line when the running PHP version is in its security-only phase or end of life; a missing or broken file adds nothing and never breaks the page.</p>
+<p><strong>Forcing and labeling.</strong> The fourth and fifth arguments override that decision, the same way <code>HELMET_ENV_RIBBON</code> and <code>HELMET_ENV_RIBBON_LABEL</code> do in the Laravel adapter. Build the force value with <code>Ribbon::force()</code>: <code>1</code>, <code>true</code>, <code>on</code> and <code>yes</code> force the ribbon on in every environment, <code>0</code>, <code>false</code>, <code>off</code> and <code>no</code> force it off everywhere, and any other value is treated as unset, so a typo cannot hide or force the ribbon. The label replaces the visible text while the <code>data-environment</code> attribute keeps the real name. The raw PHP path reads no environment itself, so the app passes the values:</p>
+<pre tabindex="0"><code class="language-php">use Waynestate\Helmet\Ribbon\Ribbon;
+use function Waynestate\Helmet\helmet_ribbon;
+
+echo helmet_ribbon(
+    getenv('APP_ENV') ?: 'production',
+    true,
+    getenv('HELMET_POLICY_PATH') ?: null,
+    Ribbon::force(getenv('HELMET_ENV_RIBBON') ?: null),
+    getenv('HELMET_ENV_RIBBON_LABEL') ?: null,
+)-&gt;html();
+</code></pre>
 <h2 id="related"><span class="docs-heading-tail"><span>Related</span><a class="docs-heading-link" aria-label="Link to this section" href="#related">#</a></span></h2>
 <ul>
 <li><a href="quick-start.html">Quick start</a></li>

@@ -32,7 +32,7 @@ File `src/functions.php`, namespace `Waynestate\Helmet`:
 | `helmet_metrics_env()` | `function helmet_metrics_env(): array` |
 | `helmet_metrics_requests()` | `function helmet_metrics_requests(array $config): ?RequestMetrics` |
 | `helmet_metrics_track()` | `function helmet_metrics_track(array $config): RequestTimer` |
-| `helmet_ribbon()` | `function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null): \Waynestate\Helmet\Ribbon\Ribbon` |
+| `helmet_ribbon()` | `function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null, ?bool $force = null, ?string $label = null): \Waynestate\Helmet\Ribbon\Ribbon` |
 
 What each one returns, from the docblocks:
 
@@ -52,9 +52,9 @@ File `src/Ribbon/functions.php`, namespace `Waynestate\Helmet\Ribbon`, deprecate
 
 | Function | Signature |
 | --- | --- |
-| `helmet_ribbon()` | `function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null): Ribbon` |
+| `helmet_ribbon()` | `function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null, ?bool $force = null, ?string $label = null): Ribbon` |
 
-A convenience helper for raw PHP apps: it creates a `Ribbon` for the given environment, which you render with its `html()` method and inject near the top of the page. When a policy path is given, the ribbon also shows a version warning for the running PHP version from CREED's policy.json; a missing, unreadable or invalid policy file produces no warning and never breaks the page.
+A convenience helper for raw PHP apps: it creates a `Ribbon` for the given environment, which you render with its `html()` method and inject near the top of the page. When a policy path is given, the ribbon also shows a version warning for the running PHP version from CREED's policy.json; a missing, unreadable or invalid policy file produces no warning and never breaks the page. `$force` overrides the environment-name decision (`true` renders in every environment, `false` never, `null` keeps the name decision; build it from the `HELMET_ENV_RIBBON` variable with `Ribbon::force()`), and `$label` replaces the visible text while the `data-environment` attribute keeps the real name.
 
 ## Advisor [#](https://helmet.apps.wayne.edu/docs/reference/api.html#advisor)
 
@@ -267,7 +267,7 @@ The Laravel adapter. The service provider wires the config into the app; the fou
 
 ### `Laravel\InjectRibbon` [#](https://helmet.apps.wayne.edu/docs/reference/api.html#laravel-injectribbon)
 
-`final class InjectRibbon` in `src/Laravel/InjectRibbon.php`. Injects the environment ribbon into HTML responses so a developer or operator can see at a glance that they are not looking at production. It is injected only when `config('helmet.ribbon')` is true, the response `Content-Type` is HTML, and the environment is one of the non-production ones (local, development, dev, testing, test, staging); it is never injected for production, prod, live, or an empty environment. The ribbon HTML goes right after the opening `<body>` tag, and a ribbon error never breaks the page.
+`final class InjectRibbon` in `src/Laravel/InjectRibbon.php`. Injects the environment ribbon into HTML responses so a developer or operator can see at a glance that they are not looking at production. It is injected only when `config('helmet.ribbon')` is true, the response `Content-Type` is HTML, and the environment is one of the non-production ones (local, development, dev, testing, test, staging); it is never injected for production, prod, live, or an empty environment, unless `config('helmet.env_ribbon')` forces it on (`HELMET_ENV_RIBBON`). A forced-on ribbon shows the `HELMET_ENV_RIBBON_LABEL` text when set, with the real name kept in the `data-environment` attribute. The ribbon HTML goes right after the opening `<body>` tag, and a ribbon error never breaks the page.
 
 | Member | Signature |
 | --- | --- |
@@ -575,14 +575,19 @@ The PHP support metrics come from a bound `PolicySource`, else from `helmet.poli
 
 ### `Ribbon\Ribbon` [#](https://helmet.apps.wayne.edu/docs/reference/api.html#ribbon-ribbon)
 
-`final class Ribbon` in `src/Ribbon/Ribbon.php`. An environment ribbon: a small visual indicator that shows which environment an app is running in (for example "STAGING" or "DEVELOPMENT"), meant to be injected near the top of the page so a developer or operator can see at a glance that they are not looking at production. It is disabled by default in production and enabled in every other environment. The environment name is escaped to prevent XSS. When a policy file is configured, the ribbon also shows a warning line for each component version that is in its security-only phase or end of life, from CREED's policy.json; a missing, unreadable or invalid policy file produces no warning and never breaks the page.
+`final class Ribbon` in `src/Ribbon/Ribbon.php`. An environment ribbon: a small visual indicator that shows which environment an app is running in (for example "STAGING" or "DEVELOPMENT"), meant to be injected near the top of the page so a developer or operator can see at a glance that they are not looking at production. It is disabled by default in production and enabled in every other environment, unless `$forced` overrides that decision (`true` shows it everywhere, `false` hides it everywhere, `null` keeps the name decision), and `$label` replaces the visible text while the `data-environment` attribute keeps the real name. The environment name and the label are escaped to prevent XSS. When a policy file is configured, the ribbon also shows a warning line for each component version that is in its security-only phase or end of life, from CREED's policy.json; a missing, unreadable or invalid policy file produces no warning and never breaks the page.
 
 | Member | Signature |
 | --- | --- |
-| `__construct()` | `public function __construct(private readonly string $environment, private readonly bool $enabled = true, ?string $policyPath = null, private readonly array $components = [], ?DateTimeInterface $now = null)` |
+| `__construct()` | `public function __construct(private readonly string $environment, private readonly bool $enabled = true, ?string $policyPath = null, private readonly array $components = [], ?DateTimeInterface $now = null, private readonly ?bool $forced = null, private readonly ?string $label = null)` |
 | `shouldShow()` | `public function shouldShow(): bool` |
+| `force()` | `public static function force(mixed $value): ?bool` |
+| `forcedShows()` | `public static function forcedShows(?bool $forced, string $environment): bool` |
+| `showsFor()` | `public static function showsFor(string $environment): bool` |
 | `environment()` | `public function environment(): string` |
 | `html()` | `public function html(): string` |
+
+`force()` owns the tri-state parse of the `HELMET_ENV_RIBBON` variable: `1`, `true`, `on` and `yes` become `true`, `0`, `false`, `off` and `no` become `false` (matched without regard to case or surrounding space), booleans pass through, and anything else becomes `null`, so a bad value is treated as unset. `forcedShows()` applies the result: forced on always shows, forced off never shows, and `null` falls back to `showsFor()`, the environment-name list.
 
 ## Session [#](https://helmet.apps.wayne.edu/docs/reference/api.html#session)
 

@@ -233,6 +233,21 @@ The old `Waynestate\Helmet\Ribbon\helmet_ribbon` name still works for one releas
 
 It renders only for `local`, `development`, `dev`, `testing`, `test`, `staging`, `stage`, `qa`, `uat`, `preprod`, `pre-prod` and `sandbox`, in any case: the same list as Laravel (`Ribbon::ENVIRONMENTS`). Production, an empty name and any name it does not know get an empty string even when the second argument is `true`, so a typo in `APP_ENV` hides the ribbon rather than showing it on the live site. The third argument, a path to a CREED `policy.json`, adds a warning line when the running PHP version is in its security-only phase or end of life; a missing or broken file adds nothing and never breaks the page.
 
+**Forcing and labeling.** The fourth and fifth arguments override that decision, the same way `HELMET_ENV_RIBBON` and `HELMET_ENV_RIBBON_LABEL` do in the Laravel adapter. Build the force value with `Ribbon::force()`: `1`, `true`, `on` and `yes` force the ribbon on in every environment, `0`, `false`, `off` and `no` force it off everywhere, and any other value is treated as unset, so a typo cannot hide or force the ribbon. The label replaces the visible text while the `data-environment` attribute keeps the real name. The raw PHP path reads no environment itself, so the app passes the values:
+
+```php
+use Waynestate\Helmet\Ribbon\Ribbon;
+use function Waynestate\Helmet\helmet_ribbon;
+
+echo helmet_ribbon(
+    getenv('APP_ENV') ?: 'production',
+    true,
+    getenv('HELMET_POLICY_PATH') ?: null,
+    Ribbon::force(getenv('HELMET_ENV_RIBBON') ?: null),
+    getenv('HELMET_ENV_RIBBON_LABEL') ?: null,
+)->html();
+```
+
 ## Related [#](https://helmet.apps.wayne.edu/docs/guides/usage-raw-php.html#related)
 
 - [Quick start](https://helmet.apps.wayne.edu/docs/guides/quick-start.html)
