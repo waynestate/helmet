@@ -55,6 +55,9 @@
 <p>Changed: CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in the a11y checker copy). A push runs the fast tier (composer ci, the audits, PROCTOR, secret detection, the WayneUI copies check); the full tier (PHP matrix and advisory PHP, browser a11y, the Vue fixture build and the browser-headers jobs) runs nightly, on tags and on manual runs. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.</p>
 </li>
 <li>
+<p>Changed: CI pins Preflight 0.13.1 (components and the a11y checker copy). The a11y image moves to Playwright 1.65.1, the vue-fixture-build and browser-headers jobs follow it, and the checker packages pin @axe-core/playwright 4.14.1; axe-core stays 4.14.1.</p>
+</li>
+<li>
 <p>Changed: <code>deploy/</code> requires PROCTOR <code>^0.18</code> (was <code>^0.16</code>, which does not allow 0.18); 0.18.0 adds the update notice, the fake-driver check and the app-env warning (D-133).</p>
 </li>
 <li>
