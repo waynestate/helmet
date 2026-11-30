@@ -900,3 +900,19 @@ li.roster__row:has(.part-link:hover) img { transform: translateY(-2px); }
 .stack-note__lead { color: var(--h-chalk); font-weight: 700; }
 .stack-note a { color: var(--h-gold-soft); text-underline-offset: 3px; text-decoration-color: var(--h-gold); }
 .stack-note a:hover { text-decoration-thickness: 2px; }
+
+/* ------------------------------------------------------- 11. page not found */
+/* The 404 board marks the missing page's spot: a dashed hole in the turf,
+   drawn with the board's own chalk. */
+.board .hole { stroke: var(--h-chalk); stroke-width: 2.5; stroke-dasharray: 4 7; opacity: 0.85; }
+
+/* The call sheet's entries are links: the number stays put, the call is
+   tappable, and the sub-text reads as a sideline note, not a second call.
+   These calls carry a note each, so the sheet stacks one call per line
+   instead of the front page's two columns. */
+.missed .wristband__calls { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
+.missed .wristband__calls a { color: inherit; text-decoration: none; border-radius: 4px; }
+.missed .wristband__calls a:hover { color: var(--h-green-deep); text-decoration: underline; text-underline-offset: 3px; }
+.missed__sub { font-weight: 400; color: var(--h-ink-soft); }
+/* A sentence, not a word: keep the title off the hero's jersey size. */
+.missed .hero__title { font-size: clamp(2.3rem, 4.8vw, 3.5rem); line-height: 1.08; }
