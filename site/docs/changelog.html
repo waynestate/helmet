@@ -60,6 +60,9 @@
 <li>
 <p>Docs: the metrics dashboard is importable now and goes live when Grafana gets WSU's Prometheus data source.</p>
 </li>
+<li>
+<p>Site: the static front page has a page-not-found page (<code>site/404.html</code>): the hero chalkboard redrawn as a missed pass, with three ways on from there (home, docs, quick start). It carries <code>noindex</code>, stays out of <code>sitemap.xml</code> and the agent-ready twins, and a server points its 404s at it: <code>ErrorDocument 404 /404.html</code> on Apache, <code>error_page 404 /404.html;</code> on nginx; on Citadel the front controller's not-found branch in <code>deploy/public/index.php</code> is the single place that would serve it.</p>
+</li>
 </ul>
 <h2 id="1-5-1-2026-11-21">1.5.1 <span class="docs-heading-tail"><span>(2026-11-21)</span><a class="docs-heading-link" aria-label="Link to this section" href="#1-5-1-2026-11-21">#</a></span></h2>
 <ul>
