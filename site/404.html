@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="wsu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Cross-project links are committed as production hrefs. assets/stack-env.js
+     points them at a local stack server in dev; content: auto, production or dev. -->
+<meta name="stack-env" content="auto">
+<script src="/assets/stack-env.js" defer></script>
+<title>Page not found · HELMET</title>
+<meta name="description" content="The page you asked for is not here. Back to the home page, the full docs, or the quick start.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#13261f">
+<link rel="icon" href="/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16.png">
+<link rel="apple-touch-icon" href="/brand/helmet-avatar-256.png">
+<!--
+  WayneUI 2.0.8, copied from its documented static path
+  (wayne-ui/apps/site/public/v2) so this page works offline: tokens, Lato,
+  container, buttons, skip link, focus ring and wsu-sr-only. Everything in
+  helmet.css sits outside WayneUI's @layer and wins without !important.
+-->
+<link rel="stylesheet" href="/assets/wayne-ui/wayne-ui.css">
+<link rel="stylesheet" href="/assets/helmet.css">
+<script>
+  /* Chalk only moves for people who are happy with motion. Everyone else gets
+     the play already drawn: every X, every O, zero sacks, nothing moving. */
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    document.documentElement.classList.add("motion");
+    /* If the script at the foot never arrives, draw the play anyway rather
+       than leave a blank board. */
+    setTimeout(function () {
+      if (!window.__helmetReady) document.documentElement.classList.remove("motion");
+    }, 4000);
+  }
+  document.documentElement.classList.add("js");
+</script>
+</head>
+<body>
+<a class="wsu-skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wsu-container site-header__row">
+    <a class="brand" href="/index.html">
+      <img src="/brand/helmet-avatar-256.png" width="34" height="34" alt="">
+      <span class="brand__name">HELMET</span>
+      <span class="brand__version" data-docs-version>1.5.1</span>
+    </a>
+    <nav class="site-nav" aria-label="Page">
+      <a href="/index.html#playbook">Playbook</a>
+      <a href="/index.html#quick-start">Quick start</a>
+      <a href="/index.html#huddle">Agents</a>
+      <a href="/index.html#depth-chart">Depth chart</a>
+      <a href="/docs/index.html">Docs</a>
+      <a href="https://proof.apps.wayne.edu/helmet/">Proof</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ==================================================== page not found -->
+  <!-- The front page's hero, turned into a miss: the same chalkboard, the
+       same grid, the play on it is the visit itself. The route runs to the
+       spot where the page should be, and the spot is a hole in the turf. -->
+  <section class="hero missed" aria-labelledby="missed-title">
+    <div class="wsu-container">
+      <div class="chalkboard">
+        <div class="hero__grid">
+
+          <div class="hero__copy">
+            <p class="eyebrow eyebrow--marker">Play 404 · incomplete pass</p>
+            <h1 class="hero__title" id="missed-title">That page isn't in the book.</h1>
+            <p class="hero__tagline">The page you asked for is not here.</p>
+            <p class="hero__blurb">It may have moved, been cut, or never written down at all. Call a new play:</p>
+            <div class="wristband">
+              <ol class="wristband__calls" aria-label="Ways on from here">
+                <li style="--i:0"><span class="wristband__no">1</span><a href="/index.html">Home <span class="missed__sub">· back to the sideline</span></a></li>
+                <li style="--i:1"><span class="wristband__no">2</span><a href="/docs/index.html">Docs <span class="missed__sub">· the full playbook</span></a></li>
+                <li style="--i:2"><span class="wristband__no">3</span><a href="/docs/guides/quick-start.html">Quick start <span class="missed__sub">· three steps to kickoff</span></a></li>
+              </ol>
+            </div>
+            <p class="stack-note"><span class="stack-note__lead">The refs reviewed it.</span> Still no page.</p>
+          </div>
+
+          <figure class="hero__play">
+            <div class="drill board" id="missed-board">
+              <svg class="board__svg" viewBox="0 0 640 430" aria-hidden="true" focusable="false">
+<defs><filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<g filter="url(#chalk)">
+<g class="hash a-fade" style="--d:.05s">
+<line x1="14" y1="28" x2="28" y2="28"/><line x1="612" y1="28" x2="626" y2="28"/>
+<line x1="14" y1="56" x2="28" y2="56"/><line x1="612" y1="56" x2="626" y2="56"/>
+<line x1="14" y1="84" x2="28" y2="84"/><line x1="612" y1="84" x2="626" y2="84"/>
+<line x1="14" y1="112" x2="28" y2="112"/><line x1="612" y1="112" x2="626" y2="112"/>
+<line x1="14" y1="140" x2="28" y2="140"/><line x1="612" y1="140" x2="626" y2="140"/>
+<line x1="14" y1="168" x2="28" y2="168"/><line x1="612" y1="168" x2="626" y2="168"/>
+<line x1="14" y1="196" x2="28" y2="196"/><line x1="612" y1="196" x2="626" y2="196"/>
+<line x1="14" y1="224" x2="28" y2="224"/><line x1="612" y1="224" x2="626" y2="224"/>
+<line x1="14" y1="252" x2="28" y2="252"/><line x1="612" y1="252" x2="626" y2="252"/>
+<line x1="14" y1="280" x2="28" y2="280"/><line x1="612" y1="280" x2="626" y2="280"/>
+<line x1="14" y1="308" x2="28" y2="308"/><line x1="612" y1="308" x2="626" y2="308"/>
+<line x1="14" y1="336" x2="28" y2="336"/><line x1="612" y1="336" x2="626" y2="336"/>
+<line x1="14" y1="364" x2="28" y2="364"/><line x1="612" y1="364" x2="626" y2="364"/>
+<line x1="14" y1="392" x2="28" y2="392"/><line x1="612" y1="392" x2="626" y2="392"/>
+</g>
+<line class="los a-fade" style="--d:.2s" x1="36" y1="168" x2="604" y2="168"/>
+<text class="los__label a-fade" style="--d:.35s" x="36" y="160">LOS</text>
+<circle class="pocket a-draw" style="--d:.4s;--t:.45s" pathLength="1" cx="320" cy="362" r="68"/>
+<g class="qb a-fade" style="--d:.6s"><image href="/brand/helmet-avatar-256.png" x="274" y="316" width="92" height="92"/></g>
+<path class="route a-draw" style="--d:1s;--t:.5s" pathLength="1" d="M352 322 Q430 240 496 112"/>
+<g class="rusher"><line class="a-draw" style="--d:.3s;--t:.22s" pathLength="1" x1="127" y1="71" x2="153" y2="97"/><line class="a-draw" style="--d:.42s;--t:.22s" pathLength="1" x1="153" y1="71" x2="127" y2="97"/></g>
+<g class="rusher"><line class="a-draw" style="--d:.45s;--t:.22s" pathLength="1" x1="287" y1="71" x2="313" y2="97"/><line class="a-draw" style="--d:.57s;--t:.22s" pathLength="1" x1="313" y1="71" x2="287" y2="97"/></g>
+<g class="rusher"><line class="a-draw" style="--d:.6s;--t:.22s" pathLength="1" x1="447" y1="71" x2="473" y2="97"/><line class="a-draw" style="--d:.72s;--t:.22s" pathLength="1" x1="473" y1="71" x2="447" y2="97"/></g>
+<text class="threat a-fade" style="--d:.8s" x="140" y="58">TYPO</text>
+<text class="threat a-fade" style="--d:.9s" x="300" y="58">OLD LINK</text>
+<text class="threat a-fade" style="--d:1s" x="428" y="58">MOVED PAGE</text>
+<circle class="hole a-fade" style="--d:1.5s" cx="520" cy="82" r="24"/>
+<text class="prot a-fade" style="--d:1.6s" x="520" y="136">PAGE</text>
+<g class="burst a-pop" style="--d:1.7s"><line x1="520" y1="73" x2="520" y2="65" transform="rotate(-70 520 82)"/><line x1="520" y1="72" x2="520" y2="64" transform="rotate(-35 520 82)"/><line x1="520" y1="72" x2="520" y2="63" transform="rotate(0 520 82)"/><line x1="520" y1="72" x2="520" y2="64" transform="rotate(35 520 82)"/><line x1="520" y1="73" x2="520" y2="65" transform="rotate(70 520 82)"/></g>
+<circle class="sacks__ring a-draw" style="--d:1.85s;--t:.35s" pathLength="1" cx="84" cy="368" r="36"/>
+<text class="sacks a-pop" style="--d:2.05s" x="84" y="376">404</text>
+</g></svg>
+            </div>
+            <figcaption class="board__foot">
+              <p class="board__caption">The route ends where the page should be. The spot is empty.</p>
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="endzone">
+  <div class="wsu-container endzone__inner">
+    <p class="endzone__paint" aria-hidden="true">HELMET</p>
+    <p class="endzone__joke">The core stays small enough to read in an afternoon. Size Matters.</p>
+    <p class="endzone__links">
+      <a href="https://github.com/waynestate/helmet">Source on GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://tenor.com/view/helmet-band-wilmas-rainbow-helmet-band-music-gif-25658120">Helmet, the band (a GIF, on Tenor)</a>
+    </p>
+    <p class="endzone__org">Wayne State University · Enterprise Applications</p>
+  </div>
+</footer>
+
+<script>
+  /* Run the broken play once, the way the front page runs its own. */
+  var missedBoard = document.getElementById("missed-board");
+  if (missedBoard) {
+    missedBoard.classList.add("is-run");
+    window.__helmetReady = true;
+  }
+</script>
+</body>
+</html>
