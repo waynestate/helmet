@@ -10,6 +10,7 @@ All notable changes to this project are documented in this file.
 
 - Security: symfony/routing 7.4.24, symfony/http-kernel and symfony/http-foundation 7.4.25, symfony/mailer 7.4.24 in the lock (CVE-2026-133746, CVE-2026-133754, CVE-2026-133743, CVE-2026-133751, CVE-2026-133755). Lock only; no code change.
 - Changed: CI follows D-176 and pins Preflight 0.13.0 (axe-core 4.14.1 in the a11y checker copy). A push runs the fast tier (composer ci, the audits, PROCTOR, secret detection, the WayneUI copies check); the full tier (PHP matrix and advisory PHP, browser a11y, the Vue fixture build and the browser-headers jobs) runs nightly, on tags and on manual runs. Branch pipelines only, so an open MR no longer doubles a push, and a new commit cancels the pipeline it replaces.
+- Changed: CI pins Preflight 0.13.1 (components and the a11y checker copy). The a11y image moves to Playwright 1.65.1, the vue-fixture-build and browser-headers jobs follow it, and the checker packages pin @axe-core/playwright 4.14.1; axe-core stays 4.14.1.
 - Changed: `deploy/` requires PROCTOR `^0.18` (was `^0.16`, which does not allow 0.18); 0.18.0 adds the update notice, the fake-driver check and the app-env warning (D-133).
 - Docs: the metrics dashboard is importable now and goes live when Grafana gets WSU's Prometheus data source.
 
