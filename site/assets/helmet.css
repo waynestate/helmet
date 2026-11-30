@@ -916,3 +916,9 @@ li.roster__row:has(.part-link:hover) img { transform: translateY(-2px); }
 .missed__sub { font-weight: 400; color: var(--h-ink-soft); }
 /* A sentence, not a word: keep the title off the hero's jersey size. */
 .missed .hero__title { font-size: clamp(2.3rem, 4.8vw, 3.5rem); line-height: 1.08; }
+/* The score reads as a stat circle: the number sits in the middle of the
+   ring, not starting from its left edge. */
+.missed .sacks { text-anchor: middle; }
+/* This board has no chalk tray under it, so the frame keeps the same air
+   beneath the play as above it: nothing rides the bottom rail. */
+.missed .chalkboard { padding-bottom: clamp(1.25rem, 3.2vw, 2.75rem); }
