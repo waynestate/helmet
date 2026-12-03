@@ -7,7 +7,14 @@ description: How to move an app from one HELMET release to the next.
 
 This page walks an app from one HELMET release to the next, newest first, using only what CHANGELOG.md says. One
 section per released version; versions with a break get Breaking, Deprecated, Steps and How to verify. The current
-release is 1.5.1.
+release is 1.6.0.
+
+## 1.5 to 1.6
+
+A minor release, backward compatible: `composer update waynestate/helmet` within `^1.0`. Nothing to change in the code: no header HELMET already sends changes, and the new setting is off until you ask for it.
+
+- `HELMET_ENV_RIBBON` forces the environment ribbon on or off whatever the environment name is, and `HELMET_ENV_RIBBON_LABEL` replaces the visible text. A pre-production host that runs `APP_ENV=production` can show the ribbon this way. The `HELMET_RIBBON` master switch still wins over both.
+- Nothing is deprecated in 1.6.0.
 
 ## 1.4 to 1.5
 
