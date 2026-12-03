@@ -11,6 +11,8 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased
 
+## 1.6.0 (2026-12-03)
+
 ### Added
 
 - `HELMET_ENV_RIBBON` forces the environment ribbon on or off regardless of the environment name (`1`, `true`, `on`, `yes` force it on; `0`, `false`, `off`, `no` force it off, case-insensitive; any other value is treated as unset), and `HELMET_ENV_RIBBON_LABEL` replaces the visible text while the `data-environment` attribute keeps the real name. This is how a pre-production host that runs `APP_ENV=production` still shows the ribbon (D-133). The `HELMET_RIBBON` master switch still wins over both.

@@ -45,7 +45,7 @@ rules live in one place, and every consumer path agrees.
 composer require waynestate/helmet
 ```
 
-Composer picks the latest release, 1.5.1, and writes `^1.5` into `composer.json`. From 1.0 HELMET
+Composer picks the latest release, 1.6.0, and writes `^1.6` into `composer.json`. From 1.0 HELMET
 follows semantic versioning; [Upgrading](https://github.com/waynestate/helmet/blob/HEAD/docs/upgrading.md) has what changed since 0.4, starting with the one that
 bites: an unknown quoted CSP source now throws at boot.
 
@@ -1833,6 +1833,8 @@ Source: https://helmet.apps.wayne.edu/docs/changelog.html
 All notable changes to this project are documented in this file.
 
 ### Unreleased [#](https://helmet.apps.wayne.edu/docs/changelog.html#unreleased)
+
+### 1.6.0 (2026-12-03) [#](https://helmet.apps.wayne.edu/docs/changelog.html#1-6-0-2026-12-03)
 
 #### Added [#](https://helmet.apps.wayne.edu/docs/changelog.html#added)
 
@@ -4105,7 +4107,7 @@ $helmet = helmet_boot([
 
 `helmet_boot()` sends the headers, strips `X-Powered-By`, and answers `/up` with `200 ok` before your code runs. It returns the nonce, the logger and the request ID so the rest of the app can use them.
 
-Version 1.5.1, MIT licensed.
+Version 1.6.0, MIT licensed.
 
 Agents: the machine-readable map of these docs lives at [https://helmet.apps.wayne.edu/llms.txt](https://helmet.apps.wayne.edu/llms.txt).
 
@@ -4129,7 +4131,7 @@ PHP `^8.3`. `composer.json` declares no `ext-*` extensions, so plain PHP 8.3 or 
 composer require waynestate/helmet
 ```
 
-Composer picks the latest release, 1.5.1, and writes `^1.5` into `composer.json`. Coming from 0.4? Read [Upgrading](https://helmet.apps.wayne.edu/docs/upgrading.html) first: an unknown quoted CSP source now throws at boot.
+Composer picks the latest release, 1.6.0, and writes `^1.6` into `composer.json`. Coming from 0.4? Read [Upgrading](https://helmet.apps.wayne.edu/docs/upgrading.html) first: an unknown quoted CSP source now throws at boot.
 
 The same line works for a raw PHP app, a Laravel app, or a PSR-15 stack: HELMET ships one package for every platform, so the adapters come with it, nothing extra to require.
 
@@ -5268,7 +5270,14 @@ Source: https://helmet.apps.wayne.edu/docs/upgrading.html
 
 ## Upgrading [#](https://helmet.apps.wayne.edu/docs/upgrading.html#upgrading)
 
-This page walks an app from one HELMET release to the next, newest first, using only what CHANGELOG.md says. One section per released version; versions with a break get Breaking, Deprecated, Steps and How to verify. The current release is 1.5.1.
+This page walks an app from one HELMET release to the next, newest first, using only what CHANGELOG.md says. One section per released version; versions with a break get Breaking, Deprecated, Steps and How to verify. The current release is 1.6.0.
+
+### 1.5 to 1.6 [#](https://helmet.apps.wayne.edu/docs/upgrading.html#1-5-to-1-6)
+
+A minor release, backward compatible: `composer update waynestate/helmet` within `^1.0`. Nothing to change in the code: no header HELMET already sends changes, and the new setting is off until you ask for it.
+
+- `HELMET_ENV_RIBBON` forces the environment ribbon on or off whatever the environment name is, and `HELMET_ENV_RIBBON_LABEL` replaces the visible text. A pre-production host that runs `APP_ENV=production` can show the ribbon this way. The `HELMET_RIBBON` master switch still wins over both.
+- Nothing is deprecated in 1.6.0.
 
 ### 1.4 to 1.5 [#](https://helmet.apps.wayne.edu/docs/upgrading.html#1-4-to-1-5)
 
