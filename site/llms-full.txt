@@ -1274,11 +1274,13 @@ served the way Citadel serves it. Use [Parity](https://git.wayne.edu/enterprise-
 
 ```sh
 cd deploy
-parity init --from-squire   # once: reads the Squire kit and writes parity.json
+parity check                # what to fix on this computer first, one finding per line
 parity up                   # Citadel's PHP image, proxy and MySQL 5.6, on the printed address
-parity check                # the same checks, against the running copy
+parity test                 # asks the running copy what Citadel's users would
 parity down
 ```
+
+`deploy/parity.json` is committed, so there is no `parity init` step.
 
 The library's own tests are under Tests below.
 
@@ -1833,6 +1835,8 @@ Source: https://helmet.apps.wayne.edu/docs/changelog.html
 All notable changes to this project are documented in this file.
 
 ### Unreleased [#](https://helmet.apps.wayne.edu/docs/changelog.html#unreleased)
+
+- Docs: "Run it locally" drops `parity init --from-squire` (the Squire kit left in 0.12.0 and `deploy/parity.json` is committed) and runs `parity check`, `parity up`, `parity test`, `parity down`.
 
 ### 1.6.0 (2026-12-03) [#](https://helmet.apps.wayne.edu/docs/changelog.html#1-6-0-2026-12-03)
 

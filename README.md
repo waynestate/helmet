@@ -1287,11 +1287,13 @@ served the way Citadel serves it. Use [Parity](https://git.wayne.edu/enterprise-
 
 ```sh
 cd deploy
-parity init --from-squire   # once: reads the Squire kit and writes parity.json
+parity check                # what to fix on this computer first, one finding per line
 parity up                   # Citadel's PHP image, proxy and MySQL 5.6, on the printed address
-parity check                # the same checks, against the running copy
+parity test                 # asks the running copy what Citadel's users would
 parity down
 ```
+
+`deploy/parity.json` is committed, so there is no `parity init` step.
 
 The library's own tests are under Tests below.
 

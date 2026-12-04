@@ -12,6 +12,8 @@ All notable changes to this project are documented in this file.
 
 ## Unreleased [#](https://helmet.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Docs: "Run it locally" drops `parity init --from-squire` (the Squire kit left in 0.12.0 and `deploy/parity.json` is committed) and runs `parity check`, `parity up`, `parity test`, `parity down`.
+
 ## 1.6.0 (2026-12-03) [#](https://helmet.apps.wayne.edu/docs/changelog.html#1-6-0-2026-12-03)
 
 ### Added [#](https://helmet.apps.wayne.edu/docs/changelog.html#added)
