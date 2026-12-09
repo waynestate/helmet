@@ -159,8 +159,29 @@ final class HelmetModuleTest extends TestCase
         self::assertSame(419, $result['floor']['days_of_security_left']);
         self::assertSame('8.3.0', $result['platform_pin']['declared']);
         self::assertSame('8.3', $result['platform_pin']['version']);
-        self::assertSame(['8.3', '8.4', '8.5'], array_column($result['allowed'], 'version'));
-        self::assertSame(['security', 'active', 'active'], array_column($result['allowed'], 'status'));
+        // Expect the allowed lines from the bundled policy itself, not a
+        // second hardcoded copy: the policy's PHP rows that ^8.3 still
+        // allows, in version order, with each status worked out for TODAY
+        // the same way the module does (active, then security, then eol).
+        $policyJson = json_decode((string) file_get_contents($this->bundle()->policyFile()), true, 512, JSON_THROW_ON_ERROR);
+        $today = self::TODAY;
+        $lines = [];
+        foreach ($policyJson['components']['php']['versions'] as $key => $line) {
+            $line = (array) $line;
+            $version = isset($line['version']) ? (string) $line['version'] : (string) $key;
+            if (version_compare($version, '8.3', '<')) {
+                continue;
+            }
+            $lines[] = ['version' => $version] + $line;
+        }
+        usort($lines, static fn(array $a, array $b): int => version_compare($a['version'], $b['version']));
+        $expectedVersions = array_column($lines, 'version');
+        $expectedStatuses = array_map(
+            static fn(array $line): string => $today <= $line['active_until'] ? 'active' : ($today <= $line['security_until'] ? 'security' : 'eol'),
+            $lines,
+        );
+        self::assertSame($expectedVersions, array_column($result['allowed'], 'version'));
+        self::assertSame($expectedStatuses, array_column($result['allowed'], 'status'));
         self::assertStringContainsString('security-only', $result['summary']);
         self::assertStringContainsString('2027-12-31', $result['summary']);
 
