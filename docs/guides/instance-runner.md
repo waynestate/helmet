@@ -39,6 +39,7 @@ WayneUI and the stack. HELMET plays the line.
 - [Sourdough](https://github.com/waynestate/sourdough)
 - [Squire](https://github.com/waynestate/squire)
 - [Parity](https://git.wayne.edu/enterprise-apps/parity)
+- PEREGRINE
 - [Preflight](https://github.com/waynestate/preflight)
 - [Pinstripe](https://github.com/waynestate/pinstripe)
 - [Booster](https://github.com/waynestate/booster)
