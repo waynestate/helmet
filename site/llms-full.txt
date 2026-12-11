@@ -14,6 +14,8 @@ Source: https://github.com/waynestate/helmet/blob/HEAD/README.md
 
 GIF via [Tenor](https://tenor.com/view/helmet-band-wilmas-rainbow-helmet-band-music-gif-25658120)
 
+**H**eaders, **E**rrors, **L**ogging, **M**onitoring, **E**nvironment, **T**rust.
+
 **Put it on before you ship.** Security headers, a hardened session and an honest proxy check, snapped on before
 the first page is served.
 
