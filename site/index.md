@@ -427,7 +427,7 @@ Starters, deploys, local runs, sign-in and upgrades
 - [Sourdough](https://sourdough.apps.wayne.edu/) Starts a new app in any of the five formations, from raw PHP to Inertia and Vue.
 - [Squire](https://squire.apps.wayne.edu/) The deploy kit for Citadel: build.sh, a release script and local runs on the same images.
 - [Parity](https://parity.apps.wayne.edu/) The scout team: runs Citadel's own plays on your computer.
-- PEREGRINE next Plain Markdown in, branded, accessible PDF out. In development, no release yet.
+- [PEREGRINE](https://peregrine.apps.wayne.edu/) Plain Markdown in, branded, accessible PDF out. Sets the type; the headers are ours.
 - [Drawbridge](https://drawbridge.apps.wayne.edu/) Signs people in through Entra ID before they reach a Citadel app.
 - [Booster](https://booster.apps.wayne.edu/) Upgrades PHP 7 to 8 and Laravel one version at a time.
 - [Rollcall](https://rollcall.apps.wayne.edu/) Every app answers “present”, with its PHP version.
