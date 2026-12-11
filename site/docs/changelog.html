@@ -285,7 +285,7 @@
 </ul>
 <h3 id="changed-2"><span class="docs-heading-tail"><span>Changed</span><a class="docs-heading-link" aria-label="Link to this section" href="#changed-2">#</a></span></h3>
 <ul>
-<li>The canonical repository is git.wayne.edu (ADR-0021); docs, links and package metadata no longer point at the archived nougat copy.</li>
+<li>The canonical repository is git.wayne.edu (ADR-0021); docs, links and package metadata no longer point at the archived copy.</li>
 <li>Changed: the docs site renders fenced blocks tagged <code>tab=</code> as a labeled tablist (the previous builder ignored the tag and stacked the blocks), and the changelog mirror keeps its top-level heading, per the current shared builder.</li>
 </ul>
 <h3 id="security"><span class="docs-heading-tail"><span>Security</span><a class="docs-heading-link" aria-label="Link to this section" href="#security">#</a></span></h3>
@@ -392,7 +392,7 @@
 <p>Docs: the README and the <code>Presets</code> docblock now state the <code>citadel</code> preset's NAT assumption: <code>172.18.0.1</code> is the Docker bridge gateway, the preset is safe only when the front proxy reaches the app over that bridge, and a published app port that is source-NATed to the gateway address would make a direct client look like the proxy, so the platform must not publish the app's port.</p>
 </li>
 <li>
-<p>Changed: docs and package metadata name nougat as the canonical repository, with git.wayne.edu and GitHub as read-only mirrors, until git.wayne.edu has CI runners.</p>
+<p>Changed: docs and package metadata name the previous server as the canonical repository, with git.wayne.edu and GitHub as read-only mirrors, until git.wayne.edu has CI runners.</p>
 </li>
 </ul>
 <h2 id="0-2-6-2026-11-02">0.2.6 <span class="docs-heading-tail"><span>(2026-11-02)</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-2-6-2026-11-02">#</a></span></h2>
