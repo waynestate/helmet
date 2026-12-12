@@ -72,14 +72,18 @@
         "docs": "php bin/docs-site.php",
         "docs:check": "php bin/docs-site.php --check",
         "site:agent-ready": "php bin/agent-ready.php",
-        "site:agent-ready-check": "php bin/agent-ready.php --check"
+        "site:agent-ready-check": "php bin/agent-ready.php --check",
+        "stack-parts": "@php ../advisor/bin/advisor stack-parts --write=README.md",
+        "stack-parts:check": "@php ../advisor/bin/advisor stack-parts --check=README.md"
     },
     "scripts-descriptions": {
         "ci": "Run every CI check: validate, tests, Pint, PHPStan, setting sync, agent-ready files, docs site, audit.",
         "docs": "Build the docs site into site/docs/ from docs/ (Squire's shared builder).",
         "docs:check": "Fail when site/docs/ is stale or a docs page has a broken link, block or nav entry.",
         "site:agent-ready": "Rewrite the Markdown twins, llms.txt, llms-full.txt, robots.txt and sitemap.xml in site/ (Squire's agent-ready kit).",
-        "site:agent-ready-check": "Fail when the agent-ready files are stale, a page lacks its Markdown link, a prompt drifts from the docs, or the kit was edited here."
+        "site:agent-ready-check": "Fail when the agent-ready files are stale, a page lacks its Markdown link, a prompt drifts from the docs, or the kit was edited here.",
+        "stack-parts": "Rewrite the parts table in README.md from ADVISOR's parts list. Needs ADVISOR cloned beside this repo (../advisor).",
+        "stack-parts:check": "Fail when the parts table in README.md no longer matches ADVISOR's parts list. Needs ../advisor; CI's stack-parts job installs it."
     },
     "config": {
         "sort-packages": true,
