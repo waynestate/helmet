@@ -8,10 +8,10 @@
 <meta name="description" content="A csp policy passed to helmet_boot() or the middleware is merged over the default, per directive.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/helmet.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
 <link rel="alternate" type="text/markdown" href="csp.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -67,22 +67,22 @@
 </thead>
 <tbody>
 <tr>
-<td><code>inline</code> (default)</td>
-<td><code>'style_src_attr' =&gt; 'inline'</code></td>
-<td><code>HELMET_CSP_STYLE_SRC_ATTR=inline</code></td>
-<td><code>style-src-attr 'unsafe-inline'</code>, as before</td>
+<td data-label="Mode"><code>inline</code> (default)</td>
+<td data-label="Raw PHP / PSR-15"><code>'style_<wbr>src_<wbr>attr' =&gt; 'inline'</code></td>
+<td data-label="Laravel"><code>HELMET_<wbr>CSP_<wbr>STYLE_<wbr>SRC_<wbr>ATTR=inline</code></td>
+<td data-label="What the browser gets"><code>style-src-attr 'unsafe-inline'</code>, as before</td>
 </tr>
 <tr>
-<td><code>report</code></td>
-<td><code>'style_src_attr' =&gt; 'report'</code></td>
-<td><code>HELMET_CSP_STYLE_SRC_ATTR=report</code></td>
-<td>the same enforced policy, plus <code>Content-Security-Policy-Report-Only: style-src-attr 'none'</code></td>
+<td data-label="Mode"><code>report</code></td>
+<td data-label="Raw PHP / PSR-15"><code>'style_<wbr>src_<wbr>attr' =&gt; 'report'</code></td>
+<td data-label="Laravel"><code>HELMET_<wbr>CSP_<wbr>STYLE_<wbr>SRC_<wbr>ATTR=report</code></td>
+<td data-label="What the browser gets">the same enforced policy, plus <code>Content-Security-Policy-Report-Only: style-src-attr 'none'</code></td>
 </tr>
 <tr>
-<td><code>none</code></td>
-<td><code>'style_src_attr' =&gt; 'none'</code></td>
-<td><code>HELMET_CSP_STYLE_SRC_ATTR=none</code></td>
-<td><code>style-src-attr 'none'</code>: inline style attributes are blocked</td>
+<td data-label="Mode"><code>none</code></td>
+<td data-label="Raw PHP / PSR-15"><code>'style_<wbr>src_<wbr>attr' =&gt; 'none'</code></td>
+<td data-label="Laravel"><code>HELMET_<wbr>CSP_<wbr>STYLE_<wbr>SRC_<wbr>ATTR=none</code></td>
+<td data-label="What the browser gets"><code>style-src-attr 'none'</code>: inline style attributes are blocked</td>
 </tr>
 </tbody>
 </table></div>

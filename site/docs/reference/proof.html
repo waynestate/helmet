@@ -8,10 +8,10 @@
 <meta name="description" content="Proof runs against real Wayne State applications are on a private site, proof.apps.wayne.edu/helmet, behind a Wayne State employee sign-in.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/helmet.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
 <link rel="alternate" type="text/markdown" href="proof.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -54,39 +54,39 @@
 </thead>
 <tbody>
 <tr>
-<td><code>composer ci</code> (validate, tests, Pint, PHPStan, agent-ready, docs, audit)</td>
-<td>2026-11-09</td>
-<td>39197fd</td>
-<td>pass: 871 tests, 2671 assertions, 1 skipped; Pint 127 files; PHPStan 50 files clean; 0 vulnerabilities</td>
-<td>00:05 (tests)</td>
+<td data-label="Check"><code>composer ci</code> (validate, tests, Pint, PHPStan, agent-ready, docs, audit)</td>
+<td data-label="Date">2026-11-09</td>
+<td data-label="Commit">39197fd</td>
+<td data-label="Result">pass: 871 tests, 2671 assertions, 1 skipped; Pint 127 files; PHPStan 50 files clean; 0 vulnerabilities</td>
+<td data-label="Duration">00:05 (tests)</td>
 </tr>
 <tr>
-<td>Header contract suite (<code>tests/Contract</code>)</td>
-<td>2026-11-07</td>
-<td>a86c8c8</td>
-<td>pass: 3 tests, 196 assertions</td>
-<td>00:19</td>
+<td data-label="Check">Header contract suite (<code>tests/Contract</code>)</td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit">a86c8c8</td>
+<td data-label="Result">pass: 3 tests, 196 assertions</td>
+<td data-label="Duration">00:19</td>
 </tr>
 <tr>
-<td>Test suite on PHP 8.5 (<code>php:8.5-cli</code>)</td>
-<td>2026-11-07</td>
-<td>a86c8c8</td>
-<td>pass: 779 tests, 2356 assertions, 1 skipped</td>
-<td>00:22</td>
+<td data-label="Check">Test suite on PHP 8.5 (<code>php:8.5-cli</code>)</td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit">a86c8c8</td>
+<td data-label="Result">pass: 779 tests, 2356 assertions, 1 skipped</td>
+<td data-label="Duration">00:22</td>
 </tr>
 <tr>
-<td>Test suite on PHP 8.4 (<code>php:8.4-cli</code>)</td>
-<td>2026-11-07</td>
-<td>a86c8c8</td>
-<td>pass: 779 tests, 2356 assertions, 1 skipped</td>
-<td>00:23</td>
+<td data-label="Check">Test suite on PHP 8.4 (<code>php:8.4-cli</code>)</td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit">a86c8c8</td>
+<td data-label="Result">pass: 779 tests, 2356 assertions, 1 skipped</td>
+<td data-label="Duration">00:23</td>
 </tr>
 <tr>
-<td>Test suite on PHP 8.3 (<code>php:8.3-cli</code>)</td>
-<td>2026-11-07</td>
-<td>a86c8c8</td>
-<td>pass: 779 tests, 2356 assertions, 1 skipped</td>
-<td>00:22</td>
+<td data-label="Check">Test suite on PHP 8.3 (<code>php:8.3-cli</code>)</td>
+<td data-label="Date">2026-11-07</td>
+<td data-label="Commit">a86c8c8</td>
+<td data-label="Result">pass: 779 tests, 2356 assertions, 1 skipped</td>
+<td data-label="Duration">00:22</td>
 </tr>
 </tbody>
 </table></div>
@@ -108,14 +108,14 @@
 </thead>
 <tbody>
 <tr>
-<td><code>scripts/a11y.sh</code> (Preflight's checker, axe-core 4.14.0, 320 and 1280 px, reflow)</td>
-<td>116</td>
-<td>0 violations; 116 items to review by hand</td>
+<td data-label="Gate"><code>scripts/a11y.sh</code> (Preflight's checker, axe-core 4.14.0, 320 and 1280 px, reflow)</td>
+<td data-label="Checks">116</td>
+<td data-label="Result">0 violations; 116 items to review by hand</td>
 </tr>
 <tr>
-<td><code>scripts/a11y.ps1</code> (the same checker, Windows twin)</td>
-<td>116</td>
-<td>0 violations; 116 items to review by hand</td>
+<td data-label="Gate"><code>scripts/a11y.ps1</code> (the same checker, Windows twin)</td>
+<td data-label="Checks">116</td>
+<td data-label="Result">0 violations; 116 items to review by hand</td>
 </tr>
 </tbody>
 </table></div>
@@ -132,16 +132,16 @@
 </thead>
 <tbody>
 <tr>
-<td>The tree (<code>gitleaks dir</code>, every tracked file)</td>
-<td>no leaks</td>
+<td data-label="Scan">The tree (<code>gitleaks dir</code>, every tracked file)</td>
+<td data-label="Result">no leaks</td>
 </tr>
 <tr>
-<td>The full history (<code>gitleaks git --log-opts=--all</code>, 359 commits)</td>
-<td>no leaks</td>
+<td data-label="Scan">The full history (<code>gitleaks git --log-opts=--all</code>, 359 commits)</td>
+<td data-label="Result">no leaks</td>
 </tr>
 <tr>
-<td>A scratch copy of the tree with a planted fake cloud key</td>
-<td>1 leak found, exit 1 (the gate fails when it should)</td>
+<td data-label="Scan">A scratch copy of the tree with a planted fake cloud key</td>
+<td data-label="Result">1 leak found, exit 1 (the gate fails when it should)</td>
 </tr>
 </tbody>
 </table></div>
@@ -163,16 +163,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>corp-check.mjs</code></td>
-<td><code>CORP CHECK: PASS</code></td>
+<td data-label="Check"><code>corp-check.mjs</code></td>
+<td data-label="Result"><code>CORP CHECK: PASS</code></td>
 </tr>
 <tr>
-<td><code>coep-check.mjs</code></td>
-<td><code>COEP CHECK: PASS</code> (6 checks)</td>
+<td data-label="Check"><code>coep-check.mjs</code></td>
+<td data-label="Result"><code>COEP CHECK: PASS</code> (6 checks)</td>
 </tr>
 <tr>
-<td><code>vue-check.mjs --laravel=...</code></td>
-<td><code>VUE CHECK: PASS</code> (33 checks: 12 per recipe, 4 on the build and the Laravel page, 5 on the two probes that must fail)</td>
+<td data-label="Check"><code>vue-check.<wbr>mjs --laravel=...</code></td>
+<td data-label="Result"><code>VUE CHECK: PASS</code> (33 checks: 12 per recipe, 4 on the build and the Laravel page, 5 on the two probes that must fail)</td>
 </tr>
 </tbody>
 </table></div>

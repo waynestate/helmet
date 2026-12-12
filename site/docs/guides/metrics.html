@@ -8,10 +8,10 @@
 <meta name="description" content="HELMET can expose a Prometheus metrics endpoint with version, PHP support, request and CSP metrics. Off by default, gated by a bearer token or an IP allow list, with a Grafana dashboard to import.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/helmet.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
 <link rel="alternate" type="text/markdown" href="metrics.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -62,46 +62,46 @@ what the internet sends.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>helmet_info</code></td>
-<td>gauge, always 1</td>
-<td><code>php_version</code>, <code>helmet_version</code></td>
-<td>no</td>
+<td data-label="Metric"><code>helmet_info</code></td>
+<td data-label="Type">gauge, always 1</td>
+<td data-label="Labels"><code>php_version</code>, <code>helmet_version</code></td>
+<td data-label="Needs a store">no</td>
 </tr>
 <tr>
-<td><code>wsu_stack_info</code></td>
-<td>gauge, always 1</td>
-<td><code>package</code>, <code>version</code> (each installed <code>waynestate/*</code> package)</td>
-<td>no</td>
+<td data-label="Metric"><code>wsu_stack_info</code></td>
+<td data-label="Type">gauge, always 1</td>
+<td data-label="Labels"><code>package</code>, <code>version</code> (each installed <code>waynestate/*</code> package)</td>
+<td data-label="Needs a store">no</td>
 </tr>
 <tr>
-<td><code>helmet_php_version_status</code></td>
-<td>gauge, 1 for the current status</td>
-<td><code>status</code> (<code>active</code>, <code>security</code>, <code>eol</code>, <code>unknown</code>)</td>
-<td>no, needs a policy</td>
+<td data-label="Metric"><code>helmet_php_version_status</code></td>
+<td data-label="Type">gauge, 1 for the current status</td>
+<td data-label="Labels"><code>status</code> (<code>active</code>, <code>security</code>, <code>eol</code>, <code>unknown</code>)</td>
+<td data-label="Needs a store">no, needs a policy</td>
 </tr>
 <tr>
-<td><code>helmet_php_eol_timestamp_seconds</code></td>
-<td>gauge</td>
-<td><code>php_minor</code> (for example <code>8.5</code>)</td>
-<td>no, needs a policy</td>
+<td data-label="Metric"><code>helmet_php_eol_timestamp_seconds</code></td>
+<td data-label="Type">gauge</td>
+<td data-label="Labels"><code>php_minor</code> (for example <code>8.5</code>)</td>
+<td data-label="Needs a store">no, needs a policy</td>
 </tr>
 <tr>
-<td><code>helmet_metrics_storage_up</code></td>
-<td>gauge, 1 or 0</td>
-<td>none</td>
-<td>only shown when a store is set</td>
+<td data-label="Metric"><code>helmet_metrics_storage_up</code></td>
+<td data-label="Type">gauge, 1 or 0</td>
+<td data-label="Labels">none</td>
+<td data-label="Needs a store">only shown when a store is set</td>
 </tr>
 <tr>
-<td><code>helmet_http_request_duration_seconds</code></td>
-<td>histogram (<code>_bucket</code>, <code>_sum</code>, <code>_count</code>)</td>
-<td><code>route</code>, <code>method</code>, <code>status</code></td>
-<td>yes</td>
+<td data-label="Metric"><code>helmet_http_request_duration_seconds</code></td>
+<td data-label="Type">histogram (<code>_bucket</code>, <code>_sum</code>, <code>_count</code>)</td>
+<td data-label="Labels"><code>route</code>, <code>method</code>, <code>status</code></td>
+<td data-label="Needs a store">yes</td>
 </tr>
 <tr>
-<td><code>helmet_csp_violations_total</code></td>
-<td>counter</td>
-<td><code>directive</code></td>
-<td>yes</td>
+<td data-label="Metric"><code>helmet_csp_violations_total</code></td>
+<td data-label="Type">counter</td>
+<td data-label="Labels"><code>directive</code></td>
+<td data-label="Needs a store">yes</td>
 </tr>
 </tbody>
 </table></div>
@@ -131,32 +131,32 @@ group. Values must be lowercase letters, digits and <code>. _ / { } : -</code>, 
 </thead>
 <tbody>
 <tr>
-<td><code>HELMET_METRICS_ENABLED</code></td>
-<td><code>true</code> turns the endpoint on. Off when unset.</td>
+<td data-label="Variable"><code>HELMET_<wbr>METRICS_<wbr>ENABLED</code></td>
+<td data-label="What it does"><code>true</code> turns the endpoint on. Off when unset.</td>
 </tr>
 <tr>
-<td><code>HELMET_METRICS_TOKEN</code></td>
-<td>A bearer token. The scraper sends <code>Authorization: Bearer &lt;token&gt;</code>. Compared with <code>hash_equals</code>.</td>
+<td data-label="Variable"><code>HELMET_<wbr>METRICS_<wbr>TOKEN</code></td>
+<td data-label="What it does">A bearer token. The scraper sends <code>Authorization: Bearer &lt;token&gt;</code>. Compared with <code>hash_equals</code>.</td>
 </tr>
 <tr>
-<td><code>HELMET_METRICS_ALLOW</code></td>
-<td>Comma-separated IPs or CIDR ranges allowed to scrape without a token.</td>
+<td data-label="Variable"><code>HELMET_<wbr>METRICS_<wbr>ALLOW</code></td>
+<td data-label="What it does">Comma-separated IPs or CIDR ranges allowed to scrape without a token.</td>
 </tr>
 <tr>
-<td><code>HELMET_METRICS_STORAGE</code></td>
-<td><code>apcu</code>, <code>redis</code> or <code>sqlite</code> turns on request and CSP metrics. Unset means version and policy gauges only.</td>
+<td data-label="Variable"><code>HELMET_<wbr>METRICS_<wbr>STORAGE</code></td>
+<td data-label="What it does"><code>apcu</code>, <code>redis</code> or <code>sqlite</code> turns on request and CSP metrics. Unset means version and policy gauges only.</td>
 </tr>
 <tr>
-<td><code>HELMET_METRICS_REDIS_URL</code></td>
-<td><code>redis://[:password@]host[:port][/db]</code> when the store is <code>redis</code>.</td>
+<td data-label="Variable"><code>HELMET_<wbr>METRICS_<wbr>REDIS_<wbr>URL</code></td>
+<td data-label="What it does"><code>redis://<wbr>[:<wbr>password@]host[:<wbr>port][/<wbr>db]</code> when the store is <code>redis</code>.</td>
 </tr>
 <tr>
-<td><code>HELMET_METRICS_SQLITE_PATH</code></td>
-<td>The database file when the store is <code>sqlite</code>. Defaults to <code>helmet-metrics.sqlite</code> in the system temp directory.</td>
+<td data-label="Variable"><code>HELMET_<wbr>METRICS_<wbr>SQLITE_<wbr>PATH</code></td>
+<td data-label="What it does">The database file when the store is <code>sqlite</code>. Defaults to <code>helmet-metrics.<wbr>sqlite</code> in the system temp directory.</td>
 </tr>
 <tr>
-<td><code>HELMET_POLICY_PATH</code></td>
-<td>Path to a CREED <code>policy.json</code>, for the PHP support status and end-of-support gauges.</td>
+<td data-label="Variable"><code>HELMET_<wbr>POLICY_<wbr>PATH</code></td>
+<td data-label="What it does">Path to a CREED <code>policy.json</code>, for the PHP support status and end-of-support gauges.</td>
 </tr>
 </tbody>
 </table></div>
@@ -178,19 +178,19 @@ metrics need a store that every worker in the app can reach. HELMET does not pic
 </thead>
 <tbody>
 <tr>
-<td><code>apcu</code></td>
-<td>The app runs under PHP-FPM or Apache mod_php with the APCu extension. Fastest.</td>
-<td>Per server: each container or VM counts on its own (Prometheus sums them). Lost on restart. Not shared with the CLI. Needs <code>ext-apcu</code>.</td>
+<td data-label="Store"><code>apcu</code></td>
+<td data-label="Use it when">The app runs under PHP-FPM or Apache mod_php with the APCu extension. Fastest.</td>
+<td data-label="Limits">Per server: each container or VM counts on its own (Prometheus sums them). Lost on restart. Not shared with the CLI. Needs <code>ext-apcu</code>.</td>
 </tr>
 <tr>
-<td><code>redis</code></td>
-<td>Several containers serve one app, or the counts should survive a restart.</td>
-<td>Needs <code>ext-redis</code> and a Redis the app can reach. A slow Redis adds its round trip to every request.</td>
+<td data-label="Store"><code>redis</code></td>
+<td data-label="Use it when">Several containers serve one app, or the counts should survive a restart.</td>
+<td data-label="Limits">Needs <code>ext-redis</code> and a Redis the app can reach. A slow Redis adds its round trip to every request.</td>
 </tr>
 <tr>
-<td><code>sqlite</code></td>
-<td>No APCu and no Redis, for example a stock PHP Apache image.</td>
-<td>Per server, like APCu. Every request takes a short write lock, so it suits small and medium traffic, not a busy API. A file in the temp directory is lost with the container. Needs <code>ext-pdo_sqlite</code>.</td>
+<td data-label="Store"><code>sqlite</code></td>
+<td data-label="Use it when">No APCu and no Redis, for example a stock PHP Apache image.</td>
+<td data-label="Limits">Per server, like APCu. Every request takes a short write lock, so it suits small and medium traffic, not a busy API. A file in the temp directory is lost with the container. Needs <code>ext-pdo_sqlite</code>.</td>
 </tr>
 </tbody>
 </table></div>

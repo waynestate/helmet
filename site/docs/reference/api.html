@@ -8,10 +8,10 @@
 <meta name="description" content="The public entry points of the core, from helmet_boot() to helmet_metrics(), plus the middleware and guard around them.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/helmet.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
 <link rel="alternate" type="text/markdown" href="api.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -52,72 +52,72 @@
 </thead>
 <tbody>
 <tr>
-<td><code>helmet_boot()</code></td>
-<td><code>function helmet_boot(array $config): array</code></td>
+<td data-label="Function"><code>helmet_boot()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>boot(array $config): array</code></td>
 </tr>
 <tr>
-<td><code>helmet_up_response()</code></td>
-<td><code>function helmet_up_response(): array</code></td>
+<td data-label="Function"><code>helmet_<wbr>up_<wbr>response()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>up_<wbr>response(): array</code></td>
 </tr>
 <tr>
-<td><code>helmet_up()</code></td>
-<td><code>function helmet_up(): never</code></td>
+<td data-label="Function"><code>helmet_up()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>up(): never</code></td>
 </tr>
 <tr>
-<td><code>helmet_ready()</code></td>
-<td><code>function helmet_ready(Readiness $readiness): never</code></td>
+<td data-label="Function"><code>helmet_ready()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>ready(Readiness $readiness): never</code></td>
 </tr>
 <tr>
-<td><code>helmet_csp_report_response()</code></td>
-<td><code>function helmet_csp_report_response(?LoggerInterface $logger = null, ?RequestMetrics $metrics = null, ?string $body = null): array</code></td>
+<td data-label="Function"><code>helmet_<wbr>csp_<wbr>report_<wbr>response()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>csp_<wbr>report_<wbr>response(?Logger<wbr>Interface $logger = null, ?RequestMetrics $metrics = null, ?string $body = null): array</code></td>
 </tr>
 <tr>
-<td><code>helmet_csp_report()</code></td>
-<td><code>function helmet_csp_report(?LoggerInterface $logger = null, ?RequestMetrics $metrics = null): never</code></td>
+<td data-label="Function"><code>helmet_<wbr>csp_<wbr>report()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>csp_<wbr>report(?LoggerIn<wbr>terface $logger = null, ?RequestMetrics $metrics = null): never</code></td>
 </tr>
 <tr>
-<td><code>helmet_forbidden_response()</code></td>
-<td><code>function helmet_forbidden_response(): array</code></td>
+<td data-label="Function"><code>helmet_<wbr>forbidden_<wbr>response()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>forbidden_<wbr>response(): array</code></td>
 </tr>
 <tr>
-<td><code>helmet_forbidden()</code></td>
-<td><code>function helmet_forbidden(): never</code></td>
+<td data-label="Function"><code>helmet_<wbr>forbidden()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>forbidden(): never</code></td>
 </tr>
 <tr>
-<td><code>helmet_client_error_response()</code></td>
-<td><code>function helmet_client_error_response(int $status): array</code></td>
+<td data-label="Function"><code>helmet_<wbr>client_<wbr>error_<wbr>response()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>client_<wbr>error_<wbr>response(int $status): array</code></td>
 </tr>
 <tr>
-<td><code>helmet_client_error()</code></td>
-<td><code>function helmet_client_error(int $status): never</code></td>
+<td data-label="Function"><code>helmet_<wbr>client_<wbr>error()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>client_<wbr>error(int $status): never</code></td>
 </tr>
 <tr>
-<td><code>helmet_csp_nonce_meta()</code></td>
-<td><code>function helmet_csp_nonce_meta(string $nonce): string</code></td>
+<td data-label="Function"><code>helmet_<wbr>csp_<wbr>nonce_<wbr>meta()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>csp_<wbr>nonce_<wbr>meta(string $nonce): string</code></td>
 </tr>
 <tr>
-<td><code>helmet_csp_nonce_swap()</code></td>
-<td><code>function helmet_csp_nonce_swap(string $html, string $nonce, string $placeholder = 'CSP_NONCE_SLOT_FOR_HELMET'): string</code></td>
+<td data-label="Function"><code>helmet_<wbr>csp_<wbr>nonce_<wbr>swap()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>csp_<wbr>nonce_<wbr>swap(string $html, string $nonce, string $placeholder = 'CSP_<wbr>NONCE_<wbr>SLOT_<wbr>FOR_<wbr>HELMET'): string</code></td>
 </tr>
 <tr>
-<td><code>helmet_metrics()</code></td>
-<td><code>function helmet_metrics(array $config): array</code></td>
+<td data-label="Function"><code>helmet_<wbr>metrics()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>metrics(array $config): array</code></td>
 </tr>
 <tr>
-<td><code>helmet_metrics_env()</code></td>
-<td><code>function helmet_metrics_env(): array</code></td>
+<td data-label="Function"><code>helmet_<wbr>metrics_<wbr>env()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>metrics_<wbr>env(): array</code></td>
 </tr>
 <tr>
-<td><code>helmet_metrics_requests()</code></td>
-<td><code>function helmet_metrics_requests(array $config): ?RequestMetrics</code></td>
+<td data-label="Function"><code>helmet_<wbr>metrics_<wbr>requests()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>metrics_<wbr>requests(array $config): ?RequestMetrics</code></td>
 </tr>
 <tr>
-<td><code>helmet_metrics_track()</code></td>
-<td><code>function helmet_metrics_track(array $config): RequestTimer</code></td>
+<td data-label="Function"><code>helmet_<wbr>metrics_<wbr>track()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>metrics_<wbr>track(array $config): RequestTimer</code></td>
 </tr>
 <tr>
-<td><code>helmet_ribbon()</code></td>
-<td><code>function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null, ?bool $force = null, ?string $label = null): \Waynestate\Helmet\Ribbon\Ribbon</code></td>
+<td data-label="Function"><code>helmet_ribbon()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>ribbon(string $environment, bool $enabled = true, ?string $policyPath = null, ?bool $force = null, ?string $label = null): \Waynestate\Helm<wbr>et\Ribbon\Ribbon</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -145,8 +145,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>helmet_ribbon()</code></td>
-<td><code>function helmet_ribbon(string $environment, bool $enabled = true, ?string $policyPath = null, ?bool $force = null, ?string $label = null): Ribbon</code></td>
+<td data-label="Function"><code>helmet_ribbon()</code></td>
+<td data-label="Signature"><code>function helmet_<wbr>ribbon(string $environment, bool $enabled = true, ?string $policyPath = null, ?bool $force = null, ?string $label = null): Ribbon</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -163,36 +163,36 @@
 </thead>
 <tbody>
 <tr>
-<td><code>TOOL</code></td>
-<td><code>public const TOOL = 'helmet';</code></td>
+<td data-label="Member"><code>TOOL</code></td>
+<td data-label="Signature"><code>public const TOOL = 'helmet';</code></td>
 </tr>
 <tr>
-<td><code>VERDICT</code></td>
-<td><code>public const VERDICT = 'HELMET reports; PROCTOR decides.';</code></td>
+<td data-label="Member"><code>VERDICT</code></td>
+<td data-label="Signature"><code>public const VERDICT = 'HELMET reports; PROCTOR decides.';</code></td>
 </tr>
 <tr>
-<td><code>NONCE_PLACEHOLDER</code></td>
-<td><code>public const NONCE_PLACEHOLDER = 'PerRequestNonce';</code></td>
+<td data-label="Member"><code>NONCE_<wbr>PLACEHOLDER</code></td>
+<td data-label="Signature"><code>public const NONCE_<wbr>PLACEHOLDER = 'PerRequestNonce';</code></td>
 </tr>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(private readonly ModuleContext $context)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(private readonly ModuleContext $context)</code></td>
 </tr>
 <tr>
-<td><code>id()</code></td>
-<td><code>public function id(): string</code></td>
+<td data-label="Member"><code>id()</code></td>
+<td data-label="Signature"><code>public function id(): string</code></td>
 </tr>
 <tr>
-<td><code>tools()</code></td>
-<td><code>public function tools(): array</code></td>
+<td data-label="Member"><code>tools()</code></td>
+<td data-label="Signature"><code>public function tools(): array</code></td>
 </tr>
 <tr>
-<td><code>resources()</code></td>
-<td><code>public function resources(): array</code></td>
+<td data-label="Member"><code>resources()</code></td>
+<td data-label="Signature"><code>public function resources(): array</code></td>
 </tr>
 <tr>
-<td><code>prompts()</code></td>
-<td><code>public function prompts(): array</code></td>
+<td data-label="Member"><code>prompts()</code></td>
+<td data-label="Signature"><code>public function prompts(): array</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -208,28 +208,28 @@
 </thead>
 <tbody>
 <tr>
-<td><code>SAFE_METHODS</code></td>
-<td><code>public const SAFE_METHODS = ['GET', 'HEAD', 'OPTIONS'];</code></td>
+<td data-label="Member"><code>SAFE_METHODS</code></td>
+<td data-label="Signature"><code>public const SAFE_<wbr>METHODS = ['GET', 'HEAD', 'OPTIONS'];</code></td>
 </tr>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(private readonly TrustedProxies $proxies, private readonly ?ResponseFactoryInterface $responseFactory = null, private readonly ?StreamFactoryInterface $streamFactory = null, private readonly bool $allowSameSite = false, array $trustedOrigins = [], array $except = [], private readonly ?LoggerInterface $logger = null)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(private readonly TrustedProxies $proxies, private readonly ?ResponseFactory<wbr>Interface $responseFactory = null, private readonly ?StreamFactoryIn<wbr>terface $streamFactory = null, private readonly bool $allowSameSite = false, array $trustedOrigins = [], array $except = [], private readonly ?LoggerInterface $logger = null)</code></td>
 </tr>
 <tr>
-<td><code>process()</code></td>
-<td><code>public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface</code></td>
+<td data-label="Member"><code>process()</code></td>
+<td data-label="Signature"><code>public function process(ServerRe<wbr>questInterface $request, RequestHandlerIn<wbr>terface $handler): ResponseInterface</code></td>
 </tr>
 <tr>
-<td><code>allows()</code></td>
-<td><code>public function allows(string $method, string $path, ?string $secFetchSite, ?string $origin, ?string $requestOrigin): bool</code></td>
+<td data-label="Member"><code>allows()</code></td>
+<td data-label="Signature"><code>public function allows(string $method, string $path, ?string $secFetchSite, ?string $origin, ?string $requestOrigin): bool</code></td>
 </tr>
 <tr>
-<td><code>originFromServerParams()</code></td>
-<td><code>public static function originFromServerParams(array $serverParams, TrustedProxies $proxies): ?string</code></td>
+<td data-label="Member"><code>originFromServer<wbr>Params()</code></td>
+<td data-label="Signature"><code>public static function originFromServer<wbr>Params(array $serverParams, TrustedProxies $proxies): ?string</code></td>
 </tr>
 <tr>
-<td><code>canonicalOrigin()</code></td>
-<td><code>public static function canonicalOrigin(string $origin): ?string</code></td>
+<td data-label="Member"><code>canonicalOrigin()</code></td>
+<td data-label="Signature"><code>public static function canonicalOrigin(<wbr>string $origin): ?string</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -245,12 +245,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>build()</code></td>
-<td><code>public function build(\Throwable $e, ?LoggerInterface $logger = null): array</code></td>
+<td data-label="Member"><code>build()</code></td>
+<td data-label="Signature"><code>public function build(\Throwable $e, ?LoggerInterface $logger = null): array</code></td>
 </tr>
 <tr>
-<td><code>clientError()</code></td>
-<td><code>public function clientError(int $status): array</code></td>
+<td data-label="Member"><code>clientError()</code></td>
+<td data-label="Signature"><code>public function clientError(int $status): array</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -266,64 +266,64 @@
 </thead>
 <tbody>
 <tr>
-<td><code>STYLE_SRC_ATTR_MODES</code></td>
-<td><code>public const array STYLE_SRC_ATTR_MODES = ['inline', 'report', 'none'];</code></td>
+<td data-label="Member"><code>STYLE_<wbr>SRC_<wbr>ATTR_<wbr>MODES</code></td>
+<td data-label="Signature"><code>public const array STYLE_<wbr>SRC_<wbr>ATTR_<wbr>MODES = ['inline', 'report', 'none'];</code></td>
 </tr>
 <tr>
-<td><code>defaultCspPolicy()</code></td>
-<td><code>public static function defaultCspPolicy(): array</code></td>
+<td data-label="Member"><code>defaultCspPolicy()</code></td>
+<td data-label="Signature"><code>public static function defaultCspPolicy(): array</code></td>
 </tr>
 <tr>
-<td><code>defaultPermissionsPolicy()</code></td>
-<td><code>public static function defaultPermissionsPolicy(): array</code></td>
+<td data-label="Member"><code>defaultPermissio<wbr>nsPolicy()</code></td>
+<td data-label="Signature"><code>public static function defaultPermissio<wbr>nsPolicy(): array</code></td>
 </tr>
 <tr>
-<td><code>generateNonce()</code></td>
-<td><code>public static function generateNonce(): string</code></td>
+<td data-label="Member"><code>generateNonce()</code></td>
+<td data-label="Signature"><code>public static function generateNonce(): string</code></td>
 </tr>
 <tr>
-<td><code>buildCsp()</code></td>
-<td><code>public static function buildCsp(array $policy, string $nonce, ?string $reportUri = null): string</code></td>
+<td data-label="Member"><code>buildCsp()</code></td>
+<td data-label="Signature"><code>public static function buildCsp(array $policy, string $nonce, ?string $reportUri = null): string</code></td>
 </tr>
 <tr>
-<td><code>validateReportUri()</code></td>
-<td><code>public static function validateReportUri(string $uri): string</code></td>
+<td data-label="Member"><code>validateReportUri()</code></td>
+<td data-label="Signature"><code>public static function validateReportUr<wbr>i(string $uri): string</code></td>
 </tr>
 <tr>
-<td><code>mergePolicies()</code></td>
-<td><code>public static function mergePolicies(array $default, array $custom): array</code></td>
+<td data-label="Member"><code>mergePolicies()</code></td>
+<td data-label="Signature"><code>public static function mergePolicies(array $default, array $custom): array</code></td>
 </tr>
 <tr>
-<td><code>build()</code></td>
-<td><code>public static function build(array $policy, string $nonce, bool $isHttps, int $hstsMaxAge = 31536000, bool $hstsIncludeSubDomains = true, ?string $cspReportUri = null, bool $cspReportOnly = false, ?string $coop = 'same-origin', ?string $corp = null, ?array $permissionsPolicy = null, bool $hstsPreload = false, bool $trustedTypesEnabled = false, array $trustedTypesPolicies = ['default'], string $styleSrcAttr = 'inline'): array</code></td>
+<td data-label="Member"><code>build()</code></td>
+<td data-label="Signature"><code>public static function build(array $policy, string $nonce, bool $isHttps, int $hstsMaxAge = 31536000, bool $hstsIncludeSubD<wbr>omains = true, ?string $cspReportUri = null, bool $cspReportOnly = false, ?string $coop = 'same-origin', ?string $corp = null, ?array $permissionsPolicy = null, bool $hstsPreload = false, bool $trustedTypesEna<wbr>bled = false, array $trustedTypesPol<wbr>icies = ['default'], string $styleSrcAttr = 'inline'): array</code></td>
 </tr>
 <tr>
-<td><code>validateStyleSrcAttr()</code></td>
-<td><code>public static function validateStyleSrcAttr(string $mode): string</code></td>
+<td data-label="Member"><code>validateStyleSrc<wbr>Attr()</code></td>
+<td data-label="Signature"><code>public static function validateStyleSrc<wbr>Attr(string $mode): string</code></td>
 </tr>
 <tr>
-<td><code>buildHsts()</code></td>
-<td><code>public static function buildHsts(int $maxAge = 31536000, bool $includeSubDomains = true, bool $preload = false): string</code></td>
+<td data-label="Member"><code>buildHsts()</code></td>
+<td data-label="Signature"><code>public static function buildHsts(int $maxAge = 31536000, bool $includeSubDomains = true, bool $preload = false): string</code></td>
 </tr>
 <tr>
-<td><code>buildTrustedTypes()</code></td>
-<td><code>public static function buildTrustedTypes(array $policies): string</code></td>
+<td data-label="Member"><code>buildTrustedTypes()</code></td>
+<td data-label="Signature"><code>public static function buildTrustedType<wbr>s(array $policies): string</code></td>
 </tr>
 <tr>
-<td><code>noStoreApplies()</code></td>
-<td><code>public static function noStoreApplies(bool $enabled, string $path, array $paths): bool</code></td>
+<td data-label="Member"><code>noStoreApplies()</code></td>
+<td data-label="Signature"><code>public static function noStoreApplies(bool $enabled, string $path, array $paths): bool</code></td>
 </tr>
 <tr>
-<td><code>buildCoop()</code></td>
-<td><code>public static function buildCoop(string $value): string</code></td>
+<td data-label="Member"><code>buildCoop()</code></td>
+<td data-label="Signature"><code>public static function buildCoop(string $value): string</code></td>
 </tr>
 <tr>
-<td><code>buildCorp()</code></td>
-<td><code>public static function buildCorp(string $value): string</code></td>
+<td data-label="Member"><code>buildCorp()</code></td>
+<td data-label="Signature"><code>public static function buildCorp(string $value): string</code></td>
 </tr>
 <tr>
-<td><code>buildPermissionsPolicy()</code></td>
-<td><code>public static function buildPermissionsPolicy(array $policy): ?string</code></td>
+<td data-label="Member"><code>buildPermissions<wbr>Policy()</code></td>
+<td data-label="Signature"><code>public static function buildPermissions<wbr>Policy(array $policy): ?string</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -338,20 +338,20 @@
 </thead>
 <tbody>
 <tr>
-<td><code>directive()</code></td>
-<td><code>public static function directive(string $directive): ?string</code></td>
+<td data-label="Member"><code>directive()</code></td>
+<td data-label="Signature"><code>public static function directive(string $directive): ?string</code></td>
 </tr>
 <tr>
-<td><code>header()</code></td>
-<td><code>public static function header(string $header): ?string</code></td>
+<td data-label="Member"><code>header()</code></td>
+<td data-label="Signature"><code>public static function header(string $header): ?string</code></td>
 </tr>
 <tr>
-<td><code>directives()</code></td>
-<td><code>public static function directives(): array</code></td>
+<td data-label="Member"><code>directives()</code></td>
+<td data-label="Signature"><code>public static function directives(): array</code></td>
 </tr>
 <tr>
-<td><code>headers()</code></td>
-<td><code>public static function headers(): array</code></td>
+<td data-label="Member"><code>headers()</code></td>
+<td data-label="Signature"><code>public static function headers(): array</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -366,12 +366,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(private readonly TrustedProxies $proxies, ?array $cspPolicy = null, private readonly bool $rethrow = true, private readonly ?ResponseFactoryInterface $responseFactory = null, private readonly int $hstsMaxAge = 31536000, private readonly bool $hstsIncludeSubDomains = true, private readonly ?string $cspReportUri = null, private readonly bool $cspReportOnly = false, private readonly ?string $coop = 'same-origin', private readonly ?string $corp = null, private readonly ?array $permissionsPolicy = null, private readonly bool $hstsPreload = false, private readonly bool $trustedTypesEnabled = false, private readonly array $trustedTypesPolicies = ['default'], private readonly bool $noStoreEnabled = false, private readonly array $noStorePaths = [], private readonly string $styleSrcAttr = 'inline', private readonly ?LoggerInterface $logger = null)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(private readonly TrustedProxies $proxies, ?array $cspPolicy = null, private readonly bool $rethrow = true, private readonly ?ResponseFactory<wbr>Interface $responseFactory = null, private readonly int $hstsMaxAge = 31536000, private readonly bool $hstsIncludeSubD<wbr>omains = true, private readonly ?string $cspReportUri = null, private readonly bool $cspReportOnly = false, private readonly ?string $coop = 'same-origin', private readonly ?string $corp = null, private readonly ?array $permissionsPolicy = null, private readonly bool $hstsPreload = false, private readonly bool $trustedTypesEna<wbr>bled = false, private readonly array $trustedTypesPol<wbr>icies = ['default'], private readonly bool $noStoreEnabled = false, private readonly array $noStorePaths = [], private readonly string $styleSrcAttr = 'inline', private readonly ?LoggerInterface $logger = null)</code></td>
 </tr>
 <tr>
-<td><code>process()</code></td>
-<td><code>public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface</code></td>
+<td data-label="Member"><code>process()</code></td>
+<td data-label="Signature"><code>public function process(ServerRe<wbr>questInterface $request, RequestHandlerIn<wbr>terface $handler): ResponseInterface</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -386,8 +386,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(string $uri)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(string $uri)</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -402,32 +402,32 @@
 </thead>
 <tbody>
 <tr>
-<td><code>MAX_BODY_BYTES</code></td>
-<td><code>public const int MAX_BODY_BYTES = 16 * 1024;</code></td>
+<td data-label="Member"><code>MAX_BODY_BYTES</code></td>
+<td data-label="Signature"><code>public const int MAX_<wbr>BODY_<wbr>BYTES = 16 * 1024;</code></td>
 </tr>
 <tr>
-<td><code>MAX_REPORTS</code></td>
-<td><code>public const int MAX_REPORTS = 20;</code></td>
+<td data-label="Member"><code>MAX_REPORTS</code></td>
+<td data-label="Signature"><code>public const int MAX_<wbr>REPORTS = 20;</code></td>
 </tr>
 <tr>
-<td><code>MAX_FIELD_BYTES</code></td>
-<td><code>public const int MAX_FIELD_BYTES = 200;</code></td>
+<td data-label="Member"><code>MAX_FIELD_BYTES</code></td>
+<td data-label="Signature"><code>public const int MAX_<wbr>FIELD_<wbr>BYTES = 200;</code></td>
 </tr>
 <tr>
-<td><code>parse()</code></td>
-<td><code>public static function parse(string $contentType, string $body, ?int $declaredLength = null): array</code></td>
+<td data-label="Member"><code>parse()</code></td>
+<td data-label="Signature"><code>public static function parse(string $contentType, string $body, ?int $declaredLength = null): array</code></td>
 </tr>
 <tr>
-<td><code>answer()</code></td>
-<td><code>public static function answer(string $method, string $contentType, string $body, ?int $declaredLength, ?LoggerInterface $logger = null, ?RequestMetrics $metrics = null): array</code></td>
+<td data-label="Member"><code>answer()</code></td>
+<td data-label="Signature"><code>public static function answer(string $method, string $contentType, string $body, ?int $declaredLength, ?LoggerInterface $logger = null, ?RequestMetrics $metrics = null): array</code></td>
 </tr>
 <tr>
-<td><code>logLine()</code></td>
-<td><code>public static function logLine(array $violation): string</code></td>
+<td data-label="Member"><code>logLine()</code></td>
+<td data-label="Signature"><code>public static function logLine(array $violation): string</code></td>
 </tr>
 <tr>
-<td><code>declaredLength()</code></td>
-<td><code>public static function declaredLength(mixed $value): ?int</code></td>
+<td data-label="Member"><code>declaredLength()</code></td>
+<td data-label="Signature"><code>public static function declaredLength(m<wbr>ixed $value): ?int</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -442,16 +442,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>DEFAULT_PATH</code></td>
-<td><code>public const string DEFAULT_PATH = '/csp-report';</code></td>
+<td data-label="Member"><code>DEFAULT_PATH</code></td>
+<td data-label="Signature"><code>public const string DEFAULT_<wbr>PATH = '/<wbr>csp-report';</code></td>
 </tr>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(private readonly ResponseFactoryInterface $responseFactory, private readonly StreamFactoryInterface $streamFactory, private readonly string $path = self::DEFAULT_PATH, private readonly ?LoggerInterface $logger = null, private readonly ?RequestMetrics $metrics = null)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(private readonly ResponseFactoryI<wbr>nterface $responseFactory, private readonly StreamFactoryInt<wbr>erface $streamFactory, private readonly string $path = self::<wbr>DEFAULT_<wbr>PATH, private readonly ?LoggerInterface $logger = null, private readonly ?RequestMetrics $metrics = null)</code></td>
 </tr>
 <tr>
-<td><code>process()</code></td>
-<td><code>public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface</code></td>
+<td data-label="Member"><code>process()</code></td>
+<td data-label="Signature"><code>public function process(ServerRe<wbr>questInterface $request, RequestHandlerIn<wbr>terface $handler): ResponseInterface</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -467,12 +467,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(private readonly ResponseFactoryInterface $responseFactory, private readonly StreamFactoryInterface $streamFactory, private readonly string $path = '/up')</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(private readonly ResponseFactoryI<wbr>nterface $responseFactory, private readonly StreamFactoryInt<wbr>erface $streamFactory, private readonly string $path = '/<wbr>up')</code></td>
 </tr>
 <tr>
-<td><code>process()</code></td>
-<td><code>public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface</code></td>
+<td data-label="Member"><code>process()</code></td>
+<td data-label="Signature"><code>public function process(ServerRe<wbr>questInterface $request, RequestHandlerIn<wbr>terface $handler): ResponseInterface</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -487,56 +487,56 @@
 </thead>
 <tbody>
 <tr>
-<td><code>DEFAULT_PATH</code></td>
-<td><code>public const string DEFAULT_PATH = '/ready';</code></td>
+<td data-label="Member"><code>DEFAULT_PATH</code></td>
+<td data-label="Signature"><code>public const string DEFAULT_<wbr>PATH = '/<wbr>ready';</code></td>
 </tr>
 <tr>
-<td><code>PASS</code></td>
-<td><code>public const string PASS = 'pass';</code></td>
+<td data-label="Member"><code>PASS</code></td>
+<td data-label="Signature"><code>public const string PASS = 'pass';</code></td>
 </tr>
 <tr>
-<td><code>WARN</code></td>
-<td><code>public const string WARN = 'warn';</code></td>
+<td data-label="Member"><code>WARN</code></td>
+<td data-label="Signature"><code>public const string WARN = 'warn';</code></td>
 </tr>
 <tr>
-<td><code>FAIL</code></td>
-<td><code>public const string FAIL = 'fail';</code></td>
+<td data-label="Member"><code>FAIL</code></td>
+<td data-label="Signature"><code>public const string FAIL = 'fail';</code></td>
 </tr>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(private readonly ?LoggerInterface $logger = null)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(private readonly ?LoggerInterface $logger = null)</code></td>
 </tr>
 <tr>
-<td><code>standard()</code></td>
-<td><code>public static function standard(TrustedProxies $proxies, callable $buildHeaders, bool $cspReportOnly = false, string $styleSrcAttr = 'inline', ?LoggerInterface $logger = null): self</code></td>
+<td data-label="Member"><code>standard()</code></td>
+<td data-label="Signature"><code>public static function standard(Trusted<wbr>Proxies $proxies, callable $buildHeaders, bool $cspReportOnly = false, string $styleSrcAttr = 'inline', ?LoggerInterface $logger = null): self</code></td>
 </tr>
 <tr>
-<td><code>displayErrorsOn()</code></td>
-<td><code>public static function displayErrorsOn(): bool</code></td>
+<td data-label="Member"><code>displayErrorsOn()</code></td>
+<td data-label="Signature"><code>public static function displayErrorsOn(): bool</code></td>
 </tr>
 <tr>
-<td><code>withHeaders()</code></td>
-<td><code>public function withHeaders(callable $buildHeaders, bool $cspReportOnly = false, string $styleSrcAttr = 'inline', bool $registered = true): self</code></td>
+<td data-label="Member"><code>withHeaders()</code></td>
+<td data-label="Signature"><code>public function withHeaders(call<wbr>able $buildHeaders, bool $cspReportOnly = false, string $styleSrcAttr = 'inline', bool $registered = true): self</code></td>
 </tr>
 <tr>
-<td><code>withTrustedProxies()</code></td>
-<td><code>public function withTrustedProxies(TrustedProxies $proxies): self</code></td>
+<td data-label="Member"><code>withTrustedProxi<wbr>es()</code></td>
+<td data-label="Signature"><code>public function withTrustedProxi<wbr>es(TrustedProxie<wbr>s $proxies): self</code></td>
 </tr>
 <tr>
-<td><code>withDebugOutput()</code></td>
-<td><code>public function withDebugOutput(bool $on): self</code></td>
+<td data-label="Member"><code>withDebugOutput()</code></td>
+<td data-label="Signature"><code>public function withDebugOutput(<wbr>bool $on): self</code></td>
 </tr>
 <tr>
-<td><code>withCheck()</code></td>
-<td><code>public function withCheck(string $name, callable $check): self</code></td>
+<td data-label="Member"><code>withCheck()</code></td>
+<td data-label="Signature"><code>public function withCheck(string $name, callable $check): self</code></td>
 </tr>
 <tr>
-<td><code>names()</code></td>
-<td><code>public function names(): array</code></td>
+<td data-label="Member"><code>names()</code></td>
+<td data-label="Signature"><code>public function names(): array</code></td>
 </tr>
 <tr>
-<td><code>response()</code></td>
-<td><code>public function response(): array</code></td>
+<td data-label="Member"><code>response()</code></td>
+<td data-label="Signature"><code>public function response(): array</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -551,12 +551,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(private readonly ResponseFactoryInterface $responseFactory, private readonly StreamFactoryInterface $streamFactory, private readonly Readiness $readiness, private readonly string $path = Readiness::DEFAULT_PATH)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(private readonly ResponseFactoryI<wbr>nterface $responseFactory, private readonly StreamFactoryInt<wbr>erface $streamFactory, private readonly Readiness $readiness, private readonly string $path = Readiness::<wbr>DEFAULT_<wbr>PATH)</code></td>
 </tr>
 <tr>
-<td><code>process()</code></td>
-<td><code>public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface</code></td>
+<td data-label="Member"><code>process()</code></td>
+<td data-label="Signature"><code>public function process(ServerRe<wbr>questInterface $request, RequestHandlerIn<wbr>terface $handler): ResponseInterface</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -573,12 +573,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>register()</code></td>
-<td><code>public function register(): void</code></td>
+<td data-label="Member"><code>register()</code></td>
+<td data-label="Signature"><code>public function register(): void</code></td>
 </tr>
 <tr>
-<td><code>boot()</code></td>
-<td><code>public function boot(): void</code></td>
+<td data-label="Member"><code>boot()</code></td>
+<td data-label="Signature"><code>public function boot(): void</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -593,12 +593,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>register()</code></td>
-<td><code>public static function register(ExceptionHandler $handler): void</code></td>
+<td data-label="Member"><code>register()</code></td>
+<td data-label="Signature"><code>public static function register(Excepti<wbr>onHandler $handler): void</code></td>
 </tr>
 <tr>
-<td><code>render()</code></td>
-<td><code>public static function render(HttpExceptionInterface $e, Request $request): ?Response</code></td>
+<td data-label="Member"><code>render()</code></td>
+<td data-label="Signature"><code>public static function render(HttpExcep<wbr>tionInterface $e, Request $request): ?Response</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -613,16 +613,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>handle()</code></td>
-<td><code>public function handle(Request $request, Closure $next): Response</code></td>
+<td data-label="Member"><code>handle()</code></td>
+<td data-label="Signature"><code>public function handle(Request $request, Closure $next): Response</code></td>
 </tr>
 <tr>
-<td><code>configuredHeaders()</code></td>
-<td><code>public static function configuredHeaders(array $policy, string $nonce, bool $isHttps): array</code></td>
+<td data-label="Member"><code>configuredHeaders()</code></td>
+<td data-label="Signature"><code>public static function configuredHeader<wbr>s(array $policy, string $nonce, bool $isHttps): array</code></td>
 </tr>
 <tr>
-<td><code>styleSrcAttr()</code></td>
-<td><code>public static function styleSrcAttr(): string</code></td>
+<td data-label="Member"><code>styleSrcAttr()</code></td>
+<td data-label="Signature"><code>public static function styleSrcAttr(): string</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -638,8 +638,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>handle()</code></td>
-<td><code>public function handle(Request $request, Closure $next): Response</code></td>
+<td data-label="Member"><code>handle()</code></td>
+<td data-label="Signature"><code>public function handle(Request $request, Closure $next): Response</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -654,8 +654,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>handle()</code></td>
-<td><code>public function handle(Request $request, Closure $next): Response</code></td>
+<td data-label="Member"><code>handle()</code></td>
+<td data-label="Signature"><code>public function handle(Request $request, Closure $next): Response</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -670,8 +670,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>handle()</code></td>
-<td><code>public function handle(Request $request, Closure $next): Response</code></td>
+<td data-label="Member"><code>handle()</code></td>
+<td data-label="Signature"><code>public function handle(Request $request, Closure $next): Response</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -686,16 +686,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>MAX_BODY_BYTES</code></td>
-<td><code>public const int MAX_BODY_BYTES = CspReport::MAX_BODY_BYTES;</code></td>
+<td data-label="Member"><code>MAX_BODY_BYTES</code></td>
+<td data-label="Signature"><code>public const int MAX_<wbr>BODY_<wbr>BYTES = CspReport::<wbr>MAX_<wbr>BODY_<wbr>BYTES;</code></td>
 </tr>
 <tr>
-<td><code>MAX_REPORTS</code></td>
-<td><code>public const int MAX_REPORTS = CspReport::MAX_REPORTS;</code></td>
+<td data-label="Member"><code>MAX_REPORTS</code></td>
+<td data-label="Signature"><code>public const int MAX_<wbr>REPORTS = CspReport::<wbr>MAX_<wbr>REPORTS;</code></td>
 </tr>
 <tr>
-<td><code>__invoke()</code></td>
-<td><code>public function __invoke(Request $request): Response</code></td>
+<td data-label="Member"><code>__invoke()</code></td>
+<td data-label="Signature"><code>public function __<wbr>invoke(Request $request): Response</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -710,24 +710,24 @@
 </thead>
 <tbody>
 <tr>
-<td><code>DEFAULT_PATH</code></td>
-<td><code>public const string DEFAULT_PATH = '/csp-report';</code></td>
+<td data-label="Member"><code>DEFAULT_PATH</code></td>
+<td data-label="Signature"><code>public const string DEFAULT_<wbr>PATH = '/<wbr>csp-report';</code></td>
 </tr>
 <tr>
-<td><code>ROUTE_NAME</code></td>
-<td><code>public const string ROUTE_NAME = 'helmet.csp-report';</code></td>
+<td data-label="Member"><code>ROUTE_NAME</code></td>
+<td data-label="Signature"><code>public const string ROUTE_<wbr>NAME = 'helmet.<wbr>csp-report';</code></td>
 </tr>
 <tr>
-<td><code>DEFAULT_THROTTLE</code></td>
-<td><code>public const string DEFAULT_THROTTLE = 'throttle:60,1';</code></td>
+<td data-label="Member"><code>DEFAULT_<wbr>THROTTLE</code></td>
+<td data-label="Signature"><code>public const string DEFAULT_<wbr>THROTTLE = 'throttle:<wbr>60,<wbr>1';</code></td>
 </tr>
 <tr>
-<td><code>registerMacro()</code></td>
-<td><code>public static function registerMacro(): void</code></td>
+<td data-label="Member"><code>registerMacro()</code></td>
+<td data-label="Signature"><code>public static function registerMacro(): void</code></td>
 </tr>
 <tr>
-<td><code>register()</code></td>
-<td><code>public static function register(string $path = self::DEFAULT_PATH, ?string $throttle = self::DEFAULT_THROTTLE): \Illuminate\Routing\Route</code></td>
+<td data-label="Member"><code>register()</code></td>
+<td data-label="Signature"><code>public static function register(string $path = self::<wbr>DEFAULT_<wbr>PATH, ?string $throttle = self::<wbr>DEFAULT_<wbr>THROTTLE): \Illuminate\Rout<wbr>ing\Route</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -742,8 +742,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__invoke()</code></td>
-<td><code>public function __invoke(Request $request): Response</code></td>
+<td data-label="Member"><code>__invoke()</code></td>
+<td data-label="Signature"><code>public function __<wbr>invoke(Request $request): Response</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -759,20 +759,20 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(private readonly RequestMetricsBinding $binding)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(private readonly RequestMetricsBi<wbr>nding $binding)</code></td>
 </tr>
 <tr>
-<td><code>handle()</code></td>
-<td><code>public function handle(Request $request, Closure $next): mixed</code></td>
+<td data-label="Member"><code>handle()</code></td>
+<td data-label="Signature"><code>public function handle(Request $request, Closure $next): mixed</code></td>
 </tr>
 <tr>
-<td><code>terminate()</code></td>
-<td><code>public function terminate(Request $request, Response $response): void</code></td>
+<td data-label="Member"><code>terminate()</code></td>
+<td data-label="Signature"><code>public function terminate(Request $request, Response $response): void</code></td>
 </tr>
 <tr>
-<td><code>routeGroup()</code></td>
-<td><code>public static function routeGroup(Request $request): string</code></td>
+<td data-label="Member"><code>routeGroup()</code></td>
+<td data-label="Signature"><code>public static function routeGroup(Request $request): string</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -787,16 +787,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(private readonly ?LoggerInterface $logger = null)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(private readonly ?LoggerInterface $logger = null)</code></td>
 </tr>
 <tr>
-<td><code>configured()</code></td>
-<td><code>public static function configured(): bool</code></td>
+<td data-label="Member"><code>configured()</code></td>
+<td data-label="Signature"><code>public static function configured(): bool</code></td>
 </tr>
 <tr>
-<td><code>get()</code></td>
-<td><code>public function get(): ?RequestMetrics</code></td>
+<td data-label="Member"><code>get()</code></td>
+<td data-label="Signature"><code>public function get(): ?RequestMetrics</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -811,24 +811,24 @@
 </thead>
 <tbody>
 <tr>
-<td><code>DEFAULT_PATH</code></td>
-<td><code>public const string DEFAULT_PATH = '/metrics';</code></td>
+<td data-label="Member"><code>DEFAULT_PATH</code></td>
+<td data-label="Signature"><code>public const string DEFAULT_<wbr>PATH = '/<wbr>metrics';</code></td>
 </tr>
 <tr>
-<td><code>ROUTE_NAME</code></td>
-<td><code>public const string ROUTE_NAME = 'helmet.metrics';</code></td>
+<td data-label="Member"><code>ROUTE_NAME</code></td>
+<td data-label="Signature"><code>public const string ROUTE_<wbr>NAME = 'helmet.<wbr>metrics';</code></td>
 </tr>
 <tr>
-<td><code>DEFAULT_THROTTLE</code></td>
-<td><code>public const string DEFAULT_THROTTLE = 'throttle:60,1';</code></td>
+<td data-label="Member"><code>DEFAULT_<wbr>THROTTLE</code></td>
+<td data-label="Signature"><code>public const string DEFAULT_<wbr>THROTTLE = 'throttle:<wbr>60,<wbr>1';</code></td>
 </tr>
 <tr>
-<td><code>registerMacro()</code></td>
-<td><code>public static function registerMacro(): void</code></td>
+<td data-label="Member"><code>registerMacro()</code></td>
+<td data-label="Signature"><code>public static function registerMacro(): void</code></td>
 </tr>
 <tr>
-<td><code>register()</code></td>
-<td><code>public static function register(string $path = self::DEFAULT_PATH, ?string $throttle = self::DEFAULT_THROTTLE): \Illuminate\Routing\Route</code></td>
+<td data-label="Member"><code>register()</code></td>
+<td data-label="Signature"><code>public static function register(string $path = self::<wbr>DEFAULT_<wbr>PATH, ?string $throttle = self::<wbr>DEFAULT_<wbr>THROTTLE): \Illuminate\Rout<wbr>ing\Route</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -843,20 +843,20 @@
 </thead>
 <tbody>
 <tr>
-<td><code>ROUTE_NAME</code></td>
-<td><code>public const string ROUTE_NAME = 'helmet.ready';</code></td>
+<td data-label="Member"><code>ROUTE_NAME</code></td>
+<td data-label="Signature"><code>public const string ROUTE_<wbr>NAME = 'helmet.<wbr>ready';</code></td>
 </tr>
 <tr>
-<td><code>CHECKS_DEFAULT</code></td>
-<td><code>public const string CHECKS_DEFAULT = 'helmet_ready_checks';</code></td>
+<td data-label="Member"><code>CHECKS_DEFAULT</code></td>
+<td data-label="Signature"><code>public const string CHECKS_<wbr>DEFAULT = 'helmet_<wbr>ready_<wbr>checks';</code></td>
 </tr>
 <tr>
-<td><code>registerMacro()</code></td>
-<td><code>public static function registerMacro(): void</code></td>
+<td data-label="Member"><code>registerMacro()</code></td>
+<td data-label="Signature"><code>public static function registerMacro(): void</code></td>
 </tr>
 <tr>
-<td><code>register()</code></td>
-<td><code>public static function register(string $path = Readiness::DEFAULT_PATH, array $checks = [], ?string $throttle = null): \Illuminate\Routing\Route</code></td>
+<td data-label="Member"><code>register()</code></td>
+<td data-label="Signature"><code>public static function register(string $path = Readiness::<wbr>DEFAULT_<wbr>PATH, array $checks = [], ?string $throttle = null): \Illuminate\Rout<wbr>ing\Route</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -871,8 +871,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__invoke()</code></td>
-<td><code>public function __invoke(Request $request): Response</code></td>
+<td data-label="Member"><code>__invoke()</code></td>
+<td data-label="Signature"><code>public function __<wbr>invoke(Request $request): Response</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -888,28 +888,28 @@
 </thead>
 <tbody>
 <tr>
-<td><code>create()</code></td>
-<td><code>public static function create(string $channel, string $streamOrPath, string $level = 'info', ?string $requestId = null): LoggerInterface</code></td>
+<td data-label="Member"><code>create()</code></td>
+<td data-label="Signature"><code>public static function create(string $channel, string $streamOrPath, string $level = 'info', ?string $requestId = null): LoggerInterface</code></td>
 </tr>
 <tr>
-<td><code>requestId()</code></td>
-<td><code>public static function requestId(): string</code></td>
+<td data-label="Member"><code>requestId()</code></td>
+<td data-label="Signature"><code>public static function requestId(): string</code></td>
 </tr>
 <tr>
-<td><code>isValidRequestId()</code></td>
-<td><code>public static function isValidRequestId(string $id): bool</code></td>
+<td data-label="Member"><code>isValidRequestId()</code></td>
+<td data-label="Signature"><code>public static function isValidRequestId<wbr>(string $id): bool</code></td>
 </tr>
 <tr>
-<td><code>addRequestId()</code></td>
-<td><code>public static function addRequestId(LogRecord $record): LogRecord</code></td>
+<td data-label="Member"><code>addRequestId()</code></td>
+<td data-label="Signature"><code>public static function addRequestId(Log<wbr>Record $record): LogRecord</code></td>
 </tr>
 <tr>
-<td><code>addRequestContext()</code></td>
-<td><code>public static function addRequestContext(LogRecord $record): LogRecord</code></td>
+<td data-label="Member"><code>addRequestContext()</code></td>
+<td data-label="Signature"><code>public static function addRequestContex<wbr>t(LogRecord $record): LogRecord</code></td>
 </tr>
 <tr>
-<td><code>redact()</code></td>
-<td><code>public static function redact(LogRecord $record): LogRecord</code></td>
+<td data-label="Member"><code>redact()</code></td>
+<td data-label="Signature"><code>public static function redact(LogRecord $record): LogRecord</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -925,20 +925,20 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(?Adapter $storage = null, ?PolicySource $policy = null, ?DateTimeInterface $now = null, ?string $version = null, ?RequestMetrics $requests = null, ?array $stackPackages = null)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(?Adapter $storage = null, ?PolicySource $policy = null, ?DateTimeInterface $now = null, ?string $version = null, ?RequestMetrics $requests = null, ?array $stackPackages = null)</code></td>
 </tr>
 <tr>
-<td><code>render()</code></td>
-<td><code>public function render(): string</code></td>
+<td data-label="Member"><code>render()</code></td>
+<td data-label="Signature"><code>public function render(): string</code></td>
 </tr>
 <tr>
-<td><code>mimeType()</code></td>
-<td><code>public static function mimeType(): string</code></td>
+<td data-label="Member"><code>mimeType()</code></td>
+<td data-label="Signature"><code>public static function mimeType(): string</code></td>
 </tr>
 <tr>
-<td><code>phpMinor()</code></td>
-<td><code>public static function phpMinor(): string</code></td>
+<td data-label="Member"><code>phpMinor()</code></td>
+<td data-label="Signature"><code>public static function phpMinor(): string</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -953,44 +953,44 @@
 </thead>
 <tbody>
 <tr>
-<td><code>BUCKETS</code></td>
-<td><code>public const array BUCKETS = [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0];</code></td>
+<td data-label="Member"><code>BUCKETS</code></td>
+<td data-label="Signature"><code>public const array BUCKETS = [0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0];</code></td>
 </tr>
 <tr>
-<td><code>UNMATCHED</code></td>
-<td><code>public const string UNMATCHED = 'unmatched';</code></td>
+<td data-label="Member"><code>UNMATCHED</code></td>
+<td data-label="Signature"><code>public const string UNMATCHED = 'unmatched';</code></td>
 </tr>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(Adapter $storage)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(Adapter $storage)</code></td>
 </tr>
 <tr>
-<td><code>observe()</code></td>
-<td><code>public function observe(string $route, string $method, int $status, float $seconds): void</code></td>
+<td data-label="Member"><code>observe()</code></td>
+<td data-label="Signature"><code>public function observe(string $route, string $method, int $status, float $seconds): void</code></td>
 </tr>
 <tr>
-<td><code>cspViolation()</code></td>
-<td><code>public function cspViolation(string $directive): void</code></td>
+<td data-label="Member"><code>cspViolation()</code></td>
+<td data-label="Signature"><code>public function cspViolation(string $directive): void</code></td>
 </tr>
 <tr>
-<td><code>samples()</code></td>
-<td><code>public function samples(): array</code></td>
+<td data-label="Member"><code>samples()</code></td>
+<td data-label="Signature"><code>public function samples(): array</code></td>
 </tr>
 <tr>
-<td><code>routeLabel()</code></td>
-<td><code>public static function routeLabel(string $route): string</code></td>
+<td data-label="Member"><code>routeLabel()</code></td>
+<td data-label="Signature"><code>public static function routeLabel(string $route): string</code></td>
 </tr>
 <tr>
-<td><code>methodLabel()</code></td>
-<td><code>public static function methodLabel(string $method): string</code></td>
+<td data-label="Member"><code>methodLabel()</code></td>
+<td data-label="Signature"><code>public static function methodLabel(string $method): string</code></td>
 </tr>
 <tr>
-<td><code>statusLabel()</code></td>
-<td><code>public static function statusLabel(int $status): string</code></td>
+<td data-label="Member"><code>statusLabel()</code></td>
+<td data-label="Signature"><code>public static function statusLabel(int $status): string</code></td>
 </tr>
 <tr>
-<td><code>directiveLabel()</code></td>
-<td><code>public static function directiveLabel(string $directive): string</code></td>
+<td data-label="Member"><code>directiveLabel()</code></td>
+<td data-label="Signature"><code>public static function directiveLabel(s<wbr>tring $directive): string</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1005,28 +1005,28 @@
 </thead>
 <tbody>
 <tr>
-<td><code>DRIVERS</code></td>
-<td><code>public const array DRIVERS = ['apcu', 'redis', 'sqlite'];</code></td>
+<td data-label="Member"><code>DRIVERS</code></td>
+<td data-label="Signature"><code>public const array DRIVERS = ['apcu', 'redis', 'sqlite'];</code></td>
 </tr>
 <tr>
-<td><code>PREFIX</code></td>
-<td><code>public const string PREFIX = 'helmet_metrics';</code></td>
+<td data-label="Member"><code>PREFIX</code></td>
+<td data-label="Signature"><code>public const string PREFIX = 'helmet_<wbr>metrics';</code></td>
 </tr>
 <tr>
-<td><code>isOn()</code></td>
-<td><code>public static function isOn(?string $driver): bool</code></td>
+<td data-label="Member"><code>isOn()</code></td>
+<td data-label="Signature"><code>public static function isOn(?string $driver): bool</code></td>
 </tr>
 <tr>
-<td><code>create()</code></td>
-<td><code>public static function create(?string $driver, ?string $redisUrl = null, ?string $sqlitePath = null): ?Adapter</code></td>
+<td data-label="Member"><code>create()</code></td>
+<td data-label="Signature"><code>public static function create(?string $driver, ?string $redisUrl = null, ?string $sqlitePath = null): ?Adapter</code></td>
 </tr>
 <tr>
-<td><code>defaultSqlitePath()</code></td>
-<td><code>public static function defaultSqlitePath(): string</code></td>
+<td data-label="Member"><code>defaultSqlitePath()</code></td>
+<td data-label="Signature"><code>public static function defaultSqlitePath(): string</code></td>
 </tr>
 <tr>
-<td><code>redisOptions()</code></td>
-<td><code>public static function redisOptions(string $url): array</code></td>
+<td data-label="Member"><code>redisOptions()</code></td>
+<td data-label="Signature"><code>public static function redisOptions(string $url): array</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1043,24 +1043,24 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(?RequestMetrics $metrics, float $startedAt, string $method, ?LoggerInterface $logger = null)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(?Reque<wbr>stMetrics $metrics, float $startedAt, string $method, ?LoggerInterface $logger = null)</code></td>
 </tr>
 <tr>
-<td><code>off()</code></td>
-<td><code>public static function off(): self</code></td>
+<td data-label="Member"><code>off()</code></td>
+<td data-label="Signature"><code>public static function off(): self</code></td>
 </tr>
 <tr>
-<td><code>isOn()</code></td>
-<td><code>public function isOn(): bool</code></td>
+<td data-label="Member"><code>isOn()</code></td>
+<td data-label="Signature"><code>public function isOn(): bool</code></td>
 </tr>
 <tr>
-<td><code>route()</code></td>
-<td><code>public function route(string $group): self</code></td>
+<td data-label="Member"><code>route()</code></td>
+<td data-label="Signature"><code>public function route(string $group): self</code></td>
 </tr>
 <tr>
-<td><code>finish()</code></td>
-<td><code>public function finish(?int $status = null, ?float $now = null): void</code></td>
+<td data-label="Member"><code>finish()</code></td>
+<td data-label="Signature"><code>public function finish(?int $status = null, ?float $now = null): void</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1075,12 +1075,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(private readonly bool $enabled, ?string $token, private readonly IpAllowList $allow)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(private readonly bool $enabled, ?string $token, private readonly IpAllowList $allow)</code></td>
 </tr>
 <tr>
-<td><code>decide()</code></td>
-<td><code>public function decide(?string $requestToken, string $clientIp): MetricsDecision</code></td>
+<td data-label="Member"><code>decide()</code></td>
+<td data-label="Signature"><code>public function decide(?string $requestToken, string $clientIp): MetricsDecision</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1095,32 +1095,32 @@
 </thead>
 <tbody>
 <tr>
-<td><code>disabled()</code></td>
-<td><code>public static function disabled(): self</code></td>
+<td data-label="Member"><code>disabled()</code></td>
+<td data-label="Signature"><code>public static function disabled(): self</code></td>
 </tr>
 <tr>
-<td><code>misconfigured()</code></td>
-<td><code>public static function misconfigured(): self</code></td>
+<td data-label="Member"><code>misconfigured()</code></td>
+<td data-label="Signature"><code>public static function misconfigured(): self</code></td>
 </tr>
 <tr>
-<td><code>denied()</code></td>
-<td><code>public static function denied(): self</code></td>
+<td data-label="Member"><code>denied()</code></td>
+<td data-label="Signature"><code>public static function denied(): self</code></td>
 </tr>
 <tr>
-<td><code>allowed()</code></td>
-<td><code>public static function allowed(): self</code></td>
+<td data-label="Member"><code>allowed()</code></td>
+<td data-label="Signature"><code>public static function allowed(): self</code></td>
 </tr>
 <tr>
-<td><code>status()</code></td>
-<td><code>public function status(): int</code></td>
+<td data-label="Member"><code>status()</code></td>
+<td data-label="Signature"><code>public function status(): int</code></td>
 </tr>
 <tr>
-<td><code>reason()</code></td>
-<td><code>public function reason(): string</code></td>
+<td data-label="Member"><code>reason()</code></td>
+<td data-label="Signature"><code>public function reason(): string</code></td>
 </tr>
 <tr>
-<td><code>isAllowed()</code></td>
-<td><code>public function isAllowed(): bool</code></td>
+<td data-label="Member"><code>isAllowed()</code></td>
+<td data-label="Signature"><code>public function isAllowed(): bool</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1135,12 +1135,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>from()</code></td>
-<td><code>public static function from(?string $authorizationHeader): ?string</code></td>
+<td data-label="Member"><code>from()</code></td>
+<td data-label="Signature"><code>public static function from(?string $authorizationHe<wbr>ader): ?string</code></td>
 </tr>
 <tr>
-<td><code>fromServer()</code></td>
-<td><code>public static function fromServer(array $server, ?array $headers = null): ?string</code></td>
+<td data-label="Member"><code>fromServer()</code></td>
+<td data-label="Signature"><code>public static function fromServer(array $server, ?array $headers = null): ?string</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1156,20 +1156,20 @@
 </thead>
 <tbody>
 <tr>
-<td><code>TRUSTED_HEADERS</code></td>
-<td><code>public const TRUSTED_HEADERS = ['X-Forwarded-For', 'X-Forwarded-Proto'];</code></td>
+<td data-label="Member"><code>TRUSTED_HEADERS</code></td>
+<td data-label="Signature"><code>public const TRUSTED_<wbr>HEADERS = ['X-Forwarded-For', 'X-Forwarded-Proto'];</code></td>
 </tr>
 <tr>
-<td><code>proxies()</code></td>
-<td><code>public static function proxies(string $name): array</code></td>
+<td data-label="Member"><code>proxies()</code></td>
+<td data-label="Signature"><code>public static function proxies(string $name): array</code></td>
 </tr>
 <tr>
-<td><code>exists()</code></td>
-<td><code>public static function exists(string $name): bool</code></td>
+<td data-label="Member"><code>exists()</code></td>
+<td data-label="Signature"><code>public static function exists(string $name): bool</code></td>
 </tr>
 <tr>
-<td><code>names()</code></td>
-<td><code>public static function names(): array</code></td>
+<td data-label="Member"><code>names()</code></td>
+<td data-label="Signature"><code>public static function names(): array</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1184,8 +1184,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(string $name)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(string $name)</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1201,8 +1201,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>components()</code></td>
-<td><code>public function components(): array;</code></td>
+<td data-label="Member"><code>components()</code></td>
+<td data-label="Signature"><code>public function components(): array;</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1217,12 +1217,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(private readonly string $path)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(private readonly string $path)</code></td>
 </tr>
 <tr>
-<td><code>components()</code></td>
-<td><code>public function components(): array</code></td>
+<td data-label="Member"><code>components()</code></td>
+<td data-label="Signature"><code>public function components(): array</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1239,32 +1239,32 @@
 </thead>
 <tbody>
 <tr>
-<td><code>ACTIVE</code></td>
-<td><code>public const ACTIVE = 'active';</code></td>
+<td data-label="Member"><code>ACTIVE</code></td>
+<td data-label="Signature"><code>public const ACTIVE = 'active';</code></td>
 </tr>
 <tr>
-<td><code>SECURITY</code></td>
-<td><code>public const SECURITY = 'security';</code></td>
+<td data-label="Member"><code>SECURITY</code></td>
+<td data-label="Signature"><code>public const SECURITY = 'security';</code></td>
 </tr>
 <tr>
-<td><code>EOL</code></td>
-<td><code>public const EOL = 'eol';</code></td>
+<td data-label="Member"><code>EOL</code></td>
+<td data-label="Signature"><code>public const EOL = 'eol';</code></td>
 </tr>
 <tr>
-<td><code>UNKNOWN</code></td>
-<td><code>public const UNKNOWN = 'unknown';</code></td>
+<td data-label="Member"><code>UNKNOWN</code></td>
+<td data-label="Signature"><code>public const UNKNOWN = 'unknown';</code></td>
 </tr>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(private readonly DateTimeInterface $now, private readonly array $components)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(private readonly DateTimeInterface $now, private readonly array $components)</code></td>
 </tr>
 <tr>
-<td><code>status()</code></td>
-<td><code>public function status(string $component, string $version): string</code></td>
+<td data-label="Member"><code>status()</code></td>
+<td data-label="Signature"><code>public function status(string $component, string $version): string</code></td>
 </tr>
 <tr>
-<td><code>securityUntil()</code></td>
-<td><code>public function securityUntil(string $component, string $version): ?DateTimeImmutable</code></td>
+<td data-label="Member"><code>securityUntil()</code></td>
+<td data-label="Signature"><code>public function securityUntil(st<wbr>ring $component, string $version): ?DateTimeImmutable</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1279,12 +1279,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(private readonly PolicySource $source, private readonly DateTimeInterface $now)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(private readonly PolicySource $source, private readonly DateTimeInterface $now)</code></td>
 </tr>
 <tr>
-<td><code>warning()</code></td>
-<td><code>public function warning(string $component, string $version): ?string</code></td>
+<td data-label="Member"><code>warning()</code></td>
+<td data-label="Signature"><code>public function warning(string $component, string $version): ?string</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1300,8 +1300,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>resolve()</code></td>
-<td><code>public static function resolve(array $serverParams, TrustedProxies $proxies, ?LoggerInterface $logger = null): string</code></td>
+<td data-label="Member"><code>resolve()</code></td>
+<td data-label="Signature"><code>public static function resolve(array $serverParams, TrustedProxies $proxies, ?LoggerInterface $logger = null): string</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1316,8 +1316,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>isHttps()</code></td>
-<td><code>public static function isHttps(array $serverParams, TrustedProxies $proxies): bool</code></td>
+<td data-label="Member"><code>isHttps()</code></td>
+<td data-label="Signature"><code>public static function isHttps(array $serverParams, TrustedProxies $proxies): bool</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1332,16 +1332,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(array $entries = [])</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(array $entries = [])</code></td>
 </tr>
 <tr>
-<td><code>allows()</code></td>
-<td><code>public function allows(string $ip): bool</code></td>
+<td data-label="Member"><code>allows()</code></td>
+<td data-label="Signature"><code>public function allows(string $ip): bool</code></td>
 </tr>
 <tr>
-<td><code>isEmpty()</code></td>
-<td><code>public function isEmpty(): bool</code></td>
+<td data-label="Member"><code>isEmpty()</code></td>
+<td data-label="Signature"><code>public function isEmpty(): bool</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1356,28 +1356,28 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(array $proxies = [])</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(array $proxies = [])</code></td>
 </tr>
 <tr>
-<td><code>isTrusted()</code></td>
-<td><code>public function isTrusted(string $ip): bool</code></td>
+<td data-label="Member"><code>isTrusted()</code></td>
+<td data-label="Signature"><code>public function isTrusted(string $ip): bool</code></td>
 </tr>
 <tr>
-<td><code>unmapIpv4MappedIpv6()</code></td>
-<td><code>public static function unmapIpv4MappedIpv6(string $ip): string</code></td>
+<td data-label="Member"><code>unmapIpv4MappedI<wbr>pv6()</code></td>
+<td data-label="Signature"><code>public static function unmapIpv4MappedI<wbr>pv6(string $ip): string</code></td>
 </tr>
 <tr>
-<td><code>isEmpty()</code></td>
-<td><code>public function isEmpty(): bool</code></td>
+<td data-label="Member"><code>isEmpty()</code></td>
+<td data-label="Signature"><code>public function isEmpty(): bool</code></td>
 </tr>
 <tr>
-<td><code>count()</code></td>
-<td><code>public function count(): int</code></td>
+<td data-label="Member"><code>count()</code></td>
+<td data-label="Signature"><code>public function count(): int</code></td>
 </tr>
 <tr>
-<td><code>broadEntries()</code></td>
-<td><code>public function broadEntries(): array</code></td>
+<td data-label="Member"><code>broadEntries()</code></td>
+<td data-label="Signature"><code>public function broadEntries(): array</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1393,32 +1393,32 @@
 </thead>
 <tbody>
 <tr>
-<td><code>__construct()</code></td>
-<td><code>public function __construct(private readonly string $environment, private readonly bool $enabled = true, ?string $policyPath = null, private readonly array $components = [], ?DateTimeInterface $now = null, private readonly ?bool $forced = null, private readonly ?string $label = null)</code></td>
+<td data-label="Member"><code>__construct()</code></td>
+<td data-label="Signature"><code>public function __<wbr>construct(private readonly string $environment, private readonly bool $enabled = true, ?string $policyPath = null, private readonly array $components = [], ?DateTimeInterface $now = null, private readonly ?bool $forced = null, private readonly ?string $label = null)</code></td>
 </tr>
 <tr>
-<td><code>shouldShow()</code></td>
-<td><code>public function shouldShow(): bool</code></td>
+<td data-label="Member"><code>shouldShow()</code></td>
+<td data-label="Signature"><code>public function shouldShow(): bool</code></td>
 </tr>
 <tr>
-<td><code>force()</code></td>
-<td><code>public static function force(mixed $value): ?bool</code></td>
+<td data-label="Member"><code>force()</code></td>
+<td data-label="Signature"><code>public static function force(mixed $value): ?bool</code></td>
 </tr>
 <tr>
-<td><code>forcedShows()</code></td>
-<td><code>public static function forcedShows(?bool $forced, string $environment): bool</code></td>
+<td data-label="Member"><code>forcedShows()</code></td>
+<td data-label="Signature"><code>public static function forcedShows(?bool $forced, string $environment): bool</code></td>
 </tr>
 <tr>
-<td><code>showsFor()</code></td>
-<td><code>public static function showsFor(string $environment): bool</code></td>
+<td data-label="Member"><code>showsFor()</code></td>
+<td data-label="Signature"><code>public static function showsFor(string $environment): bool</code></td>
 </tr>
 <tr>
-<td><code>environment()</code></td>
-<td><code>public function environment(): string</code></td>
+<td data-label="Member"><code>environment()</code></td>
+<td data-label="Signature"><code>public function environment(): string</code></td>
 </tr>
 <tr>
-<td><code>html()</code></td>
-<td><code>public function html(): string</code></td>
+<td data-label="Member"><code>html()</code></td>
+<td data-label="Signature"><code>public function html(): string</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1435,16 +1435,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>SECURE_AUTO</code></td>
-<td><code>public const SECURE_AUTO = 'auto';</code></td>
+<td data-label="Member"><code>SECURE_AUTO</code></td>
+<td data-label="Signature"><code>public const SECURE_<wbr>AUTO = 'auto';</code></td>
 </tr>
 <tr>
-<td><code>SECURE_ALWAYS</code></td>
-<td><code>public const SECURE_ALWAYS = 'always';</code></td>
+<td data-label="Member"><code>SECURE_ALWAYS</code></td>
+<td data-label="Signature"><code>public const SECURE_<wbr>ALWAYS = 'always';</code></td>
 </tr>
 <tr>
-<td><code>apply()</code></td>
-<td><code>public static function apply(bool $https, ?array $settings = null, string $secureMode = self::SECURE_AUTO): void</code></td>
+<td data-label="Member"><code>apply()</code></td>
+<td data-label="Signature"><code>public static function apply(bool $https, ?array $settings = null, string $secureMode = self::<wbr>SECURE_<wbr>AUTO): void</code></td>
 </tr>
 </tbody>
 </table></div>
@@ -1460,8 +1460,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>get()</code></td>
-<td><code>public static function get(string $key): ?string</code></td>
+<td data-label="Member"><code>get()</code></td>
+<td data-label="Signature"><code>public static function get(string $key): ?string</code></td>
 </tr>
 </tbody>
 </table></div>

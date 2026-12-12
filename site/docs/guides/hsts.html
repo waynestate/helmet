@@ -8,10 +8,10 @@
 <meta name="description" content="The default HSTS is max-age=31536000 with includeSubDomains, sent on HTTPS responses only, and it rolls out in stages.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/helmet.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
 <link rel="alternate" type="text/markdown" href="hsts.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -66,22 +66,22 @@
 </thead>
 <tbody>
 <tr>
-<td><code>HELMET_HSTS_MAX_AGE</code></td>
-<td><code>helmet.hsts</code></td>
-<td><code>31536000</code></td>
-<td>The HSTS <code>max-age</code> in seconds, sent on HTTPS only. It must not be negative.</td>
+<td data-label="Variable"><code>HELMET_HSTS_MAX_AGE</code></td>
+<td data-label="Config key"><code>helmet.hsts</code></td>
+<td data-label="Default"><code>31536000</code></td>
+<td data-label="What it does">The HSTS <code>max-age</code> in seconds, sent on HTTPS only. It must not be negative.</td>
 </tr>
 <tr>
-<td><code>HELMET_HSTS_INCLUDE_SUBDOMAINS</code></td>
-<td><code>helmet.hsts_include_subdomains</code></td>
-<td><code>true</code></td>
-<td>Set <code>false</code> to omit the HSTS <code>includeSubDomains</code> directive.</td>
+<td data-label="Variable"><code>HELMET_HSTS_INCLUDE_SUBDOMAINS</code></td>
+<td data-label="Config key"><code>helmet.<wbr>hsts_<wbr>include_<wbr>subdomains</code></td>
+<td data-label="Default"><code>true</code></td>
+<td data-label="What it does">Set <code>false</code> to omit the HSTS <code>includeSubDomains</code> directive.</td>
 </tr>
 <tr>
-<td><code>HELMET_HSTS_PRELOAD</code></td>
-<td><code>helmet.hsts_preload</code></td>
-<td><code>false</code></td>
-<td>Set <code>true</code> to append the <code>preload</code> directive to HSTS. Requires <code>max-age</code> of at least one year and <code>includeSubDomains</code>. Preload is hard to undo: once a browser has preloaded the domain it refuses plain-HTTP connections until the entry is removed.</td>
+<td data-label="Variable"><code>HELMET_HSTS_PRELOAD</code></td>
+<td data-label="Config key"><code>helmet.<wbr>hsts_<wbr>preload</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="What it does">Set <code>true</code> to append the <code>preload</code> directive to HSTS. Requires <code>max-age</code> of at least one year and <code>includeSubDomains</code>. Preload is hard to undo: once a browser has preloaded the domain it refuses plain-HTTP connections until the entry is removed.</td>
 </tr>
 </tbody>
 </table></div>

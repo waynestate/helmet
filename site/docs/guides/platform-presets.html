@@ -8,10 +8,10 @@
 <meta name="description" content="A preset names a platform&#039;s trusted-proxy list, so an app does not hard-code an address that belongs to the platform, not the app.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/helmet.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
 <link rel="alternate" type="text/markdown" href="platform-presets.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -52,12 +52,12 @@
 </thead>
 <tbody>
 <tr>
-<td><code>citadel</code></td>
-<td>the Docker bridge gateway to the HA-Proxy front (see <a href="running-off-citadel.html">Running off Citadel</a>)</td>
+<td data-label="Preset"><code>citadel</code></td>
+<td data-label="Trusted proxies">the Docker bridge gateway to the HA-Proxy front (see <a href="running-off-citadel.html">Running off Citadel</a>)</td>
 </tr>
 <tr>
-<td><code>docker</code></td>
-<td>none: a plain Docker network with no front proxy</td>
+<td data-label="Preset"><code>docker</code></td>
+<td data-label="Trusted proxies">none: a plain Docker network with no front proxy</td>
 </tr>
 </tbody>
 </table></div>
@@ -87,16 +87,16 @@
 </thead>
 <tbody>
 <tr>
-<td><code>Presets::proxies(string $name)</code></td>
-<td>The trusted proxies for a preset, as a list of addresses. Throws <code>UnknownPresetException</code> if the preset is not known.</td>
+<td data-label="Method"><code>Presets::<wbr>proxies(string $name)</code></td>
+<td data-label="What it returns">The trusted proxies for a preset, as a list of addresses. Throws <code>UnknownPresetExc<wbr>eption</code> if the preset is not known.</td>
 </tr>
 <tr>
-<td><code>Presets::exists(string $name)</code></td>
-<td>Whether a preset is known.</td>
+<td data-label="Method"><code>Presets::<wbr>exists(string $name)</code></td>
+<td data-label="What it returns">Whether a preset is known.</td>
 </tr>
 <tr>
-<td><code>Presets::names()</code></td>
-<td>The known preset names.</td>
+<td data-label="Method"><code>Presets::<wbr>names()</code></td>
+<td data-label="What it returns">The known preset names.</td>
 </tr>
 </tbody>
 </table></div>

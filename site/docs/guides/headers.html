@@ -8,10 +8,10 @@
 <meta name="description" content="Every response gets the same set of security headers, built by one shared function.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/helmet.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
 <link rel="alternate" type="text/markdown" href="headers.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -53,40 +53,40 @@
 </thead>
 <tbody>
 <tr>
-<td><code>Content-Security-Policy</code></td>
-<td>the WayneUI default policy, plus a per-request nonce and <code>strict-dynamic</code></td>
+<td data-label="Header"><code>Content-Security-Policy</code></td>
+<td data-label="Value">the WayneUI default policy, plus a per-request nonce and <code>strict-dynamic</code></td>
 </tr>
 <tr>
-<td><code>X-Content-Type-Options</code></td>
-<td><code>nosniff</code></td>
+<td data-label="Header"><code>X-Content-Type-Options</code></td>
+<td data-label="Value"><code>nosniff</code></td>
 </tr>
 <tr>
-<td><code>X-Frame-Options</code></td>
-<td><code>SAMEORIGIN</code></td>
+<td data-label="Header"><code>X-Frame-Options</code></td>
+<td data-label="Value"><code>SAMEORIGIN</code></td>
 </tr>
 <tr>
-<td><code>Referrer-Policy</code></td>
-<td><code>strict-origin-when-cross-origin</code></td>
+<td data-label="Header"><code>Referrer-Policy</code></td>
+<td data-label="Value"><code>strict-origin-when-cross-origin</code></td>
 </tr>
 <tr>
-<td><code>Permissions-Policy</code></td>
-<td><code>camera=(), geolocation=(), microphone=(), payment=(), usb=()</code> by default, configurable</td>
+<td data-label="Header"><code>Permissions-Policy</code></td>
+<td data-label="Value"><code>camera=(), geolocation=(), microphone=(), payment=(), usb=()</code> by default, configurable</td>
 </tr>
 <tr>
-<td><code>Cross-Origin-Opener-Policy</code></td>
-<td><code>same-origin</code> by default, configurable, <code>null</code> sends no header</td>
+<td data-label="Header"><code>Cross-Origin-Opener-Policy</code></td>
+<td data-label="Value"><code>same-origin</code> by default, configurable, <code>null</code> sends no header</td>
 </tr>
 <tr>
-<td><code>Cross-Origin-Resource-Policy</code></td>
-<td>not sent by default, opt-in</td>
+<td data-label="Header"><code>Cross-Origin-Resource-Policy</code></td>
+<td data-label="Value">not sent by default, opt-in</td>
 </tr>
 <tr>
-<td><code>Cross-Origin-Embedder-Policy</code></td>
-<td>not sent by default, opt-in</td>
+<td data-label="Header"><code>Cross-Origin-Embedder-Policy</code></td>
+<td data-label="Value">not sent by default, opt-in</td>
 </tr>
 <tr>
-<td><code>Strict-Transport-Security</code></td>
-<td><code>max-age=31536000; includeSubDomains</code> by default, HTTPS only, configurable</td>
+<td data-label="Header"><code>Strict-Transport-Security</code></td>
+<td data-label="Value"><code>max-age=31536000; includeSubDomains</code> by default, HTTPS only, configurable</td>
 </tr>
 </tbody>
 </table></div>
@@ -103,52 +103,52 @@
 </thead>
 <tbody>
 <tr>
-<td><code>default-src</code></td>
-<td><code>'self'</code></td>
+<td data-label="Directive"><code>default-src</code></td>
+<td data-label="Sources"><code>'self'</code></td>
 </tr>
 <tr>
-<td><code>style-src</code></td>
-<td><code>'self'</code>, <code>https://wayneui.apps.wayne.edu</code></td>
+<td data-label="Directive"><code>style-src</code></td>
+<td data-label="Sources"><code>'self'</code>, <code>https://<wbr>wayneui.<wbr>apps.<wbr>wayne.<wbr>edu</code></td>
 </tr>
 <tr>
-<td><code>style-src-attr</code></td>
-<td><code>'unsafe-inline'</code></td>
+<td data-label="Directive"><code>style-src-attr</code></td>
+<td data-label="Sources"><code>'unsafe-inline'</code></td>
 </tr>
 <tr>
-<td><code>style-src-elem</code></td>
-<td><code>'self'</code>, <code>https://wayneui.apps.wayne.edu</code></td>
+<td data-label="Directive"><code>style-src-elem</code></td>
+<td data-label="Sources"><code>'self'</code>, <code>https://<wbr>wayneui.<wbr>apps.<wbr>wayne.<wbr>edu</code></td>
 </tr>
 <tr>
-<td><code>script-src</code></td>
-<td><code>'self'</code>, <code>https://wayneui.apps.wayne.edu</code></td>
+<td data-label="Directive"><code>script-src</code></td>
+<td data-label="Sources"><code>'self'</code>, <code>https://<wbr>wayneui.<wbr>apps.<wbr>wayne.<wbr>edu</code></td>
 </tr>
 <tr>
-<td><code>font-src</code></td>
-<td><code>'self'</code>, <code>data:</code>, <code>https://wayneui.apps.wayne.edu</code></td>
+<td data-label="Directive"><code>font-src</code></td>
+<td data-label="Sources"><code>'self'</code>, <code>data:</code>, <code>https://<wbr>wayneui.<wbr>apps.<wbr>wayne.<wbr>edu</code></td>
 </tr>
 <tr>
-<td><code>img-src</code></td>
-<td><code>'self'</code>, <code>data:</code>, <code>https://wayneui.apps.wayne.edu</code></td>
+<td data-label="Directive"><code>img-src</code></td>
+<td data-label="Sources"><code>'self'</code>, <code>data:</code>, <code>https://<wbr>wayneui.<wbr>apps.<wbr>wayne.<wbr>edu</code></td>
 </tr>
 <tr>
-<td><code>connect-src</code></td>
-<td><code>'self'</code>, <code>https://wayneui.apps.wayne.edu</code></td>
+<td data-label="Directive"><code>connect-src</code></td>
+<td data-label="Sources"><code>'self'</code>, <code>https://<wbr>wayneui.<wbr>apps.<wbr>wayne.<wbr>edu</code></td>
 </tr>
 <tr>
-<td><code>base-uri</code></td>
-<td><code>'self'</code></td>
+<td data-label="Directive"><code>base-uri</code></td>
+<td data-label="Sources"><code>'self'</code></td>
 </tr>
 <tr>
-<td><code>object-src</code></td>
-<td><code>'none'</code></td>
+<td data-label="Directive"><code>object-src</code></td>
+<td data-label="Sources"><code>'none'</code></td>
 </tr>
 <tr>
-<td><code>form-action</code></td>
-<td><code>'self'</code></td>
+<td data-label="Directive"><code>form-action</code></td>
+<td data-label="Sources"><code>'self'</code></td>
 </tr>
 <tr>
-<td><code>frame-ancestors</code></td>
-<td><code>'self'</code></td>
+<td data-label="Directive"><code>frame-ancestors</code></td>
+<td data-label="Sources"><code>'self'</code></td>
 </tr>
 </tbody>
 </table></div>

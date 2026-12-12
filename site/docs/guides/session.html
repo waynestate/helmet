@@ -8,10 +8,10 @@
 <meta name="description" content="SessionHardening::apply() sets the session ini values, including a __Host- prefixed cookie name on HTTPS, before the session starts.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/helmet.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
 <link rel="alternate" type="text/markdown" href="session.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -56,54 +56,54 @@
 </thead>
 <tbody>
 <tr>
-<td><code>session.use_strict_mode</code></td>
-<td><code>1</code></td>
-<td>Rejects session IDs the server did not issue, which blocks fixation.</td>
+<td data-label="Setting"><code>session.use_strict_mode</code></td>
+<td data-label="Value"><code>1</code></td>
+<td data-label="Why">Rejects session IDs the server did not issue, which blocks fixation.</td>
 </tr>
 <tr>
-<td><code>session.use_only_cookies</code></td>
-<td><code>1</code></td>
-<td>The session ID travels only in the cookie, never in a URL.</td>
+<td data-label="Setting"><code>session.use_only_cookies</code></td>
+<td data-label="Value"><code>1</code></td>
+<td data-label="Why">The session ID travels only in the cookie, never in a URL.</td>
 </tr>
 <tr>
-<td><code>session.cookie_httponly</code></td>
-<td><code>1</code></td>
-<td>JavaScript cannot read the session cookie.</td>
+<td data-label="Setting"><code>session.cookie_httponly</code></td>
+<td data-label="Value"><code>1</code></td>
+<td data-label="Why">JavaScript cannot read the session cookie.</td>
 </tr>
 <tr>
-<td><code>session.cookie_samesite</code></td>
-<td><code>Lax</code></td>
-<td>Cuts cross-site session reuse.</td>
+<td data-label="Setting"><code>session.cookie_samesite</code></td>
+<td data-label="Value"><code>Lax</code></td>
+<td data-label="Why">Cuts cross-site session reuse.</td>
 </tr>
 <tr>
-<td><code>session.cookie_secure</code></td>
-<td><code>1</code> on HTTPS, or always in <code>always</code> mode, unset otherwise</td>
-<td>The cookie is sent only over TLS, and plain-HTTP setups keep working.</td>
+<td data-label="Setting"><code>session.cookie_secure</code></td>
+<td data-label="Value"><code>1</code> on HTTPS, or always in <code>always</code> mode, unset otherwise</td>
+<td data-label="Why">The cookie is sent only over TLS, and plain-HTTP setups keep working.</td>
 </tr>
 <tr>
-<td><code>session.cookie_lifetime</code></td>
-<td><code>0</code></td>
-<td>A browser-session cookie: it ends when the browser closes.</td>
+<td data-label="Setting"><code>session.cookie_lifetime</code></td>
+<td data-label="Value"><code>0</code></td>
+<td data-label="Why">A browser-session cookie: it ends when the browser closes.</td>
 </tr>
 <tr>
-<td><code>session.cache_limiter</code></td>
-<td><code>nocache</code></td>
-<td>Pages cannot be cached and replayed with the session attached.</td>
+<td data-label="Setting"><code>session.cache_limiter</code></td>
+<td data-label="Value"><code>nocache</code></td>
+<td data-label="Why">Pages cannot be cached and replayed with the session attached.</td>
 </tr>
 <tr>
-<td><code>session.cookie_path</code></td>
-<td><code>/</code></td>
-<td>The usual scope, and required by the <code>__Host-</code> prefix.</td>
+<td data-label="Setting"><code>session.cookie_path</code></td>
+<td data-label="Value"><code>/</code></td>
+<td data-label="Why">The usual scope, and required by the <code>__Host-</code> prefix.</td>
 </tr>
 <tr>
-<td><code>session.cookie_domain</code></td>
-<td>empty</td>
-<td>Host-only: the cookie is not sent to sibling subdomains.</td>
+<td data-label="Setting"><code>session.cookie_domain</code></td>
+<td data-label="Value">empty</td>
+<td data-label="Why">Host-only: the cookie is not sent to sibling subdomains.</td>
 </tr>
 <tr>
-<td><code>session.name</code></td>
-<td><code>__Host-WSUSESSID</code> on HTTPS, <code>WSUSESSID</code> on HTTP</td>
-<td>A generic name reveals less, and the <code>__Host-</code> prefix makes the browser reject the cookie unless it is <code>Secure</code>, <code>Path=/</code> and has no <code>Domain</code>.</td>
+<td data-label="Setting"><code>session.name</code></td>
+<td data-label="Value"><code>__<wbr>Host-WSUSESSID</code> on HTTPS, <code>WSUSESSID</code> on HTTP</td>
+<td data-label="Why">A generic name reveals less, and the <code>__Host-</code> prefix makes the browser reject the cookie unless it is <code>Secure</code>, <code>Path=/</code> and has no <code>Domain</code>.</td>
 </tr>
 </tbody>
 </table></div>

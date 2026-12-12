@@ -8,10 +8,10 @@
 <meta name="description" content="Whether HELMET&#039;s default CSP keeps style-src-attr &#039;unsafe-inline&#039;, and the flag that lets an app go stricter today.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/helmet.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
 <link rel="alternate" type="text/markdown" href="0001-style-src-attr.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -56,29 +56,29 @@
 </thead>
 <tbody>
 <tr>
-<td>1. Keep <code>'unsafe-inline'</code> (today)</td>
-<td>WayneUI pages render as designed</td>
-<td>the overlay and CSS-leak risks above stay open to any HTML injection</td>
+<td data-label="Option">1. Keep <code>'unsafe-inline'</code> (today)</td>
+<td data-label="What it does">WayneUI pages render as designed</td>
+<td data-label="Cost">the overlay and CSS-leak risks above stay open to any HTML injection</td>
 </tr>
 <tr>
-<td>2. <code>'none'</code> by default</td>
-<td>blocks every inline style attribute</td>
-<td>breaks WayneUI layouts silently, in every app at once, on upgrade</td>
+<td data-label="Option">2. <code>'none'</code> by default</td>
+<td data-label="What it does">blocks every inline style attribute</td>
+<td data-label="Cost">breaks WayneUI layouts silently, in every app at once, on upgrade</td>
 </tr>
 <tr>
-<td>3. <code>'unsafe-hashes'</code> plus hashes</td>
-<td>allows only known attribute values</td>
-<td>needs a hash per distinct value; WayneUI's computed values (widths, spacing) make the list endless, and every WayneUI release would change it</td>
+<td data-label="Option">3. <code>'unsafe-hashes'</code> plus hashes</td>
+<td data-label="What it does">allows only known attribute values</td>
+<td data-label="Cost">needs a hash per distinct value; WayneUI's computed values (widths, spacing) make the list endless, and every WayneUI release would change it</td>
 </tr>
 <tr>
-<td>4. Report first, then decide</td>
-<td>enforce today's policy, and send a report-only probe with <code>style-src-attr 'none'</code></td>
-<td>one more header; reports need a report destination to be useful outside the browser console</td>
+<td data-label="Option">4. Report first, then decide</td>
+<td data-label="What it does">enforce today's policy, and send a report-only probe with <code>style-src-attr 'none'</code></td>
+<td data-label="Cost">one more header; reports need a report destination to be useful outside the browser console</td>
 </tr>
 <tr>
-<td>5. WayneUI moves to classes</td>
-<td>WayneUI replaces inline styles with utility classes or CSS custom properties set from a nonce'd stylesheet</td>
-<td>WayneUI's work, on WayneUI's schedule; computed sizes need a different technique</td>
+<td data-label="Option">5. WayneUI moves to classes</td>
+<td data-label="What it does">WayneUI replaces inline styles with utility classes or CSS custom properties set from a nonce'd stylesheet</td>
+<td data-label="Cost">WayneUI's work, on WayneUI's schedule; computed sizes need a different technique</td>
 </tr>
 </tbody>
 </table></div>

@@ -8,10 +8,10 @@
 <meta name="description" content="An app on raw PHP calls helmet_boot() once at the top of its front controller, before anything is echoed, and is done.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/helmet.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
 <link rel="alternate" type="text/markdown" href="usage-raw-php.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -103,29 +103,29 @@ $helmet = helmet_boot([
 </thead>
 <tbody>
 <tr>
-<td><code>helmet.request_refused</code></td>
-<td>the request-forgery guard answers <code>403</code></td>
-<td><code>event</code> (<code>request_refused</code>), <code>method</code> (upper case), <code>path</code> (no query string), <code>sec_fetch_site</code> (<code>same-origin</code>, <code>same-site</code>, <code>cross-site</code>, <code>none</code>, <code>other</code>, or null when the header is absent), <code>origin_present</code> (bool)</td>
+<td data-label="Message"><code>helmet.request_refused</code></td>
+<td data-label="When">the request-forgery guard answers <code>403</code></td>
+<td data-label="Context keys"><code>event</code> (<code>request_refused</code>), <code>method</code> (upper case), <code>path</code> (no query string), <code>sec_fetch_site</code> (<code>same-origin</code>, <code>same-site</code>, <code>cross-site</code>, <code>none</code>, <code>other</code>, or null when the header is absent), <code>origin_present</code> (bool)</td>
 </tr>
 <tr>
-<td><code>helmet.forwarded_for_rejected</code></td>
-<td><code>ClientIp::resolve()</code> fails closed on an unparseable <code>X-Forwarded-For</code> entry: in <code>helmet_metrics()</code> and in the Laravel metrics endpoint</td>
-<td><code>event</code> (<code>forwarded_for_rejected</code>), <code>reason</code> (<code>unparseable_entry</code>), <code>peer</code> (the trusted peer address)</td>
+<td data-label="Message"><code>helmet.forwarded_for_rejected</code></td>
+<td data-label="When"><code>ClientIp::<wbr>resolve()</code> fails closed on an unparseable <code>X-Forwarded-For</code> entry: in <code>helmet_<wbr>metrics()</code> and in the Laravel metrics endpoint</td>
+<td data-label="Context keys"><code>event</code> (<code>forwarded_<wbr>for_<wbr>rejected</code>), <code>reason</code> (<code>unparseable_<wbr>entry</code>), <code>peer</code> (the trusted peer address)</td>
 </tr>
 <tr>
-<td><code>helmet.forwarded_proto_rejected</code></td>
-<td>the HTTPS check sees <code>X-Forwarded-Proto</code> from a peer that is not a trusted proxy, and ignores it: in <code>helmet_boot()</code>, <code>SecurityHeadersMiddleware</code> and the Laravel <code>SecurityHeaders</code> middleware</td>
-<td><code>event</code> (<code>forwarded_proto_rejected</code>), <code>reason</code> (<code>untrusted_peer</code>), <code>peer</code> (the untrusted peer address)</td>
+<td data-label="Message"><code>helmet.forwarded_proto_rejected</code></td>
+<td data-label="When">the HTTPS check sees <code>X-Forwarded-Proto</code> from a peer that is not a trusted proxy, and ignores it: in <code>helmet_boot()</code>, <code>SecurityHeadersM<wbr>iddleware</code> and the Laravel <code>SecurityHeaders</code> middleware</td>
+<td data-label="Context keys"><code>event</code> (<code>forwarded_<wbr>proto_<wbr>rejected</code>), <code>reason</code> (<code>untrusted_peer</code>), <code>peer</code> (the untrusted peer address)</td>
 </tr>
 <tr>
-<td><code>helmet.broad_trusted_proxy</code></td>
-<td>the app boots with a broad entry in its trusted-proxy list (an IPv4 range shorter than <code>/16</code> or an IPv6 range shorter than <code>/48</code>)</td>
-<td><code>event</code> (<code>broad_trusted_proxy</code>), <code>entries</code> (the broad entries, as configured)</td>
+<td data-label="Message"><code>helmet.broad_trusted_proxy</code></td>
+<td data-label="When">the app boots with a broad entry in its trusted-proxy list (an IPv4 range shorter than <code>/16</code> or an IPv6 range shorter than <code>/48</code>)</td>
+<td data-label="Context keys"><code>event</code> (<code>broad_<wbr>trusted_<wbr>proxy</code>), <code>entries</code> (the broad entries, as configured)</td>
 </tr>
 <tr>
-<td><code>helmet.debug_enabled_in_production</code></td>
-<td>the Laravel adapter boots with <code>app.debug</code> true in the production environment</td>
-<td><code>event</code> (<code>debug_enabled_in_production</code>)</td>
+<td data-label="Message"><code>helmet.debug_enabled_in_production</code></td>
+<td data-label="When">the Laravel adapter boots with <code>app.debug</code> true in the production environment</td>
+<td data-label="Context keys"><code>event</code> (<code>debug_<wbr>enabled_<wbr>in_<wbr>production</code>)</td>
 </tr>
 </tbody>
 </table></div>

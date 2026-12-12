@@ -8,10 +8,10 @@
 <meta name="description" content="The Laravel adapter is a service provider, three always-on middlewares, an optional request-forgery guard, and a config file.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/helmet.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
 <link rel="alternate" type="text/markdown" href="usage-laravel.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -76,166 +76,166 @@
 </thead>
 <tbody>
 <tr>
-<td><code>HELMET_SCOPE</code></td>
-<td><code>helmet.scope</code></td>
-<td><code>global</code></td>
-<td><code>global</code> puts <code>SecurityHeaders</code> in the kernel's global middleware; <code>web</code> keeps it in the <code>web</code> group only. <code>InjectRibbon</code> always stays in <code>web</code>.</td>
+<td data-label="Variable"><code>HELMET_SCOPE</code></td>
+<td data-label="Config key"><code>helmet.scope</code></td>
+<td data-label="Default"><code>global</code></td>
+<td data-label="What it does"><code>global</code> puts <code>SecurityHeaders</code> in the kernel's global middleware; <code>web</code> keeps it in the <code>web</code> group only. <code>InjectRibbon</code> always stays in <code>web</code>.</td>
 </tr>
 <tr>
-<td><code>HELMET_PRESET</code></td>
-<td><code>helmet.preset</code></td>
-<td>none</td>
-<td>A platform preset name (<code>citadel</code> or <code>docker</code>) that supplies the trusted proxies. Read from the environment, else from Playbook (see <a href="wsu-values.html">WSU values (Playbook)</a>). <code>HELMET_PROXIES</code> wins when both are set. An unknown name throws, even when <code>HELMET_PROXIES</code> is set.</td>
+<td data-label="Variable"><code>HELMET_PRESET</code></td>
+<td data-label="Config key"><code>helmet.preset</code></td>
+<td data-label="Default">none</td>
+<td data-label="What it does">A platform preset name (<code>citadel</code> or <code>docker</code>) that supplies the trusted proxies. Read from the environment, else from Playbook (see <a href="wsu-values.html">WSU values (Playbook)</a>). <code>HELMET_PROXIES</code> wins when both are set. An unknown name throws, even when <code>HELMET_PROXIES</code> is set.</td>
 </tr>
 <tr>
-<td><code>HELMET_PROXIES</code></td>
-<td><code>helmet.proxies</code></td>
-<td>none</td>
-<td>Comma-separated IPs or CIDR ranges allowed to set <code>X-Forwarded-Proto</code>. Wins over <code>HELMET_PRESET</code>. Also copied to <code>trustedproxy.proxies</code> when the app has not set it. An explicitly empty value (<code>HELMET_PROXIES=</code>) trusts nobody, even when <code>HELMET_PRESET</code> is set; only an unset variable falls back to the preset.</td>
+<td data-label="Variable"><code>HELMET_PROXIES</code></td>
+<td data-label="Config key"><code>helmet.proxies</code></td>
+<td data-label="Default">none</td>
+<td data-label="What it does">Comma-separated IPs or CIDR ranges allowed to set <code>X-Forwarded-Proto</code>. Wins over <code>HELMET_PRESET</code>. Also copied to <code>trustedproxy.<wbr>proxies</code> when the app has not set it. An explicitly empty value (<code>HELMET_PROXIES=</code>) trusts nobody, even when <code>HELMET_PRESET</code> is set; only an unset variable falls back to the preset.</td>
 </tr>
 <tr>
-<td><code>HELMET_WARN_BROAD_PROXIES</code></td>
-<td><code>helmet.warn_broad_proxies</code></td>
-<td><code>true</code></td>
-<td>Set <code>false</code> to silence the <code>helmet.broad_trusted_proxy</code> boot warning when the trusted-proxy list holds a broad entry (an IPv4 range shorter than <code>/16</code> or an IPv6 range shorter than <code>/48</code>).</td>
+<td data-label="Variable"><code>HELMET_WARN_BROAD_PROXIES</code></td>
+<td data-label="Config key"><code>helmet.<wbr>warn_<wbr>broad_<wbr>proxies</code></td>
+<td data-label="Default"><code>true</code></td>
+<td data-label="What it does">Set <code>false</code> to silence the <code>helmet.<wbr>broad_<wbr>trusted_<wbr>proxy</code> boot warning when the trusted-proxy list holds a broad entry (an IPv4 range shorter than <code>/16</code> or an IPv6 range shorter than <code>/48</code>).</td>
 </tr>
 <tr>
-<td><code>HELMET_CSP</code></td>
-<td><code>helmet.csp</code></td>
-<td>the core default policy</td>
-<td>A JSON policy array, merged over the default (see below). Empty or invalid JSON keeps the default.</td>
+<td data-label="Variable"><code>HELMET_CSP</code></td>
+<td data-label="Config key"><code>helmet.csp</code></td>
+<td data-label="Default">the core default policy</td>
+<td data-label="What it does">A JSON policy array, merged over the default (see below). Empty or invalid JSON keeps the default.</td>
 </tr>
 <tr>
-<td><code>HELMET_HSTS_MAX_AGE</code></td>
-<td><code>helmet.hsts</code></td>
-<td><code>31536000</code></td>
-<td>The HSTS <code>max-age</code> in seconds, sent on HTTPS only. It must not be negative.</td>
+<td data-label="Variable"><code>HELMET_HSTS_MAX_AGE</code></td>
+<td data-label="Config key"><code>helmet.hsts</code></td>
+<td data-label="Default"><code>31536000</code></td>
+<td data-label="What it does">The HSTS <code>max-age</code> in seconds, sent on HTTPS only. It must not be negative.</td>
 </tr>
 <tr>
-<td><code>HELMET_HSTS_INCLUDE_SUBDOMAINS</code></td>
-<td><code>helmet.hsts_include_subdomains</code></td>
-<td><code>true</code></td>
-<td>Set <code>false</code> to omit the HSTS <code>includeSubDomains</code> directive.</td>
+<td data-label="Variable"><code>HELMET_HSTS_INCLUDE_SUBDOMAINS</code></td>
+<td data-label="Config key"><code>helmet.<wbr>hsts_<wbr>include_<wbr>subdomains</code></td>
+<td data-label="Default"><code>true</code></td>
+<td data-label="What it does">Set <code>false</code> to omit the HSTS <code>includeSubDomains</code> directive.</td>
 </tr>
 <tr>
-<td><code>HELMET_HSTS_PRELOAD</code></td>
-<td><code>helmet.hsts_preload</code></td>
-<td><code>false</code></td>
-<td>Set <code>true</code> to append the <code>preload</code> directive to HSTS. Requires <code>max-age</code> of at least one year and <code>includeSubDomains</code>.</td>
+<td data-label="Variable"><code>HELMET_HSTS_PRELOAD</code></td>
+<td data-label="Config key"><code>helmet.<wbr>hsts_<wbr>preload</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="What it does">Set <code>true</code> to append the <code>preload</code> directive to HSTS. Requires <code>max-age</code> of at least one year and <code>includeSubDomains</code>.</td>
 </tr>
 <tr>
-<td><code>HELMET_CSP_TRUSTED_TYPES_ENABLED</code></td>
-<td><code>helmet.csp_trusted_types.enabled</code></td>
-<td><code>false</code></td>
-<td>Set <code>true</code> to append Trusted Types directives to the report-only CSP header.</td>
+<td data-label="Variable"><code>HELMET_CSP_TRUSTED_TYPES_ENABLED</code></td>
+<td data-label="Config key"><code>helmet.<wbr>csp_<wbr>trusted_<wbr>types.<wbr>enabled</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="What it does">Set <code>true</code> to append Trusted Types directives to the report-only CSP header.</td>
 </tr>
 <tr>
-<td><code>HELMET_CSP_TRUSTED_TYPES_POLICIES</code></td>
-<td><code>helmet.csp_trusted_types.policies</code></td>
-<td><code>[&quot;default&quot;]</code></td>
-<td>Comma-separated Trusted Types policy names.</td>
+<td data-label="Variable"><code>HELMET_CSP_TRUSTED_TYPES_POLICIES</code></td>
+<td data-label="Config key"><code>helmet.<wbr>csp_<wbr>trusted_<wbr>types.<wbr>policies</code></td>
+<td data-label="Default"><code>[&quot;default&quot;]</code></td>
+<td data-label="What it does">Comma-separated Trusted Types policy names.</td>
 </tr>
 <tr>
-<td><code>HELMET_CSP_STYLE_SRC_ATTR</code></td>
-<td><code>helmet.csp_style_src_attr</code></td>
-<td><code>inline</code></td>
-<td><code>inline</code> keeps <code>style-src-attr 'unsafe-inline'</code> for WayneUI's recipes, <code>report</code> adds a report-only probe with <code>style-src-attr 'none'</code>, <code>none</code> blocks inline style attributes. See <a href="../adr/0001-style-src-attr.html">ADR-0001</a>.</td>
+<td data-label="Variable"><code>HELMET_CSP_STYLE_SRC_ATTR</code></td>
+<td data-label="Config key"><code>helmet.<wbr>csp_<wbr>style_<wbr>src_<wbr>attr</code></td>
+<td data-label="Default"><code>inline</code></td>
+<td data-label="What it does"><code>inline</code> keeps <code>style-src-attr 'unsafe-inline'</code> for WayneUI's recipes, <code>report</code> adds a report-only probe with <code>style-src-attr 'none'</code>, <code>none</code> blocks inline style attributes. See <a href="../adr/0001-style-src-attr.html">ADR-0001</a>.</td>
 </tr>
 <tr>
-<td><code>HELMET_NO_STORE_ENABLED</code></td>
-<td><code>helmet.no_store.enabled</code></td>
-<td><code>false</code></td>
-<td>Set <code>true</code> to send <code>Cache-Control: no-store</code> on matching responses.</td>
+<td data-label="Variable"><code>HELMET_NO_STORE_ENABLED</code></td>
+<td data-label="Config key"><code>helmet.<wbr>no_<wbr>store.<wbr>enabled</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="What it does">Set <code>true</code> to send <code>Cache-Control: no-store</code> on matching responses.</td>
 </tr>
 <tr>
-<td><code>HELMET_NO_STORE_PATHS</code></td>
-<td><code>helmet.no_store.paths</code></td>
-<td>none</td>
-<td>Comma-separated path prefixes that carry no-store. Empty means every response.</td>
+<td data-label="Variable"><code>HELMET_NO_STORE_PATHS</code></td>
+<td data-label="Config key"><code>helmet.<wbr>no_<wbr>store.<wbr>paths</code></td>
+<td data-label="Default">none</td>
+<td data-label="What it does">Comma-separated path prefixes that carry no-store. Empty means every response.</td>
 </tr>
 <tr>
-<td><code>HELMET_RIBBON</code></td>
-<td><code>helmet.ribbon</code></td>
-<td><code>true</code></td>
-<td>Set <code>false</code> to switch the ribbon off everywhere. Wins over <code>HELMET_ENV_RIBBON</code>.</td>
+<td data-label="Variable"><code>HELMET_RIBBON</code></td>
+<td data-label="Config key"><code>helmet.ribbon</code></td>
+<td data-label="Default"><code>true</code></td>
+<td data-label="What it does">Set <code>false</code> to switch the ribbon off everywhere. Wins over <code>HELMET_<wbr>ENV_<wbr>RIBBON</code>.</td>
 </tr>
 <tr>
-<td><code>HELMET_ENV_RIBBON</code></td>
-<td><code>helmet.env_ribbon</code></td>
-<td>none</td>
-<td>Force the ribbon on or off regardless of the environment name: <code>1</code>, <code>true</code>, <code>on</code>, <code>yes</code> force it on, <code>0</code>, <code>false</code>, <code>off</code>, <code>no</code> force it off (case-insensitive), any other value is treated as unset. This is how a pre-production host that runs <code>APP_ENV=production</code> still shows the ribbon.</td>
+<td data-label="Variable"><code>HELMET_ENV_RIBBON</code></td>
+<td data-label="Config key"><code>helmet.<wbr>env_<wbr>ribbon</code></td>
+<td data-label="Default">none</td>
+<td data-label="What it does">Force the ribbon on or off regardless of the environment name: <code>1</code>, <code>true</code>, <code>on</code>, <code>yes</code> force it on, <code>0</code>, <code>false</code>, <code>off</code>, <code>no</code> force it off (case-insensitive), any other value is treated as unset. This is how a pre-production host that runs <code>APP_<wbr>ENV=production</code> still shows the ribbon.</td>
 </tr>
 <tr>
-<td><code>HELMET_ENV_RIBBON_LABEL</code></td>
-<td><code>helmet.env_ribbon_label</code></td>
-<td>none</td>
-<td>Text the ribbon shows instead of the environment name; the <code>data-environment</code> attribute keeps the real name. An empty value means &quot;not set&quot;.</td>
+<td data-label="Variable"><code>HELMET_ENV_RIBBON_LABEL</code></td>
+<td data-label="Config key"><code>helmet.<wbr>env_<wbr>ribbon_<wbr>label</code></td>
+<td data-label="Default">none</td>
+<td data-label="What it does">Text the ribbon shows instead of the environment name; the <code>data-environment</code> attribute keeps the real name. An empty value means &quot;not set&quot;.</td>
 </tr>
 <tr>
-<td><code>HELMET_POLICY_PATH</code></td>
-<td><code>helmet.policy_path</code></td>
-<td>none</td>
-<td>Path to a CREED <code>policy.json</code>. When set, the ribbon shows a version warning for the running PHP (and, in Laravel, the framework) version. A missing or invalid file shows no warning and never breaks the page.</td>
+<td data-label="Variable"><code>HELMET_POLICY_PATH</code></td>
+<td data-label="Config key"><code>helmet.<wbr>policy_<wbr>path</code></td>
+<td data-label="Default">none</td>
+<td data-label="What it does">Path to a CREED <code>policy.json</code>. When set, the ribbon shows a version warning for the running PHP (and, in Laravel, the framework) version. A missing or invalid file shows no warning and never breaks the page.</td>
 </tr>
 <tr>
-<td><code>HELMET_DEV_ORIGIN</code></td>
-<td><code>helmet.dev_origin</code></td>
-<td>none</td>
-<td>The Vite dev server origin, used in <code>local</code> only when the dev server is running. Must be <code>http</code> or <code>https</code> on <code>localhost</code>, <code>127.0.0.1</code> or <code>[::1]</code>. Overrides the hot file.</td>
+<td data-label="Variable"><code>HELMET_DEV_ORIGIN</code></td>
+<td data-label="Config key"><code>helmet.<wbr>dev_<wbr>origin</code></td>
+<td data-label="Default">none</td>
+<td data-label="What it does">The Vite dev server origin, used in <code>local</code> only when the dev server is running. Must be <code>http</code> or <code>https</code> on <code>localhost</code>, <code>127.0.0.1</code> or <code>[::1]</code>. Overrides the hot file.</td>
 </tr>
 <tr>
-<td><code>HELMET_CSP_REPORT_URI</code></td>
-<td><code>helmet.csp_report_uri</code></td>
-<td>none</td>
-<td>The URL browsers POST CSP violation reports to. Adds <code>report-uri</code> and <code>report-to</code> to the policy and a <code>Reporting-Endpoints</code> header. An absolute URL must be <code>https</code> with a host; a single-slash path relative to the page's origin is valid too.</td>
+<td data-label="Variable"><code>HELMET_CSP_REPORT_URI</code></td>
+<td data-label="Config key"><code>helmet.<wbr>csp_<wbr>report_<wbr>uri</code></td>
+<td data-label="Default">none</td>
+<td data-label="What it does">The URL browsers POST CSP violation reports to. Adds <code>report-uri</code> and <code>report-to</code> to the policy and a <code>Reporting-Endpoints</code> header. An absolute URL must be <code>https</code> with a host; a single-slash path relative to the page's origin is valid too.</td>
 </tr>
 <tr>
-<td><code>HELMET_CSP_REPORT_ONLY</code></td>
-<td><code>helmet.csp_report_only</code></td>
-<td><code>false</code></td>
-<td>Set <code>true</code> to send the policy as <code>Content-Security-Policy-Report-Only</code> (observe violations without blocking them).</td>
+<td data-label="Variable"><code>HELMET_CSP_REPORT_ONLY</code></td>
+<td data-label="Config key"><code>helmet.<wbr>csp_<wbr>report_<wbr>only</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="What it does">Set <code>true</code> to send the policy as <code>Content-Security-Policy-Report-Only</code> (observe violations without blocking them).</td>
 </tr>
 <tr>
-<td><code>HELMET_CSRF_ENABLED</code></td>
-<td><code>helmet.csrf.enabled</code></td>
-<td><code>false</code></td>
-<td>Set <code>true</code> to turn on the request-forgery guard for state-changing requests.</td>
+<td data-label="Variable"><code>HELMET_CSRF_ENABLED</code></td>
+<td data-label="Config key"><code>helmet.<wbr>csrf.<wbr>enabled</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="What it does">Set <code>true</code> to turn on the request-forgery guard for state-changing requests.</td>
 </tr>
 <tr>
-<td><code>HELMET_CSRF_ALLOW_SAME_SITE</code></td>
-<td><code>helmet.csrf.allow_same_site</code></td>
-<td><code>false</code></td>
-<td>Set <code>true</code> to let <code>Sec-Fetch-Site: same-site</code> pass. Off by default because sibling subdomains are still same-site.</td>
+<td data-label="Variable"><code>HELMET_CSRF_ALLOW_SAME_SITE</code></td>
+<td data-label="Config key"><code>helmet.<wbr>csrf.<wbr>allow_<wbr>same_<wbr>site</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="What it does">Set <code>true</code> to let <code>Sec-Fetch-Site: same-site</code> pass. Off by default because sibling subdomains are still same-site.</td>
 </tr>
 <tr>
-<td><code>HELMET_CSRF_TRUSTED_ORIGINS</code></td>
-<td><code>helmet.csrf.trusted_origins</code></td>
-<td>none</td>
-<td>Comma-separated origins allowed to make state-changing requests when the <code>Origin</code> fallback is used.</td>
+<td data-label="Variable"><code>HELMET_CSRF_TRUSTED_ORIGINS</code></td>
+<td data-label="Config key"><code>helmet.<wbr>csrf.<wbr>trusted_<wbr>origins</code></td>
+<td data-label="Default">none</td>
+<td data-label="What it does">Comma-separated origins allowed to make state-changing requests when the <code>Origin</code> fallback is used.</td>
 </tr>
 <tr>
-<td><code>HELMET_CSRF_EXCEPT</code></td>
-<td><code>helmet.csrf.except</code></td>
-<td>none</td>
-<td>Comma-separated path patterns that skip the guard: an exact path, a prefix ending in <code>*</code>, or <code>*</code> for every path.</td>
+<td data-label="Variable"><code>HELMET_CSRF_EXCEPT</code></td>
+<td data-label="Config key"><code>helmet.<wbr>csrf.<wbr>except</code></td>
+<td data-label="Default">none</td>
+<td data-label="What it does">Comma-separated path patterns that skip the guard: an exact path, a prefix ending in <code>*</code>, or <code>*</code> for every path.</td>
 </tr>
 <tr>
-<td><code>HELMET_WARN_DEBUG</code></td>
-<td><code>helmet.warn_debug</code></td>
-<td><code>true</code></td>
-<td>Set <code>false</code> to stop the one boot-time warning the adapter logs when the app boots with <code>app.debug</code> true in <code>production</code>.</td>
+<td data-label="Variable"><code>HELMET_WARN_DEBUG</code></td>
+<td data-label="Config key"><code>helmet.<wbr>warn_<wbr>debug</code></td>
+<td data-label="Default"><code>true</code></td>
+<td data-label="What it does">Set <code>false</code> to stop the one boot-time warning the adapter logs when the app boots with <code>app.debug</code> true in <code>production</code>.</td>
 </tr>
 <tr>
-<td><code>HELMET_ERROR_PAGES</code></td>
-<td><code>helmet.error_pages</code></td>
-<td><code>false</code></td>
-<td>Set <code>true</code> to answer a 4xx HTTP exception with HELMET's fixed client-error page (see <a href="#generic-4xx-pages">Generic 4xx pages</a>).</td>
+<td data-label="Variable"><code>HELMET_ERROR_PAGES</code></td>
+<td data-label="Config key"><code>helmet.<wbr>error_<wbr>pages</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="What it does">Set <code>true</code> to answer a 4xx HTTP exception with HELMET's fixed client-error page (see <a href="#generic-4xx-pages">Generic 4xx pages</a>).</td>
 </tr>
 <tr>
-<td><code>HELMET_SESSION_SECURE</code></td>
-<td><code>helmet.session.secure</code></td>
-<td><code>auto</code></td>
-<td>The session cookie's Secure flag. <code>auto</code> follows the trusted-proxy HTTPS decision; <code>always</code> marks the cookie <code>Secure</code> even on plain HTTP. An app that sets <code>session.secure</code> itself keeps its value. Anything else throws. See <a href="#session-cookie">Session cookie</a>.</td>
+<td data-label="Variable"><code>HELMET_SESSION_SECURE</code></td>
+<td data-label="Config key"><code>helmet.<wbr>session.<wbr>secure</code></td>
+<td data-label="Default"><code>auto</code></td>
+<td data-label="What it does">The session cookie's Secure flag. <code>auto</code> follows the trusted-proxy HTTPS decision; <code>always</code> marks the cookie <code>Secure</code> even on plain HTTP. An app that sets <code>session.secure</code> itself keeps its value. Anything else throws. See <a href="#session-cookie">Session cookie</a>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -301,14 +301,14 @@
 </thead>
 <tbody>
 <tr>
-<td><code>auto</code> (the default)</td>
-<td>left unset (<code>null</code>)</td>
-<td><code>Secure</code> on each request the trusted-proxy check calls HTTPS, plain on plain HTTP</td>
+<td data-label="HELMET_SESSION_SECURE"><code>auto</code> (the default)</td>
+<td data-label="Laravel&apos;s session.secure">left unset (<code>null</code>)</td>
+<td data-label="The session cookie"><code>Secure</code> on each request the trusted-proxy check calls HTTPS, plain on plain HTTP</td>
 </tr>
 <tr>
-<td><code>always</code></td>
-<td><code>true</code></td>
-<td><code>Secure</code> on every response, plain HTTP included</td>
+<td data-label="HELMET_SESSION_SECURE"><code>always</code></td>
+<td data-label="Laravel&apos;s session.secure"><code>true</code></td>
+<td data-label="The session cookie"><code>Secure</code> on every response, plain HTTP included</td>
 </tr>
 </tbody>
 </table></div>
@@ -326,104 +326,104 @@
 </thead>
 <tbody>
 <tr>
-<td>Trusted proxies</td>
-<td><code>trusted_proxies</code></td>
-<td><code>HELMET_PROXIES</code> / <code>helmet.proxies</code></td>
+<td data-label="Setting">Trusted proxies</td>
+<td data-label="Raw PHP (helmet_boot())"><code>trusted_proxies</code></td>
+<td data-label="Laravel"><code>HELMET_PROXIES</code> / <code>helmet.proxies</code></td>
 </tr>
 <tr>
-<td>CSP overrides</td>
-<td><code>csp</code></td>
-<td><code>HELMET_CSP</code> / <code>helmet.csp</code>, same merge, <code>null</code> removes</td>
+<td data-label="Setting">CSP overrides</td>
+<td data-label="Raw PHP (helmet_boot())"><code>csp</code></td>
+<td data-label="Laravel"><code>HELMET_CSP</code> / <code>helmet.csp</code>, same merge, <code>null</code> removes</td>
 </tr>
 <tr>
-<td>HSTS max-age</td>
-<td><code>hsts_max_age</code></td>
-<td><code>HELMET_HSTS_MAX_AGE</code> / <code>helmet.hsts</code></td>
+<td data-label="Setting">HSTS max-age</td>
+<td data-label="Raw PHP (helmet_boot())"><code>hsts_max_age</code></td>
+<td data-label="Laravel"><code>HELMET_<wbr>HSTS_<wbr>MAX_<wbr>AGE</code> / <code>helmet.hsts</code></td>
 </tr>
 <tr>
-<td>HSTS subdomains</td>
-<td><code>hsts_include_subdomains</code></td>
-<td><code>HELMET_HSTS_INCLUDE_SUBDOMAINS</code> / <code>helmet.hsts_include_subdomains</code>, default <code>true</code></td>
+<td data-label="Setting">HSTS subdomains</td>
+<td data-label="Raw PHP (helmet_boot())"><code>hsts_<wbr>include_<wbr>subdomains</code></td>
+<td data-label="Laravel"><code>HELMET_<wbr>HSTS_<wbr>INCLUDE_<wbr>SUBDOMAINS</code> / <code>helmet.<wbr>hsts_<wbr>include_<wbr>subdomains</code>, default <code>true</code></td>
 </tr>
 <tr>
-<td>HSTS preload</td>
-<td><code>hsts_preload</code></td>
-<td><code>HELMET_HSTS_PRELOAD</code> / <code>helmet.hsts_preload</code>, default <code>false</code></td>
+<td data-label="Setting">HSTS preload</td>
+<td data-label="Raw PHP (helmet_boot())"><code>hsts_preload</code></td>
+<td data-label="Laravel"><code>HELMET_<wbr>HSTS_<wbr>PRELOAD</code> / <code>helmet.<wbr>hsts_<wbr>preload</code>, default <code>false</code></td>
 </tr>
 <tr>
-<td>Trusted Types</td>
-<td><code>csp_trusted_types</code></td>
-<td><code>HELMET_CSP_TRUSTED_TYPES_*</code> / <code>helmet.csp_trusted_types.*</code>, default off</td>
+<td data-label="Setting">Trusted Types</td>
+<td data-label="Raw PHP (helmet_boot())"><code>csp_<wbr>trusted_<wbr>types</code></td>
+<td data-label="Laravel"><code>HELMET_<wbr>CSP_<wbr>TRUSTED_<wbr>TYPES_<wbr>*</code> / <code>helmet.<wbr>csp_<wbr>trusted_<wbr>types.*</code>, default off</td>
 </tr>
 <tr>
-<td>no-store</td>
-<td><code>no_store</code></td>
-<td><code>HELMET_NO_STORE_*</code> / <code>helmet.no_store.*</code>, default off</td>
+<td data-label="Setting">no-store</td>
+<td data-label="Raw PHP (helmet_boot())"><code>no_store</code></td>
+<td data-label="Laravel"><code>HELMET_<wbr>NO_<wbr>STORE_<wbr>*</code> / <code>helmet.<wbr>no_<wbr>store.*</code>, default off</td>
 </tr>
 <tr>
-<td>CSP report URI</td>
-<td><code>csp_report_uri</code></td>
-<td><code>HELMET_CSP_REPORT_URI</code> / <code>helmet.csp_report_uri</code></td>
+<td data-label="Setting">CSP report URI</td>
+<td data-label="Raw PHP (helmet_boot())"><code>csp_report_uri</code></td>
+<td data-label="Laravel"><code>HELMET_<wbr>CSP_<wbr>REPORT_<wbr>URI</code> / <code>helmet.<wbr>csp_<wbr>report_<wbr>uri</code></td>
 </tr>
 <tr>
-<td>CSP report-only</td>
-<td><code>csp_report_only</code></td>
-<td><code>HELMET_CSP_REPORT_ONLY</code> / <code>helmet.csp_report_only</code>, default <code>false</code></td>
+<td data-label="Setting">CSP report-only</td>
+<td data-label="Raw PHP (helmet_boot())"><code>csp_report_only</code></td>
+<td data-label="Laravel"><code>HELMET_<wbr>CSP_<wbr>REPORT_<wbr>ONLY</code> / <code>helmet.<wbr>csp_<wbr>report_<wbr>only</code>, default <code>false</code></td>
 </tr>
 <tr>
-<td>COOP</td>
-<td><code>coop</code></td>
-<td><code>HELMET_COOP</code> / <code>helmet.coop</code>, default <code>same-origin</code>, <code>null</code> sends no header</td>
+<td data-label="Setting">COOP</td>
+<td data-label="Raw PHP (helmet_boot())"><code>coop</code></td>
+<td data-label="Laravel"><code>HELMET_COOP</code> / <code>helmet.coop</code>, default <code>same-origin</code>, <code>null</code> sends no header</td>
 </tr>
 <tr>
-<td>CORP</td>
-<td><code>corp</code></td>
-<td><code>HELMET_CORP</code> / <code>helmet.corp</code>, default <code>null</code> (no header)</td>
+<td data-label="Setting">CORP</td>
+<td data-label="Raw PHP (helmet_boot())"><code>corp</code></td>
+<td data-label="Laravel"><code>HELMET_CORP</code> / <code>helmet.corp</code>, default <code>null</code> (no header)</td>
 </tr>
 <tr>
-<td>COEP</td>
-<td><code>coep</code></td>
-<td><code>HELMET_COEP</code> / <code>helmet.coep</code>, default <code>null</code> (no header)</td>
+<td data-label="Setting">COEP</td>
+<td data-label="Raw PHP (helmet_boot())"><code>coep</code></td>
+<td data-label="Laravel"><code>HELMET_COEP</code> / <code>helmet.coep</code>, default <code>null</code> (no header)</td>
 </tr>
 <tr>
-<td>Permissions-Policy</td>
-<td><code>permissions_policy</code></td>
-<td><code>HELMET_PERMISSIONS_POLICY</code> / <code>helmet.permissions_policy</code>, default deny list, <code>[]</code> sends no header</td>
+<td data-label="Setting">Permissions-Policy</td>
+<td data-label="Raw PHP (helmet_boot())"><code>permissions_<wbr>policy</code></td>
+<td data-label="Laravel"><code>HELMET_<wbr>PERMISSIONS_<wbr>POLICY</code> / <code>helmet.<wbr>permissions_<wbr>policy</code>, default deny list, <code>[]</code> sends no header</td>
 </tr>
 <tr>
-<td>Nonce</td>
-<td><code>$helmet['nonce']</code></td>
-<td><code>request()-&gt;attributes-&gt;get('helmet.csp_nonce')</code></td>
+<td data-label="Setting">Nonce</td>
+<td data-label="Raw PHP (helmet_boot())"><code>$helmet['nonce']</code></td>
+<td data-label="Laravel"><code>request()-&gt;attributes-&gt;get('helmet.<wbr>csp_<wbr>nonce')</code></td>
 </tr>
 <tr>
-<td>Health check</td>
-<td><code>health_path</code>, answered by <code>helmet_boot()</code></td>
-<td>Laravel's <code>health: '/up'</code></td>
+<td data-label="Setting">Health check</td>
+<td data-label="Raw PHP (helmet_boot())"><code>health_path</code>, answered by <code>helmet_boot()</code></td>
+<td data-label="Laravel">Laravel's <code>health: '/up'</code></td>
 </tr>
 <tr>
-<td>Readiness</td>
-<td><code>readiness</code> option, answered by <code>helmet_boot()</code>, default off</td>
-<td><code>Route::helmetReady()</code>, off until called</td>
+<td data-label="Setting">Readiness</td>
+<td data-label="Raw PHP (helmet_boot())"><code>readiness</code> option, answered by <code>helmet_boot()</code>, default off</td>
+<td data-label="Laravel"><code>Route::<wbr>helmetReady()</code>, off until called</td>
 </tr>
 <tr>
-<td>Request-forgery guard</td>
-<td><code>csrf</code> option to <code>helmet_boot()</code></td>
-<td><code>helmet.csrf.*</code> / <code>HELMET_CSRF_*</code>; the middleware is registered only when enabled</td>
+<td data-label="Setting">Request-forgery guard</td>
+<td data-label="Raw PHP (helmet_boot())"><code>csrf</code> option to <code>helmet_boot()</code></td>
+<td data-label="Laravel"><code>helmet.csrf.*</code> / <code>HELMET_CSRF_*</code>; the middleware is registered only when enabled</td>
 </tr>
 <tr>
-<td>Generic 4xx page</td>
-<td><code>helmet_client_error()</code>, called by your router</td>
-<td><code>HELMET_ERROR_PAGES</code> / <code>helmet.error_pages</code>, default <code>false</code></td>
+<td data-label="Setting">Generic 4xx page</td>
+<td data-label="Raw PHP (helmet_boot())"><code>helmet_<wbr>client_<wbr>error()</code>, called by your router</td>
+<td data-label="Laravel"><code>HELMET_<wbr>ERROR_<wbr>PAGES</code> / <code>helmet.<wbr>error_<wbr>pages</code>, default <code>false</code></td>
 </tr>
 <tr>
-<td>Session cookie Secure flag</td>
-<td><code>session</code> option to <code>helmet_boot()</code></td>
-<td><code>HELMET_SESSION_SECURE</code> / <code>helmet.session.secure</code>, default <code>auto</code></td>
+<td data-label="Setting">Session cookie Secure flag</td>
+<td data-label="Raw PHP (helmet_boot())"><code>session</code> option to <code>helmet_boot()</code></td>
+<td data-label="Laravel"><code>HELMET_<wbr>SESSION_<wbr>SECURE</code> / <code>helmet.<wbr>session.<wbr>secure</code>, default <code>auto</code></td>
 </tr>
 <tr>
-<td>Session hardening, JSON logs</td>
-<td>applied by <code>helmet_boot()</code></td>
-<td>not applied by the adapter; Laravel's session and logging config apply</td>
+<td data-label="Setting">Session hardening, JSON logs</td>
+<td data-label="Raw PHP (helmet_boot())">applied by <code>helmet_boot()</code></td>
+<td data-label="Laravel">not applied by the adapter; Laravel's session and logging config apply</td>
 </tr>
 </tbody>
 </table></div>

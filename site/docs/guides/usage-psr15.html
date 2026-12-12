@@ -8,10 +8,10 @@
 <meta name="description" content="The same core, mounted in a middleware pipeline, sends the identical headers.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/helmet.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
 <link rel="alternate" type="text/markdown" href="usage-psr15.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -94,99 +94,99 @@ $middleware = [
 </thead>
 <tbody>
 <tr>
-<td><code>proxies</code></td>
-<td>required</td>
-<td>the <code>TrustedProxies</code> list used to decide whether the request is HTTPS</td>
+<td data-label="Option"><code>proxies</code></td>
+<td data-label="Default">required</td>
+<td data-label="Meaning">the <code>TrustedProxies</code> list used to decide whether the request is HTTPS</td>
 </tr>
 <tr>
-<td><code>cspPolicy</code></td>
-<td><code>null</code></td>
-<td>merged per directive over the default policy; a directive set to <code>null</code> is removed; <code>null</code> uses the default policy unchanged</td>
+<td data-label="Option"><code>cspPolicy</code></td>
+<td data-label="Default"><code>null</code></td>
+<td data-label="Meaning">merged per directive over the default policy; a directive set to <code>null</code> is removed; <code>null</code> uses the default policy unchanged</td>
 </tr>
 <tr>
-<td><code>rethrow</code></td>
-<td><code>true</code></td>
-<td>rethrow when the inner handler throws so the framework's error handler runs; when <code>false</code>, return a <code>500</code> with the security headers instead</td>
+<td data-label="Option"><code>rethrow</code></td>
+<td data-label="Default"><code>true</code></td>
+<td data-label="Meaning">rethrow when the inner handler throws so the framework's error handler runs; when <code>false</code>, return a <code>500</code> with the security headers instead</td>
 </tr>
 <tr>
-<td><code>responseFactory</code></td>
-<td><code>null</code></td>
-<td>builds the <code>500</code> response when <code>rethrow</code> is false; only needed on that path</td>
+<td data-label="Option"><code>responseFactory</code></td>
+<td data-label="Default"><code>null</code></td>
+<td data-label="Meaning">builds the <code>500</code> response when <code>rethrow</code> is false; only needed on that path</td>
 </tr>
 <tr>
-<td><code>hstsMaxAge</code></td>
-<td><code>31536000</code></td>
-<td>the HSTS max-age in seconds, sent only on HTTPS</td>
+<td data-label="Option"><code>hstsMaxAge</code></td>
+<td data-label="Default"><code>31536000</code></td>
+<td data-label="Meaning">the HSTS max-age in seconds, sent only on HTTPS</td>
 </tr>
 <tr>
-<td><code>hstsIncludeSubDomains</code></td>
-<td><code>true</code></td>
-<td>whether HSTS covers subdomains, sent only on HTTPS</td>
+<td data-label="Option"><code>hstsIncludeSubDomains</code></td>
+<td data-label="Default"><code>true</code></td>
+<td data-label="Meaning">whether HSTS covers subdomains, sent only on HTTPS</td>
 </tr>
 <tr>
-<td><code>cspReportUri</code></td>
-<td><code>null</code></td>
-<td>the CSP report destination, or <code>null</code> to send no reporting directives</td>
+<td data-label="Option"><code>cspReportUri</code></td>
+<td data-label="Default"><code>null</code></td>
+<td data-label="Meaning">the CSP report destination, or <code>null</code> to send no reporting directives</td>
 </tr>
 <tr>
-<td><code>cspReportOnly</code></td>
-<td><code>false</code></td>
-<td>when true, the policy is sent as <code>Content-Security-Policy-Report-Only</code> instead of <code>Content-Security-Policy</code></td>
+<td data-label="Option"><code>cspReportOnly</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">when true, the policy is sent as <code>Content-Security-Policy-Report-Only</code> instead of <code>Content-Security-Policy</code></td>
 </tr>
 <tr>
-<td><code>coop</code></td>
-<td><code>'same-origin'</code></td>
-<td>the Cross-Origin-Opener-Policy value, or <code>null</code> to send no COOP header</td>
+<td data-label="Option"><code>coop</code></td>
+<td data-label="Default"><code>'same-origin'</code></td>
+<td data-label="Meaning">the Cross-Origin-Opener-Policy value, or <code>null</code> to send no COOP header</td>
 </tr>
 <tr>
-<td><code>corp</code></td>
-<td><code>null</code></td>
-<td>the Cross-Origin-Resource-Policy value, or <code>null</code> to send no CORP header</td>
+<td data-label="Option"><code>corp</code></td>
+<td data-label="Default"><code>null</code></td>
+<td data-label="Meaning">the Cross-Origin-Resource-Policy value, or <code>null</code> to send no CORP header</td>
 </tr>
 <tr>
-<td><code>permissionsPolicy</code></td>
-<td><code>null</code></td>
-<td>the Permissions-Policy feature map, or <code>null</code> to use the default deny list; an empty array sends no Permissions-Policy header</td>
+<td data-label="Option"><code>permissionsPolicy</code></td>
+<td data-label="Default"><code>null</code></td>
+<td data-label="Meaning">the Permissions-Policy feature map, or <code>null</code> to use the default deny list; an empty array sends no Permissions-Policy header</td>
 </tr>
 <tr>
-<td><code>hstsPreload</code></td>
-<td><code>false</code></td>
-<td>whether to append the preload directive to HSTS, sent only on HTTPS</td>
+<td data-label="Option"><code>hstsPreload</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">whether to append the preload directive to HSTS, sent only on HTTPS</td>
 </tr>
 <tr>
-<td><code>trustedTypesEnabled</code></td>
-<td><code>false</code></td>
-<td>whether to append the Trusted Types directives to the report-only CSP header</td>
+<td data-label="Option"><code>trustedTypesEnabled</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">whether to append the Trusted Types directives to the report-only CSP header</td>
 </tr>
 <tr>
-<td><code>trustedTypesPolicies</code></td>
-<td><code>['default']</code></td>
-<td>the Trusted Types policy names, used when <code>trustedTypesEnabled</code> is true</td>
+<td data-label="Option"><code>trustedTypesPolicies</code></td>
+<td data-label="Default"><code>['default']</code></td>
+<td data-label="Meaning">the Trusted Types policy names, used when <code>trustedTypesEnabled</code> is true</td>
 </tr>
 <tr>
-<td><code>noStoreEnabled</code></td>
-<td><code>false</code></td>
-<td>whether to send <code>Cache-Control: no-store</code> on matching responses</td>
+<td data-label="Option"><code>noStoreEnabled</code></td>
+<td data-label="Default"><code>false</code></td>
+<td data-label="Meaning">whether to send <code>Cache-Control: no-store</code> on matching responses</td>
 </tr>
 <tr>
-<td><code>noStorePaths</code></td>
-<td><code>[]</code></td>
-<td>path prefixes that carry no-store, or empty for every response</td>
+<td data-label="Option"><code>noStorePaths</code></td>
+<td data-label="Default"><code>[]</code></td>
+<td data-label="Meaning">path prefixes that carry no-store, or empty for every response</td>
 </tr>
 <tr>
-<td><code>styleSrcAttr</code></td>
-<td><code>'inline'</code></td>
-<td>the inline style attribute mode: <code>inline</code> (keeps <code>style-src-attr 'unsafe-inline'</code>), <code>report</code> or <code>none</code></td>
+<td data-label="Option"><code>styleSrcAttr</code></td>
+<td data-label="Default"><code>'inline'</code></td>
+<td data-label="Meaning">the inline style attribute mode: <code>inline</code> (keeps <code>style-src-attr 'unsafe-inline'</code>), <code>report</code> or <code>none</code></td>
 </tr>
 <tr>
-<td><code>logger</code></td>
-<td><code>null</code></td>
-<td>a PSR-3 logger for the <code>helmet.forwarded_proto_rejected</code> warning, written when a peer that is not a trusted proxy sends <code>X-Forwarded-Proto</code> (context <code>event</code>, <code>reason</code>, <code>peer</code>; never the header value); <code>null</code> logs nothing, and a logger that throws never changes the response</td>
+<td data-label="Option"><code>logger</code></td>
+<td data-label="Default"><code>null</code></td>
+<td data-label="Meaning">a PSR-3 logger for the <code>helmet.<wbr>forwarded_<wbr>proto_<wbr>rejected</code> warning, written when a peer that is not a trusted proxy sends <code>X-Forwarded-Proto</code> (context <code>event</code>, <code>reason</code>, <code>peer</code>; never the header value); <code>null</code> logs nothing, and a logger that throws never changes the response</td>
 </tr>
 <tr>
-<td><code>coep</code></td>
-<td><code>null</code></td>
-<td>the Cross-Origin-Embedder-Policy value (<code>require-corp</code>, <code>credentialless</code> or <code>unsafe-none</code>), or <code>null</code> to send no COEP header</td>
+<td data-label="Option"><code>coep</code></td>
+<td data-label="Default"><code>null</code></td>
+<td data-label="Meaning">the Cross-Origin-Embedder-Policy value (<code>require-corp</code>, <code>credentialless</code> or <code>unsafe-none</code>), or <code>null</code> to send no COEP header</td>
 </tr>
 </tbody>
 </table></div>

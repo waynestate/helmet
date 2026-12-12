@@ -8,10 +8,10 @@
 <meta name="description" content="HELMET ships one package for every platform, so running off Citadel means changing configuration, not code.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/helmet.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
 <link rel="alternate" type="text/markdown" href="running-off-citadel.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -54,28 +54,28 @@
 </thead>
 <tbody>
 <tr>
-<td>Citadel</td>
-<td>HA-Proxy</td>
-<td>use the <code>citadel</code> preset (<code>172.18.0.1</code>)</td>
-<td>a file you set, such as <code>/var/log/app/helmet.log</code> (the preset sets proxies only)</td>
+<td data-label="Platform">Citadel</td>
+<td data-label="What sits in front">HA-Proxy</td>
+<td data-label="HELMET_PROXIES">use the <code>citadel</code> preset (<code>172.18.0.1</code>)</td>
+<td data-label="Where logs go">a file you set, such as <code>/<wbr>var/<wbr>log/<wbr>app/<wbr>helmet.<wbr>log</code> (the preset sets proxies only)</td>
 </tr>
 <tr>
-<td>OpenShift</td>
-<td>the OpenShift router</td>
-<td>the router's pod network CIDR, from your cluster admin</td>
-<td><code>php://stderr</code></td>
+<td data-label="Platform">OpenShift</td>
+<td data-label="What sits in front">the OpenShift router</td>
+<td data-label="HELMET_PROXIES">the router's pod network CIDR, from your cluster admin</td>
+<td data-label="Where logs go"><code>php://stderr</code></td>
 </tr>
 <tr>
-<td>Coolify</td>
-<td>Traefik or Caddy</td>
-<td>the Docker network of the proxy</td>
-<td><code>php://stderr</code></td>
+<td data-label="Platform">Coolify</td>
+<td data-label="What sits in front">Traefik or Caddy</td>
+<td data-label="HELMET_PROXIES">the Docker network of the proxy</td>
+<td data-label="Where logs go"><code>php://stderr</code></td>
 </tr>
 <tr>
-<td>Raw Docker behind a compose proxy</td>
-<td>your proxy service</td>
-<td>the compose network's subnet</td>
-<td><code>php://stderr</code></td>
+<td data-label="Platform">Raw Docker behind a compose proxy</td>
+<td data-label="What sits in front">your proxy service</td>
+<td data-label="HELMET_PROXIES">the compose network's subnet</td>
+<td data-label="Where logs go"><code>php://stderr</code></td>
 </tr>
 </tbody>
 </table></div>

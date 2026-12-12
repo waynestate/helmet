@@ -8,10 +8,10 @@
 <meta name="description" content="The Laravel config reads HELMET_PRESET from the environment first and from the private waynestate/playbook package (Playbook) second, when the environment has no value.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/helmet.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
 <link rel="alternate" type="text/markdown" href="wsu-values.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -52,8 +52,8 @@
 </thead>
 <tbody>
 <tr>
-<td><code>HELMET_PRESET</code></td>
-<td>A platform preset name (<code>citadel</code> or <code>docker</code>) that supplies the trusted proxies.</td>
+<td data-label="Setting"><code>HELMET_PRESET</code></td>
+<td data-label="What it is">A platform preset name (<code>citadel</code> or <code>docker</code>) that supplies the trusted proxies.</td>
 </tr>
 </tbody>
 </table></div>
@@ -72,12 +72,12 @@ command lines. The scopes each token path needs:</p>
 </thead>
 <tbody>
 <tr>
-<td>curl, PowerShell</td>
-<td><code>read_api</code> (the repository files API)</td>
+<td data-label="Path">curl, PowerShell</td>
+<td data-label="Token scopes"><code>read_api</code> (the repository files API)</td>
 </tr>
 <tr>
-<td>Clone</td>
-<td><code>read_repository</code></td>
+<td data-label="Path">Clone</td>
+<td data-label="Token scopes"><code>read_repository</code></td>
 </tr>
 </tbody>
 </table></div>

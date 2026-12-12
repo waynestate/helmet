@@ -8,10 +8,10 @@
 <meta name="description" content="The &quot;send me traffic?&quot; answer on its own path, apart from the &quot;am I alive?&quot; answer on /up, for Citadel, OpenShift, Coolify and Docker.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css">
-<link rel="stylesheet" href="../../docs/theme/helmet.css">
+<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
 <link rel="alternate" type="text/markdown" href="readiness.md">
-<script src="../../assets/docs.js" defer></script>
+<script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
 <body>
 <a class="wsu-skip-link" href="#main">Skip to content</a>
@@ -62,22 +62,22 @@
 </thead>
 <tbody>
 <tr>
-<td><code>headers</code></td>
-<td>the header set does not build (a bad config value) or has no CSP; in Laravel, also when the header middleware is not registered</td>
-<td>never</td>
-<td><code>csp</code>: <code>enforce</code> or <code>report-only</code>; <code>style_src_attr</code>: the inline-style mode</td>
+<td data-label="Check"><code>headers</code></td>
+<td data-label="Fails when">the header set does not build (a bad config value) or has no CSP; in Laravel, also when the header middleware is not registered</td>
+<td data-label="Warns when">never</td>
+<td data-label="Detail in the body"><code>csp</code>: <code>enforce</code> or <code>report-only</code>; <code>style_src_attr</code>: the inline-style mode</td>
 </tr>
 <tr>
-<td><code>trusted_proxies</code></td>
-<td>never</td>
-<td>the list is empty (HTTPS is never trusted, so HSTS is never sent) or holds a broad range</td>
-<td><code>count</code> and <code>broad</code>, numbers only</td>
+<td data-label="Check"><code>trusted_proxies</code></td>
+<td data-label="Fails when">never</td>
+<td data-label="Warns when">the list is empty (HTTPS is never trusted, so HSTS is never sent) or holds a broad range</td>
+<td data-label="Detail in the body"><code>count</code> and <code>broad</code>, numbers only</td>
 </tr>
 <tr>
-<td><code>debug_output</code></td>
-<td>never</td>
-<td>raw PHP: <code>display_errors</code> is on; Laravel: <code>app.debug</code> is true in production</td>
-<td>none</td>
+<td data-label="Check"><code>debug_output</code></td>
+<td data-label="Fails when">never</td>
+<td data-label="Warns when">raw PHP: <code>display_errors</code> is on; Laravel: <code>app.debug</code> is true in production</td>
+<td data-label="Detail in the body">none</td>
 </tr>
 </tbody>
 </table></div>
