@@ -69,7 +69,7 @@ The guard needs the PSR-17 response and stream factories only when it rejects a 
 
 Set the config or the environment:
 
-```
+```dotenv
 HELMET_CSRF_ENABLED=true
 HELMET_CSRF_TRUSTED_ORIGINS=https://forms.example.edu
 HELMET_CSRF_EXCEPT=/api/webhooks/*

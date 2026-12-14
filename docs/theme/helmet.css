@@ -540,6 +540,8 @@ body {
 /* Code you type or read: the scoreboard's black glass. Lines keep their
    shape, so a long one scrolls instead of wrapping. */
 .docs-article pre {
+  /* The slab is dark in either theme, so its syntax colors are the dark set. */
+  color-scheme: dark;
   margin: 1.1rem 0 1.4rem;
   padding: 0.95rem 1.1rem 1.05rem;
   font-size: 0.86rem;

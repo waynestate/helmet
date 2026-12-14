@@ -10,7 +10,7 @@ This is the raw PHP path, the shortest one. Laravel and PSR-15 mount the same co
 
 1. **Add the package.**
 
-   ```
+   ```sh
    composer require waynestate/helmet
    ```
 
@@ -31,7 +31,7 @@ This is the raw PHP path, the shortest one. Laravel and PSR-15 mount the same co
 
 3. **Ask the load balancer's question.**
 
-   ```
+   ```sh
    curl -sI http://localhost/up
    ```
 

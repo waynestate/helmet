@@ -36,7 +36,7 @@ headers, hardens the session, decides whether the request really arrived over HT
 
 ## Install
 
-```
+```sh
 composer require waynestate/helmet
 ```
 

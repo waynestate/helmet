@@ -42,7 +42,7 @@ containers on the same network, and any of them could then set `X-Forwarded-Prot
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -60,7 +60,7 @@ preset and pass your own list of the addresses your front proxy connects from.
 
 Check:
 
-```
+```sh
 composer ci
 ```
 
@@ -76,7 +76,7 @@ headers.
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/a-page-that-does-not-exist
 ```
 
@@ -99,7 +99,7 @@ deploy.
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -121,7 +121,7 @@ plain-HTTP request.
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -163,7 +163,7 @@ Fix: correct the token the message names, or drop it.
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -180,7 +180,7 @@ Fix: keep the nonce, move the styles into files, or give the inline styles a non
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -206,7 +206,7 @@ echo helmet_csp_nonce_meta($helmet['nonce']);
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 

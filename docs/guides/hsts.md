@@ -48,7 +48,7 @@ In the PSR-15 middleware, pass them to the `SecurityHeadersMiddleware` construct
 
 Ask for a response over HTTPS and look at the header line:
 
-```
+```sh
 curl -sI https://app.example.edu/
 ```
 

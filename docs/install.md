@@ -12,7 +12,7 @@ rest (Monolog, the PSR interfaces, csp-builder, the Prometheus client and symfon
 
 ## Install
 
-```
+```sh
 composer require waynestate/helmet
 ```
 
@@ -31,7 +31,7 @@ so the adapters come with it, nothing extra to require.
 
 Boot the package as the [Quick start](guides/quick-start.md) does, then ask the load balancer's question:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 

@@ -118,7 +118,7 @@ Nothing is deprecated in 1.0.0.
 
 1. Move the constraint in `composer.json` from `^0.4` to `^1.0`, then update:
 
-   ```
+   ```sh
    composer require waynestate/helmet:^1.0
    ```
 
@@ -135,7 +135,7 @@ Boot the app once on a test host. It starts, and `curl -sI` on a page shows the 
 
 No breaks: an ADVISOR module (`helmet_headers` and `helmet_php_support`, read-only), opt-in request metrics (`HELMET_METRICS_STORAGE`), PHP end-of-support and stack-info metrics, `extra.http` on web request log records, and fixes to the metrics and policy file readers. This is a pre-1.0 minor: apps that pin `^0.3` stay on 0.3.x until they move their constraint to `^0.4`. Upgrade with:
 
-```
+```sh
 composer require waynestate/helmet:^0.4
 ```
 
@@ -145,7 +145,7 @@ composer require waynestate/helmet:^0.4
 
 No breaks: a boot warning for a broad trusted-proxy list (`helmet.broad_trusted_proxy`), `helmet_csp_nonce_swap()` and `GenericErrorResponse::clientError()`, and the rest of the release is docs and deploy-layer refreshes. Upgrade with:
 
-```
+```sh
 composer update waynestate/helmet
 ```
 
@@ -183,7 +183,7 @@ None listed in the changelog for this release.
 
 1. Move the constraint in `composer.json` from `^0.2` to `^0.3`, then update:
 
-   ```
+   ```sh
    composer update waynestate/helmet
    ```
 
@@ -200,14 +200,14 @@ None listed in the changelog for this release.
 
 ### How to verify
 
-```
+```sh
 composer ci
 ```
 
 That runs `composer validate --strict`, the test suite, Pint, PHPStan, the agent-ready check, `composer docs:check`
 and `composer audit`. Then ask the load balancer's question:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -224,7 +224,7 @@ No breaks: HTML rewrites (CSP nonce meta, environment ribbon) keep the response'
 and `assertViewHas()` work in apps that use HELMET, and the rest of the release is fixes, deploy-layer refreshes and
 docs. Upgrade with:
 
-```
+```sh
 composer update waynestate/helmet
 ```
 
@@ -236,7 +236,7 @@ No breaks: adds the agent-ready site (prompt blocks, Markdown twins, llms.txt) f
 `HELMET_SESSION_SECURE=always`, which keeps the session cookie Secure even when HTTPS is not detected, and moves the
 proof page to a private site that needs a Wayne State sign-in. Upgrade with:
 
-```
+```sh
 composer update waynestate/helmet
 ```
 
@@ -249,7 +249,7 @@ environment has no value; the config reads it through `Waynestate\Helmet\Support
 environment first, then Playbook, then gives up. A missing preset is still not an error, and `waynestate/playbook`
 is suggested, never required. Upgrade with:
 
-```
+```sh
 composer update waynestate/helmet
 ```
 
@@ -261,7 +261,7 @@ No breaks: a fix. `helmet_boot()` removed `X-Powered-By` only after it had alrea
 a GET or HEAD to `/up` (the default `health_path`) still sent the header; the removal now runs before the health
 answer and the request-forgery rejection, so both early exits leave the response clean. Upgrade with:
 
-```
+```sh
 composer update waynestate/helmet
 ```
 
@@ -276,7 +276,7 @@ caller-supplied ID (8 to 64 letters, digits, dots, underscores or dashes; anythi
 `helmet_boot()` accepts it as `log.request_id`, which must be a string, and now also returns the ID as `request_id`.
 Upgrade with:
 
-```
+```sh
 composer update waynestate/helmet
 ```
 
@@ -301,7 +301,7 @@ None listed in the changelog for this release.
 
 1. Update the package:
 
-   ```
+   ```sh
    composer update waynestate/helmet
    ```
 
@@ -310,7 +310,7 @@ None listed in the changelog for this release.
 
 ### How to verify
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -347,7 +347,7 @@ None listed in the changelog for this release.
 
 1. Update the package:
 
-   ```
+   ```sh
    composer update waynestate/helmet
    ```
 
@@ -357,13 +357,13 @@ None listed in the changelog for this release.
 
 ### How to verify
 
-```
+```sh
 composer ci
 ```
 
 Then check the headers:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -377,7 +377,7 @@ suite pins the adapter behavior in `tests/Laravel/SecurityHeadersTest.php` and t
 
 First tagged release. There is nothing below it to upgrade from: install with
 
-```
+```sh
 composer require waynestate/helmet
 ```
 
