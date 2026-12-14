@@ -8,8 +8,8 @@
 <meta name="description" content="A raw PHP app behind the HELMET baseline in four steps: require, boot, verify, nonce.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=a1ec998db3">
 <link rel="alternate" type="text/markdown" href="quick-start.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -45,16 +45,16 @@
 <ol>
 <li>
 <p><strong>Add the package.</strong></p>
-<pre tabindex="0"><code>composer require waynestate/helmet
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require waynestate/helmet
 </code></pre>
 <p>Expected: Composer adds <code>waynestate/helmet</code> to <code>composer.json</code> and installs it with its dependencies.</p>
 </li>
 <li>
 <p><strong>Boot it once</strong>, at the top of the front controller, before anything is echoed:</p>
-<pre tabindex="0"><code class="language-php">use function Waynestate\Helmet\helmet_boot;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use function</span> Waynestate\Helmet\<span class="hl-type">helmet_boot</span>;
 
-$helmet = helmet_boot([
-    'preset' =&gt; 'citadel',
+<span class="hl-variable">$helmet</span> = <span class="hl-function">helmet_boot</span>([
+    <span class="hl-string">'preset'</span> =&gt; <span class="hl-string">'citadel'</span>,
 ]);
 </code></pre>
 <p>Expected: <code>helmet_boot()</code> sends the headers, strips <code>X-Powered-By</code>, and answers <code>/up</code> with <code>200 ok</code> before your
@@ -62,14 +62,14 @@ code runs. It returns the nonce, the logger and the request ID.</p>
 </li>
 <li>
 <p><strong>Ask the load balancer's question.</strong></p>
-<pre tabindex="0"><code>curl -sI http://localhost/up
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">curl</span> <span class="hl-attribute">-sI</span> http://localhost/up
 </code></pre>
 <p>Expected: <code>200 ok</code>, with the baseline headers on the response and no <code>X-Powered-By</code>.</p>
 </li>
 <li>
 <p><strong>Put the nonce in your scripts.</strong> <code>$helmet['nonce']</code> is the per-request CSP nonce: print the meta tag in <code>&lt;head&gt;</code>
 and put the nonce in your <code>&lt;script&gt;</code> tags.</p>
-<pre tabindex="0"><code class="language-php">echo helmet_csp_nonce_meta($helmet['nonce']);
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">echo</span> <span class="hl-function">helmet_csp_nonce_meta</span>(<span class="hl-variable">$helmet</span>[<span class="hl-string">'nonce'</span>]);
 </code></pre>
 <p>Expected: inline scripts tagged with the nonce pass the CSP, because <code>script-src</code> carries the nonce plus
 <code>strict-dynamic</code>.</p>

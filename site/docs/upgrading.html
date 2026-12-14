@@ -8,8 +8,8 @@
 <meta name="description" content="How to move an app from one HELMET release to the next.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/helmet.css?v=892cc07f0d">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/helmet.css?v=a1ec998db3">
 <link rel="alternate" type="text/markdown" href="upgrading.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -123,7 +123,7 @@ the package runs no part of it.</li>
 <ol>
 <li>
 <p>Move the constraint in <code>composer.json</code> from <code>^0.4</code> to <code>^1.0</code>, then update:</p>
-<pre tabindex="0"><code>composer require waynestate/helmet:^1.0
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require waynestate/helmet:^1.0
 </code></pre>
 </li>
 <li>
@@ -138,12 +138,12 @@ the package runs no part of it.</li>
 <hr />
 <h2 id="0-4-0-2026-11-07">0.4.0 <span class="docs-heading-tail"><span>(2026-11-07)</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-4-0-2026-11-07">#</a></span></h2>
 <p>No breaks: an ADVISOR module (<code>helmet_headers</code> and <code>helmet_php_support</code>, read-only), opt-in request metrics (<code>HELMET_METRICS_STORAGE</code>), PHP end-of-support and stack-info metrics, <code>extra.http</code> on web request log records, and fixes to the metrics and policy file readers. This is a pre-1.0 minor: apps that pin <code>^0.3</code> stay on 0.3.x until they move their constraint to <code>^0.4</code>. Upgrade with:</p>
-<pre tabindex="0"><code>composer require waynestate/helmet:^0.4
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require waynestate/helmet:^0.4
 </code></pre>
 <hr />
 <h2 id="0-3-1-2026-11-05">0.3.1 <span class="docs-heading-tail"><span>(2026-11-05)</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-3-1-2026-11-05">#</a></span></h2>
 <p>No breaks: a boot warning for a broad trusted-proxy list (<code>helmet.broad_trusted_proxy</code>), <code>helmet_csp_nonce_swap()</code> and <code>GenericErrorResponse::clientError()</code>, and the rest of the release is docs and deploy-layer refreshes. Upgrade with:</p>
-<pre tabindex="0"><code>composer update waynestate/helmet
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> update waynestate/helmet
 </code></pre>
 <hr />
 <h2 id="0-3-0-2026-11-03">0.3.0 <span class="docs-heading-tail"><span>(2026-11-03)</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-3-0-2026-11-03">#</a></span></h2>
@@ -174,7 +174,7 @@ attribute value, or a script, style, textarea or title element no longer receive
 <ol>
 <li>
 <p>Move the constraint in <code>composer.json</code> from <code>^0.2</code> to <code>^0.3</code>, then update:</p>
-<pre tabindex="0"><code>composer update waynestate/helmet
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> update waynestate/helmet
 </code></pre>
 </li>
 <li>
@@ -195,11 +195,11 @@ Authorization, the header and the bad entry are never logged.</p>
 </li>
 </ol>
 <h3 id="how-to-verify-5">How to <span class="docs-heading-tail"><span>verify</span><a class="docs-heading-link" aria-label="Link to this section" href="#how-to-verify-5">#</a></span></h3>
-<pre tabindex="0"><code>composer ci
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> ci
 </code></pre>
 <p>That runs <code>composer validate --strict</code>, the test suite, Pint, PHPStan, the agent-ready check, <code>composer docs:check</code>
 and <code>composer audit</code>. Then ask the load balancer's question:</p>
-<pre tabindex="0"><code>curl -sI http://localhost/up
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">curl</span> <span class="hl-attribute">-sI</span> http://localhost/up
 </code></pre>
 <p>Expected: <code>200 ok</code>, the baseline headers, and <code>Strict-Transport-Security</code> on a request that was really HTTPS. The
 suite pins the new behavior in <code>tests/Proxy/ClientIpTest.php</code>, <code>tests/Proxy/HttpsDetectorTest.php</code>,
@@ -210,14 +210,14 @@ suite pins the new behavior in <code>tests/Proxy/ClientIpTest.php</code>, <code>
 <p>No breaks: HTML rewrites (CSP nonce meta, environment ribbon) keep the response's view object, so <code>assertInertia()</code>
 and <code>assertViewHas()</code> work in apps that use HELMET, and the rest of the release is fixes, deploy-layer refreshes and
 docs. Upgrade with:</p>
-<pre tabindex="0"><code>composer update waynestate/helmet
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> update waynestate/helmet
 </code></pre>
 <hr />
 <h2 id="0-2-5-2026-10-29">0.2.5 <span class="docs-heading-tail"><span>(2026-10-29)</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-2-5-2026-10-29">#</a></span></h2>
 <p>No breaks: adds the agent-ready site (prompt blocks, Markdown twins, llms.txt) from Squire's kit and
 <code>HELMET_SESSION_SECURE=always</code>, which keeps the session cookie Secure even when HTTPS is not detected, and moves the
 proof page to a private site that needs a Wayne State sign-in. Upgrade with:</p>
-<pre tabindex="0"><code>composer update waynestate/helmet
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> update waynestate/helmet
 </code></pre>
 <hr />
 <h2 id="0-2-4-2026-10-29">0.2.4 <span class="docs-heading-tail"><span>(2026-10-29)</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-2-4-2026-10-29">#</a></span></h2>
@@ -225,14 +225,14 @@ proof page to a private site that needs a Wayne State sign-in. Upgrade with:</p>
 environment has no value; the config reads it through <code>Waynestate\Helmet\Support\Setting</code>, which checks the
 environment first, then Playbook, then gives up. A missing preset is still not an error, and <code>waynestate/playbook</code>
 is suggested, never required. Upgrade with:</p>
-<pre tabindex="0"><code>composer update waynestate/helmet
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> update waynestate/helmet
 </code></pre>
 <hr />
 <h2 id="0-2-3-2026-10-29">0.2.3 <span class="docs-heading-tail"><span>(2026-10-29)</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-2-3-2026-10-29">#</a></span></h2>
 <p>No breaks: a fix. <code>helmet_boot()</code> removed <code>X-Powered-By</code> only after it had already answered the health check path, so
 a GET or HEAD to <code>/up</code> (the default <code>health_path</code>) still sent the header; the removal now runs before the health
 answer and the request-forgery rejection, so both early exits leave the response clean. Upgrade with:</p>
-<pre tabindex="0"><code>composer update waynestate/helmet
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> update waynestate/helmet
 </code></pre>
 <hr />
 <h2 id="0-2-2-2026-10-29">0.2.2 <span class="docs-heading-tail"><span>(2026-10-29)</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-2-2-2026-10-29">#</a></span></h2>
@@ -242,7 +242,7 @@ inbound header is never trusted for the ID. <code>Logging::create()</code> takes
 caller-supplied ID (8 to 64 letters, digits, dots, underscores or dashes; anything else is ignored), and
 <code>helmet_boot()</code> accepts it as <code>log.request_id</code>, which must be a string, and now also returns the ID as <code>request_id</code>.
 Upgrade with:</p>
-<pre tabindex="0"><code>composer update waynestate/helmet
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> update waynestate/helmet
 </code></pre>
 <hr />
 <h2 id="0-2-1-2026-10-29">0.2.1 <span class="docs-heading-tail"><span>(2026-10-29)</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-2-1-2026-10-29">#</a></span></h2>
@@ -259,7 +259,7 @@ alone, and SESAME reads whatever <code>session_name()</code> returns. <code>Sess
 <ol>
 <li>
 <p>Update the package:</p>
-<pre tabindex="0"><code>composer update waynestate/helmet
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> update waynestate/helmet
 </code></pre>
 </li>
 <li>
@@ -270,7 +270,7 @@ alone, and SESAME reads whatever <code>session_name()</code> returns. <code>Sess
 </li>
 </ol>
 <h3 id="how-to-verify-6">How to <span class="docs-heading-tail"><span>verify</span><a class="docs-heading-link" aria-label="Link to this section" href="#how-to-verify-6">#</a></span></h3>
-<pre tabindex="0"><code>curl -sI http://localhost/up
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">curl</span> <span class="hl-attribute">-sI</span> http://localhost/up
 </code></pre>
 <p>Expected: the <code>Set-Cookie</code> name is <code>__Host-WSUSESSID</code> on HTTPS and <code>WSUSESSID</code> on HTTP. Pinned in
 <code>tests/Session/SessionHardeningTest.php</code>.</p>
@@ -300,7 +300,7 @@ it refreshed to the new body length after injection, so a stale length cannot cu
 <ol>
 <li>
 <p>Update the package:</p>
-<pre tabindex="0"><code>composer update waynestate/helmet
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> update waynestate/helmet
 </code></pre>
 </li>
 <li>
@@ -312,10 +312,10 @@ it refreshed to the new body length after injection, so a stale length cannot cu
 </li>
 </ol>
 <h3 id="how-to-verify-7">How to <span class="docs-heading-tail"><span>verify</span><a class="docs-heading-link" aria-label="Link to this section" href="#how-to-verify-7">#</a></span></h3>
-<pre tabindex="0"><code>composer ci
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> ci
 </code></pre>
 <p>Then check the headers:</p>
-<pre tabindex="0"><code>curl -sI http://localhost/up
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">curl</span> <span class="hl-attribute">-sI</span> http://localhost/up
 </code></pre>
 <p>Expected: <code>200 ok</code>, the baseline headers, and the csp-nonce meta tag in the real <code>&lt;head&gt;</code> of an HTML response. The
 suite pins the adapter behavior in <code>tests/Laravel/SecurityHeadersTest.php</code> and the core in
@@ -323,7 +323,7 @@ suite pins the adapter behavior in <code>tests/Laravel/SecurityHeadersTest.php</
 <hr />
 <h2 id="0-1-0-2026-10-27">0.1.0 <span class="docs-heading-tail"><span>(2026-10-27)</span><a class="docs-heading-link" aria-label="Link to this section" href="#0-1-0-2026-10-27">#</a></span></h2>
 <p>First tagged release. There is nothing below it to upgrade from: install with</p>
-<pre tabindex="0"><code>composer require waynestate/helmet
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require waynestate/helmet
 </code></pre>
 <p>and follow the <a href="guides/quick-start.html">Quick start</a>.</p>
 <h2 id="related"><span class="docs-heading-tail"><span>Related</span><a class="docs-heading-link" aria-label="Link to this section" href="#related">#</a></span></h2>

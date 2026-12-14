@@ -8,8 +8,8 @@
 <meta name="description" content="Four more headers round out the baseline: Cross-Origin-Opener-Policy and Permissions-Policy are on by default, Cross-Origin-Resource-Policy and Cross-Origin-Embedder-Policy are opt-in.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=a1ec998db3">
 <link rel="alternate" type="text/markdown" href="cross-origin-isolation.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -51,14 +51,14 @@
 <h2 id="permissions-policy"><span class="docs-heading-tail"><span>Permissions-Policy</span><a class="docs-heading-link" aria-label="Link to this section" href="#permissions-policy">#</a></span></h2>
 <p><code>Permissions-Policy</code> defaults to a deny list: <code>camera</code>, <code>geolocation</code>, <code>microphone</code>, <code>payment</code> and <code>usb</code> are all denied, so an injected script cannot use a feature the page has switched off. Set <code>permissions_policy</code> (raw PHP) or <code>HELMET_PERMISSIONS_POLICY</code> (Laravel) to a feature map to change it: each feature maps to an allowlist of <code>self</code> and https origins, and an empty allowlist denies the feature. An empty map sends no Permissions-Policy header.</p>
 <h2 id="example"><span class="docs-heading-tail"><span>Example</span><a class="docs-heading-link" aria-label="Link to this section" href="#example">#</a></span></h2>
-<pre tabindex="0"><code class="language-php">$helmet = helmet_boot([
-    'preset' =&gt; 'citadel',
-    'coop' =&gt; 'same-origin-allow-popups',
-    'corp' =&gt; 'same-site',
-    'coep' =&gt; 'credentialless',
-    'permissions_policy' =&gt; [
-        'camera' =&gt; ['self'],
-        'geolocation' =&gt; [],
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$helmet</span> = <span class="hl-function">helmet_boot</span>([
+    <span class="hl-string">'preset'</span> =&gt; <span class="hl-string">'citadel'</span>,
+    <span class="hl-string">'coop'</span> =&gt; <span class="hl-string">'same-origin-allow-popups'</span>,
+    <span class="hl-string">'corp'</span> =&gt; <span class="hl-string">'same-site'</span>,
+    <span class="hl-string">'coep'</span> =&gt; <span class="hl-string">'credentialless'</span>,
+    <span class="hl-string">'permissions_policy'</span> =&gt; [
+        <span class="hl-string">'camera'</span> =&gt; [<span class="hl-string">'self'</span>],
+        <span class="hl-string">'geolocation'</span> =&gt; [],
     ],
 ]);
 </code></pre>

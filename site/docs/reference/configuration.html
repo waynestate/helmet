@@ -8,8 +8,8 @@
 <meta name="description" content="Every HELMET_ environment variable the package reads, its meaning, its default, and the file that reads it.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=a1ec998db3">
 <link rel="alternate" type="text/markdown" href="configuration.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -483,10 +483,10 @@
 <!-- /generated -->
 <p>Seven of these variables are also read by the raw PHP path: <code>helmet_metrics_env()</code> in <code>src/functions.php</code> reads <code>HELMET_METRICS_ALLOW</code>, <code>HELMET_METRICS_ENABLED</code>, <code>HELMET_METRICS_REDIS_URL</code>, <code>HELMET_METRICS_SQLITE_PATH</code>, <code>HELMET_METRICS_STORAGE</code>, <code>HELMET_METRICS_TOKEN</code> and <code>HELMET_POLICY_PATH</code> through the same <code>Setting::get()</code> (environment first, then Playbook), so the same values drive <code>helmet_metrics()</code> and <code>helmet_metrics_track()</code> outside Laravel. The table's &quot;Read in&quot; column names the first reader it finds, which is why those rows point at <code>config/helmet.php</code>.</p>
 <h2 id="example-env">Example <span class="docs-heading-tail"><span>.env</span><a class="docs-heading-link" aria-label="Link to this section" href="#example-env">#</a></span></h2>
-<pre tabindex="0"><code>HELMET_PRESET=citadel
-HELMET_CSP_REPORT_URI=https://app.apps.wayne.edu/csp-report
-HELMET_METRICS_ENABLED=true
-HELMET_METRICS_TOKEN=change-me
+<pre tabindex="0"><code class="language-dotenv"><span class="hl-property">HELMET_PRESET</span>=citadel
+<span class="hl-property">HELMET_CSP_REPORT_URI</span>=https://app.apps.wayne.edu/csp-report
+<span class="hl-property">HELMET_METRICS_ENABLED</span>=true
+<span class="hl-property">HELMET_METRICS_TOKEN</span>=change-me
 </code></pre>
 <aside class="docs-callout docs-callout--warning" role="note"><p class="docs-callout__label">Warning</p><p><code>HELMET_METRICS_TOKEN</code> is a secret. Set a different value per environment and never commit it; the scraper sends it as <code>Authorization: Bearer &lt;token&gt;</code> and the package compares it with <code>hash_equals</code>.</p></aside>
 <h2 id="related"><span class="docs-heading-tail"><span>Related</span><a class="docs-heading-link" aria-label="Link to this section" href="#related">#</a></span></h2>

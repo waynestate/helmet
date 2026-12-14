@@ -14,7 +14,7 @@ PHP `^8.3`. `composer.json` declares no `ext-*` extensions, so plain PHP 8.3 or 
 
 ## Install [#](https://helmet.apps.wayne.edu/docs/install.html#install-1)
 
-```
+```sh
 composer require waynestate/helmet
 ```
 
@@ -30,7 +30,7 @@ The example everywhere in these docs uses `'preset' => 'citadel'`, which trusts 
 
 Boot the package as the [Quick start](https://helmet.apps.wayne.edu/docs/guides/quick-start.html) does, then ask the load balancer's question:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 

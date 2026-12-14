@@ -8,8 +8,8 @@
 <meta name="description" content="The same core, mounted in a middleware pipeline, sends the identical headers.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=a1ec998db3">
 <link rel="alternate" type="text/markdown" href="usage-psr15.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -43,24 +43,24 @@
 <p>This page mounts the same HELMET core in a PSR-15 middleware pipeline. Copy the pipeline in <a href="#mount-the-pipeline">Mount the pipeline</a>, then decide which middlewares your app needs and how errors should flow.</p>
 <h2 id="mount-the-pipeline">Mount the <span class="docs-heading-tail"><span>pipeline</span><a class="docs-heading-link" aria-label="Link to this section" href="#mount-the-pipeline">#</a></span></h2>
 <p>The same core, mounted in a middleware pipeline:</p>
-<pre tabindex="0"><code class="language-php">use Nyholm\Psr7\Factory\Psr17Factory;
-use Waynestate\Helmet\Csrf\RequestForgeryGuard;
-use Waynestate\Helmet\Headers\CspReportMiddleware;
-use Waynestate\Helmet\Headers\SecurityHeadersMiddleware;
-use Waynestate\Helmet\Health\HealthCheck;
-use Waynestate\Helmet\Logging\Logging;
-use Waynestate\Helmet\Platform\Presets;
-use Waynestate\Helmet\Proxy\TrustedProxies;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use</span> Nyholm\Psr7\Factory\<span class="hl-type">Psr17Factory</span>;
+<span class="hl-keyword">use</span> Waynestate\Helmet\Csrf\<span class="hl-type">RequestForgeryGuard</span>;
+<span class="hl-keyword">use</span> Waynestate\Helmet\Headers\<span class="hl-type">CspReportMiddleware</span>;
+<span class="hl-keyword">use</span> Waynestate\Helmet\Headers\<span class="hl-type">SecurityHeadersMiddleware</span>;
+<span class="hl-keyword">use</span> Waynestate\Helmet\Health\<span class="hl-type">HealthCheck</span>;
+<span class="hl-keyword">use</span> Waynestate\Helmet\Logging\<span class="hl-type">Logging</span>;
+<span class="hl-keyword">use</span> Waynestate\Helmet\Platform\<span class="hl-type">Presets</span>;
+<span class="hl-keyword">use</span> Waynestate\Helmet\Proxy\<span class="hl-type">TrustedProxies</span>;
 
-$factory = new Psr17Factory();
-$proxies = new TrustedProxies(Presets::proxies('citadel'));
-$logger = Logging::create('app', 'php://stderr');
+<span class="hl-variable">$factory</span> = <span class="hl-keyword">new</span> <span class="hl-type">Psr17Factory</span>();
+<span class="hl-variable">$proxies</span> = <span class="hl-keyword">new</span> <span class="hl-type">TrustedProxies</span>(<span class="hl-type">Presets</span>::<span class="hl-function">proxies</span>(<span class="hl-string">'citadel'</span>));
+<span class="hl-variable">$logger</span> = <span class="hl-type">Logging</span>::<span class="hl-function">create</span>(<span class="hl-string">'app'</span>, <span class="hl-string">'php://stderr'</span>);
 
-$middleware = [
-    new HealthCheck($factory, $factory, '/up'),
-    new CspReportMiddleware($factory, $factory, '/csp-report', $logger),
-    new RequestForgeryGuard($proxies, $factory, $factory, except: ['/api/webhooks/*']),
-    new SecurityHeadersMiddleware($proxies),
+<span class="hl-variable">$middleware</span> = [
+    <span class="hl-keyword">new</span> <span class="hl-type">HealthCheck</span>(<span class="hl-variable">$factory</span>, <span class="hl-variable">$factory</span>, <span class="hl-string">'/up'</span>),
+    <span class="hl-keyword">new</span> <span class="hl-type">CspReportMiddleware</span>(<span class="hl-variable">$factory</span>, <span class="hl-variable">$factory</span>, <span class="hl-string">'/csp-report'</span>, <span class="hl-variable">$logger</span>),
+    <span class="hl-keyword">new</span> <span class="hl-type">RequestForgeryGuard</span>(<span class="hl-variable">$proxies</span>, <span class="hl-variable">$factory</span>, <span class="hl-variable">$factory</span>, <span class="hl-attribute">except</span>: [<span class="hl-string">'/api/webhooks/*'</span>]),
+    <span class="hl-keyword">new</span> <span class="hl-type">SecurityHeadersMiddleware</span>(<span class="hl-variable">$proxies</span>),
 ];
 </code></pre>
 <h2 id="the-middlewares">The <span class="docs-heading-tail"><span>middlewares</span><a class="docs-heading-link" aria-label="Link to this section" href="#the-middlewares">#</a></span></h2>

@@ -8,8 +8,8 @@
 <meta name="description" content="Proof runs against real Wayne State applications are on a private site, proof.apps.wayne.edu/helmet, behind a Wayne State employee sign-in.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=a1ec998db3">
 <link rel="alternate" type="text/markdown" href="proof.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -181,15 +181,15 @@
 <h2 id="tests"><span class="docs-heading-tail"><span>Tests</span><a class="docs-heading-link" aria-label="Link to this section" href="#tests">#</a></span></h2>
 <p>The header contract suite (<code>vendor/bin/phpunit tests/Contract</code>) runs one request through raw PHP, PSR-15, Laravel HTML and Laravel JSON and checks that the security headers agree on every path.</p>
 <p>No PHP on the machine? Fine. Docker runs the suite.</p>
-<div class="docs-tabs" data-tabs="windows|linux"><div class="docs-tabs__panel" data-tab-label="windows"><p class="docs-tabs__label">windows</p><pre tabindex="0"><code class="language-bash">docker run --rm -v &quot;${PWD}:/app&quot; -v stack-composer-cache:/tmp/cache -w /app composer:2 composer install --no-interaction
-docker run --rm -v &quot;${PWD}:/app&quot; -w /app php:8.5-cli vendor/bin/phpunit
-docker run --rm -v &quot;${PWD}:/app&quot; -w /app php:8.4-cli vendor/bin/phpunit
-docker run --rm -v &quot;${PWD}:/app&quot; -w /app php:8.3-cli vendor/bin/phpunit
+<div class="docs-tabs" data-tabs="windows|linux"><div class="docs-tabs__panel" data-tab-label="windows"><p class="docs-tabs__label">windows</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-v</span> stack-composer-cache:/tmp/cache <span class="hl-attribute">-w</span> /app composer:2 composer install <span class="hl-attribute">--no-interaction</span>
+<span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app php:8.5-cli vendor/bin/phpunit
+<span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app php:8.4-cli vendor/bin/phpunit
+<span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">${PWD}</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app php:8.3-cli vendor/bin/phpunit
 </code></pre></div>
-<div class="docs-tabs__panel" data-tab-label="linux"><p class="docs-tabs__label">linux</p><pre tabindex="0"><code class="language-bash">docker run --rm -v &quot;$PWD:/app&quot; -v stack-composer-cache:/tmp/cache -w /app composer:2 composer install --no-interaction
-docker run --rm -v &quot;$PWD:/app&quot; -w /app php:8.5-cli vendor/bin/phpunit
-docker run --rm -v &quot;$PWD:/app&quot; -w /app php:8.4-cli vendor/bin/phpunit
-docker run --rm -v &quot;$PWD:/app&quot; -w /app php:8.3-cli vendor/bin/phpunit
+<div class="docs-tabs__panel" data-tab-label="linux"><p class="docs-tabs__label">linux</p><pre tabindex="0"><code class="language-bash"><span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">$PWD</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-v</span> stack-composer-cache:/tmp/cache <span class="hl-attribute">-w</span> /app composer:2 composer install <span class="hl-attribute">--no-interaction</span>
+<span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">$PWD</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app php:8.5-cli vendor/bin/phpunit
+<span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">$PWD</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app php:8.4-cli vendor/bin/phpunit
+<span class="hl-function">docker</span> run <span class="hl-attribute">--rm -v</span> <span class="hl-string">&quot;</span><span class="hl-variable">$PWD</span><span class="hl-string">:/app&quot;</span> <span class="hl-attribute">-w</span> /app php:8.3-cli vendor/bin/phpunit
 </code></pre></div></div>
 <p>Style and static analysis come from <a rel="noopener" href="https://github.com/waynestate/pinstripe">Pinstripe</a>, the stack's coding standard: <code>phpstan.neon</code> includes <code>vendor/waynestate/pinstripe/phpstan/raw.neon</code>, and <code>pint.json</code> uses the same <code>per</code> preset Pinstripe ships.</p>
 <h2 id="related"><span class="docs-heading-tail"><span>Related</span><a class="docs-heading-link" aria-label="Link to this section" href="#related">#</a></span></h2>

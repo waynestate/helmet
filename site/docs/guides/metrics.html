@@ -8,8 +8,8 @@
 <meta name="description" content="HELMET can expose a Prometheus metrics endpoint with version, PHP support, request and CSP metrics. Off by default, gated by a bearer token or an IP allow list, with a Grafana dashboard to import.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=a1ec998db3">
 <link rel="alternate" type="text/markdown" href="metrics.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -200,15 +200,15 @@ the version gauges keep answering, and <code>helmet_metrics_storage_up</code> dr
 <h2 id="turn-it-on-for-one-site">Turn it on for one <span class="docs-heading-tail"><span>site</span><a class="docs-heading-link" aria-label="Link to this section" href="#turn-it-on-for-one-site">#</a></span></h2>
 <h3 id="laravel"><span class="docs-heading-tail"><span>Laravel</span><a class="docs-heading-link" aria-label="Link to this section" href="#laravel">#</a></span></h3>
 <p>Set the variables, then register the routes you want. Nothing is created until you call the macro:</p>
-<pre tabindex="0"><code class="language-dotenv">HELMET_METRICS_ENABLED=true
-HELMET_METRICS_TOKEN=&lt;a long random string, from your secret store&gt;
-HELMET_METRICS_STORAGE=apcu
-HELMET_POLICY_PATH=/path/to/creed/policy.json
+<pre tabindex="0"><code class="language-dotenv"><span class="hl-property">HELMET_METRICS_ENABLED</span>=true
+<span class="hl-property">HELMET_METRICS_TOKEN</span>=&lt;a long random string, from your secret store&gt;
+<span class="hl-property">HELMET_METRICS_STORAGE</span>=apcu
+<span class="hl-property">HELMET_POLICY_PATH</span>=/path/to/creed/policy.json
 </code></pre>
-<pre tabindex="0"><code class="language-php">// routes/web.php
-Route::helmetMetrics();                             // GET /metrics, throttle:60,1
-Route::helmetMetrics('/metrics', 'throttle:120,1'); // your own throttle
-Route::cspReport();                                 // POST /csp-report, counts violations by directive
+<pre tabindex="0"><code class="language-php"><span class="hl-comment">// routes/web.php</span>
+<span class="hl-type">Route</span>::<span class="hl-function">helmetMetrics</span>();                             <span class="hl-comment">// GET /metrics, throttle:60,1</span>
+<span class="hl-type">Route</span>::<span class="hl-function">helmetMetrics</span>(<span class="hl-string">'/metrics'</span>, <span class="hl-string">'throttle:120,1'</span>); <span class="hl-comment">// your own throttle</span>
+<span class="hl-type">Route</span>::<span class="hl-function">cspReport</span>();                                 <span class="hl-comment">// POST /csp-report, counts violations by directive</span>
 </code></pre>
 <p>With <code>HELMET_METRICS_ENABLED</code> true and <code>HELMET_METRICS_STORAGE</code> set, the provider adds a terminable middleware to the front of the global stack, so it
 times the whole request (including your other middleware) and records after the response has been sent. Without it the
@@ -216,24 +216,24 @@ middleware is not registered at all. The controller reads <code>helmet.metrics</
 client IP through the same trusted-proxy list the headers use.</p>
 <h3 id="raw-php">Raw <span class="docs-heading-tail"><span>PHP</span><a class="docs-heading-link" aria-label="Link to this section" href="#raw-php">#</a></span></h3>
 <p>Put this at the top of the front controller, after the autoloader:</p>
-<pre tabindex="0"><code class="language-php">use function Waynestate\Helmet\helmet_metrics;
-use function Waynestate\Helmet\helmet_metrics_env;
-use function Waynestate\Helmet\helmet_metrics_track;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use function</span> Waynestate\Helmet\<span class="hl-type">helmet_metrics</span>;
+<span class="hl-keyword">use function</span> Waynestate\Helmet\<span class="hl-type">helmet_metrics_env</span>;
+<span class="hl-keyword">use function</span> Waynestate\Helmet\<span class="hl-type">helmet_metrics_track</span>;
 
-$config = helmet_metrics_env();   // reads HELMET_METRICS_* and HELMET_POLICY_PATH
-$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+<span class="hl-variable">$config</span> = <span class="hl-function">helmet_metrics_env</span>();   <span class="hl-comment">// reads HELMET_METRICS_* and HELMET_POLICY_PATH</span>
+<span class="hl-variable">$path</span> = <span class="hl-function">parse_url</span>(<span class="hl-variable">$_SERVER</span>[<span class="hl-string">'REQUEST_URI'</span>] ?? <span class="hl-string">'/'</span>, <span class="hl-constant">PHP_URL_PATH</span>) ?: <span class="hl-string">'/'</span>;
 
-if ($path === '/metrics') {
-    $result = helmet_metrics(['preset' =&gt; 'citadel'] + $config);
-    http_response_code($result['status']);
-    header('Content-Type: ' . $result['content_type']);
-    echo $result['body'];
-    exit;
+<span class="hl-keyword">if</span> (<span class="hl-variable">$path</span> === <span class="hl-string">'/metrics'</span>) {
+    <span class="hl-variable">$result</span> = <span class="hl-function">helmet_metrics</span>([<span class="hl-string">'preset'</span> =&gt; <span class="hl-string">'citadel'</span>] + <span class="hl-variable">$config</span>);
+    <span class="hl-function">http_response_code</span>(<span class="hl-variable">$result</span>[<span class="hl-string">'status'</span>]);
+    <span class="hl-function">header</span>(<span class="hl-string">'Content-Type: '</span> . <span class="hl-variable">$result</span>[<span class="hl-string">'content_type'</span>]);
+    <span class="hl-keyword">echo</span> <span class="hl-variable">$result</span>[<span class="hl-string">'body'</span>];
+    <span class="hl-keyword">exit</span>;
 }
 
-// Name the route group yourself; never pass the raw path.
-$group = str_starts_with($path, '/reports') ? 'reports' : 'page';
-helmet_metrics_track($config)-&gt;route($group);
+<span class="hl-comment">// Name the route group yourself; never pass the raw path.</span>
+<span class="hl-variable">$group</span> = <span class="hl-function">str_starts_with</span>(<span class="hl-variable">$path</span>, <span class="hl-string">'/reports'</span>) ? <span class="hl-string">'reports'</span> : <span class="hl-string">'page'</span>;
+<span class="hl-function">helmet_metrics_track</span>(<span class="hl-variable">$config</span>)-&gt;<span class="hl-function">route</span>(<span class="hl-variable">$group</span>);
 </code></pre>
 <p><code>helmet_metrics_track()</code> starts the clock at <code>REQUEST_TIME_FLOAT</code> and records once at shutdown, so a page that ends
 with <code>exit</code> is still counted, with whatever status code it sent. It does nothing when request metrics are off, so the
@@ -243,7 +243,7 @@ same front controller works with or without a store.</p>
 <a href="csp.html#receiving-the-reports-in-raw-php">Receiving the reports in raw PHP</a>). A handler of your own can still call
 <code>helmet_metrics_requests($config)?-&gt;cspViolation($directive)</code> directly.</p>
 <h3 id="check-it">Check <span class="docs-heading-tail"><span>it</span><a class="docs-heading-link" aria-label="Link to this section" href="#check-it">#</a></span></h3>
-<pre tabindex="0"><code class="language-bash">curl -s -H &quot;Authorization: Bearer $HELMET_METRICS_TOKEN&quot; https://your-app.example.test/metrics | head
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">curl</span> <span class="hl-attribute">-s -H</span> <span class="hl-string">&quot;Authorization: Bearer </span><span class="hl-variable">$HELMET_METRICS_TOKEN</span><span class="hl-string">&quot;</span> https://your-app.example.test/metrics | <span class="hl-function">head</span>
 </code></pre>
 <p>Expect <code>helmet_info</code> first. Without the token you should get <code>403</code>; with metrics off, <code>404</code>.</p>
 <h2 id="graph-it-in-grafana">Graph it in <span class="docs-heading-tail"><span>Grafana</span><a class="docs-heading-link" aria-label="Link to this section" href="#graph-it-in-grafana">#</a></span></h2>
@@ -260,14 +260,14 @@ share of 5xx answers, store health, and CSP violations by directive. Empty until
 <p><code>job</code> and <code>instance</code> variables at the top narrow every panel. The dashboard was checked against a local Prometheus and
 Grafana with three apps on APCu, SQLite and Redis, in light and dark themes.</p>
 <p>A scrape config for one app, with the token kept in a file:</p>
-<pre tabindex="0"><code class="language-yaml">scrape_configs:
-  - job_name: helmet
-    metrics_path: /metrics
-    scheme: https
-    authorization:
-      credentials_file: /etc/prometheus/secrets/helmet-token
-    static_configs:
-      - targets:
+<pre tabindex="0"><code class="language-yaml"><span class="hl-property">scrape_configs</span>:
+  - <span class="hl-property">job_name</span>: helmet
+    <span class="hl-property">metrics_path</span>: /metrics
+    <span class="hl-property">scheme</span>: https
+    <span class="hl-property">authorization</span>:
+      <span class="hl-property">credentials_file</span>: /etc/prometheus/secrets/helmet-token
+    <span class="hl-property">static_configs</span>:
+      - <span class="hl-property">targets</span>:
           - your-app.example.test
 </code></pre>
 <p>Queries worth keeping:</p>

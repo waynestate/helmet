@@ -8,8 +8,8 @@
 <meta name="description" content="SameSite=Lax is a layer, not a wall: the optional request-forgery guard checks state-changing requests before they reach the app.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=a1ec998db3">
 <link rel="alternate" type="text/markdown" href="csrf.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -56,36 +56,36 @@
 <p>A rejected request receives <code>403</code>, <code>Content-Type: text/plain; charset=utf-8</code>, <code>Cache-Control: no-store</code> and the body <code>Forbidden</code>. The answer never echoes request headers.</p>
 <p>When a logger is set, a refused request is also logged as the <code>helmet.request_refused</code> security event. Its context carries <code>event</code> (<code>request_refused</code>), <code>method</code> (upper case), <code>path</code> (no query string), <code>sec_fetch_site</code> (<code>same-origin</code>, <code>same-site</code>, <code>cross-site</code>, <code>none</code>, <code>other</code>, or null when the header is absent), and <code>origin_present</code> (bool). It never carries the Origin value, cookies, Authorization, or any other header value, and a logger that throws never changes the <code>403</code> answer.</p>
 <h2 id="raw-php">Raw <span class="docs-heading-tail"><span>PHP</span><a class="docs-heading-link" aria-label="Link to this section" href="#raw-php">#</a></span></h2>
-<pre tabindex="0"><code class="language-php">$helmet = helmet_boot([
-    'preset' =&gt; 'citadel',
-    'csrf' =&gt; [
-        'enabled' =&gt; true,
-        'allow_same_site' =&gt; false,
-        'trusted_origins' =&gt; ['https://forms.example.edu'],
-        'except' =&gt; ['/api/webhooks/*'],
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$helmet</span> = <span class="hl-function">helmet_boot</span>([
+    <span class="hl-string">'preset'</span> =&gt; <span class="hl-string">'citadel'</span>,
+    <span class="hl-string">'csrf'</span> =&gt; [
+        <span class="hl-string">'enabled'</span> =&gt; <span class="hl-constant">true</span>,
+        <span class="hl-string">'allow_same_site'</span> =&gt; <span class="hl-constant">false</span>,
+        <span class="hl-string">'trusted_origins'</span> =&gt; [<span class="hl-string">'https://forms.example.edu'</span>],
+        <span class="hl-string">'except'</span> =&gt; [<span class="hl-string">'/api/webhooks/*'</span>],
     ],
 ]);
 </code></pre>
 <p><code>helmet_boot()</code> runs the check after the health path and before the security headers. A rejected request stops there.</p>
 <h2 id="psr-15"><span class="docs-heading-tail"><span>PSR-15</span><a class="docs-heading-link" aria-label="Link to this section" href="#psr-15">#</a></span></h2>
-<pre tabindex="0"><code class="language-php">use Waynestate\Helmet\Csrf\RequestForgeryGuard;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use</span> Waynestate\Helmet\Csrf\<span class="hl-type">RequestForgeryGuard</span>;
 
-$guard = new RequestForgeryGuard(
-    $proxies,
-    $factory,
-    $factory,
-    false,
-    ['https://forms.example.edu'],
-    ['/api/webhooks/*'],
+<span class="hl-variable">$guard</span> = <span class="hl-keyword">new</span> <span class="hl-type">RequestForgeryGuard</span>(
+    <span class="hl-variable">$proxies</span>,
+    <span class="hl-variable">$factory</span>,
+    <span class="hl-variable">$factory</span>,
+    <span class="hl-constant">false</span>,
+    [<span class="hl-string">'https://forms.example.edu'</span>],
+    [<span class="hl-string">'/api/webhooks/*'</span>],
 );
 </code></pre>
 <p>The guard needs the PSR-17 response and stream factories only when it rejects a request. A PSR-15 user passes a <code>LoggerInterface</code> as the last constructor argument <code>$logger</code> to log refusals.</p>
 <aside class="docs-callout docs-callout--note" role="note"><p class="docs-callout__label">Note</p><p>The constructor validates its configuration. A trusted origin that is not a valid <code>http</code> or <code>https</code> origin, or an <code>except</code> pattern that is not a non-empty string, throws <code>InvalidArgumentException</code> at construction, so a typo fails loudly instead of letting a forged request through.</p></aside>
 <h2 id="laravel"><span class="docs-heading-tail"><span>Laravel</span><a class="docs-heading-link" aria-label="Link to this section" href="#laravel">#</a></span></h2>
 <p>Set the config or the environment:</p>
-<pre tabindex="0"><code>HELMET_CSRF_ENABLED=true
-HELMET_CSRF_TRUSTED_ORIGINS=https://forms.example.edu
-HELMET_CSRF_EXCEPT=/api/webhooks/*
+<pre tabindex="0"><code class="language-dotenv"><span class="hl-property">HELMET_CSRF_ENABLED</span>=true
+<span class="hl-property">HELMET_CSRF_TRUSTED_ORIGINS</span>=https://forms.example.edu
+<span class="hl-property">HELMET_CSRF_EXCEPT</span>=/api/webhooks/*
 </code></pre>
 <p>The provider registers the <code>RequestForgeryGuard</code> middleware in the <code>web</code> group only when <code>helmet.csrf.enabled</code> is true. It calls the same core rule, so a Laravel app and a raw PHP app with the same settings make the same decision.</p>
 <h2 id="related"><span class="docs-heading-tail"><span>Related</span><a class="docs-heading-link" aria-label="Link to this section" href="#related">#</a></span></h2>

@@ -1864,6 +1864,7 @@ All notable changes to this project are documented in this file.
 
 ### Unreleased [#](https://helmet.apps.wayne.edu/docs/changelog.html#unreleased)
 
+- Docs: code blocks on the docs pages are syntax highlighted at build time by Squire's docs builder (phiki/phiki in require-dev, TextMate grammars), with no JavaScript, in WayneUI's colors at 4.5:1 or better in light and dark; untagged blocks and other languages stay plain. The 33 code blocks that were plainly shell commands, PowerShell, JSON or Markdown but carried no language are now tagged, so they color too; sample output and command synopses stay untagged.
 - Changed: Docs pages link the docs kit's css and js with a content token, so a deploy is seen at once instead of after the cache expires.
 - Docs: the "WSU values" section and `bin/setting-sync.php` are synced from Playbook e2b9cd2: Composer reaches Playbook as a plain git repository with no token, and the section gains the browser path and the CI recipe.
 - Docs: the README carries the stack's parts table, generated from ADVISOR's parts list between `stack-parts` markers, so it matches every other README in the stack. `composer stack-parts` rewrites it (with ADVISOR cloned beside this repo), and the new `stack-parts` CI job installs ADVISOR 1.0.3 (pinned; the pin moves with each ADVISOR release) and fails when the table drifts.
@@ -2507,7 +2508,7 @@ The constructor validates its configuration. A trusted origin that is not a vali
 
 Set the config or the environment:
 
-```
+```dotenv
 HELMET_CSRF_ENABLED=true
 HELMET_CSRF_TRUSTED_ORIGINS=https://forms.example.edu
 HELMET_CSRF_EXCEPT=/api/webhooks/*
@@ -2668,7 +2669,7 @@ Preload is hard to undo: once a browser has preloaded the domain it refuses plai
 
 Ask for a response over HTTPS and look at the header line:
 
-```
+```sh
 curl -sI https://app.example.edu/
 ```
 
@@ -3067,7 +3068,7 @@ Source: https://helmet.apps.wayne.edu/docs/guides/quick-start.html
 This is the raw PHP path, the shortest one. Laravel and PSR-15 mount the same core as middleware; see the [Next steps](https://helmet.apps.wayne.edu/docs/guides/quick-start.html#next-steps) section at the bottom.
 
 1. **Add the package.**
-   ```
+   ```sh
    composer require waynestate/helmet
    ```
    Expected: Composer adds `waynestate/helmet` to `composer.json` and installs it with its dependencies.
@@ -3081,7 +3082,7 @@ This is the raw PHP path, the shortest one. Laravel and PSR-15 mount the same co
    ```
    Expected: `helmet_boot()` sends the headers, strips `X-Powered-By`, and answers `/up` with `200 ok` before your code runs. It returns the nonce, the logger and the request ID.
 3. **Ask the load balancer's question.**
-   ```
+   ```sh
    curl -sI http://localhost/up
    ```
    Expected: `200 ok`, with the baseline headers on the response and no `X-Powered-By`.
@@ -4162,7 +4163,7 @@ HELMET is the Wayne State app stack's baseline runtime: one small framework-free
 
 ### Install [#](https://helmet.apps.wayne.edu/docs/#install)
 
-```
+```sh
 composer require waynestate/helmet
 ```
 
@@ -4198,7 +4199,7 @@ PHP `^8.3`. `composer.json` declares no `ext-*` extensions, so plain PHP 8.3 or 
 
 ### Install [#](https://helmet.apps.wayne.edu/docs/install.html#install-1)
 
-```
+```sh
 composer require waynestate/helmet
 ```
 
@@ -4214,7 +4215,7 @@ The example everywhere in these docs uses `'preset' => 'citadel'`, which trusts 
 
 Boot the package as the [Quick start](https://helmet.apps.wayne.edu/docs/guides/quick-start.html) does, then ask the load balancer's question:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -4963,7 +4964,7 @@ Seven of these variables are also read by the raw PHP path: `helmet_metrics_env(
 
 ### Example .env [#](https://helmet.apps.wayne.edu/docs/reference/configuration.html#example-env)
 
-```
+```dotenv
 HELMET_PRESET=citadel
 HELMET_CSP_REPORT_URI=https://app.apps.wayne.edu/csp-report
 HELMET_METRICS_ENABLED=true
@@ -5120,7 +5121,7 @@ Fix: use a platform preset (for example `citadel`, which trusts the Docker bridg
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -5134,7 +5135,7 @@ Fix: correct the value in the environment (or in the Playbook values if Laravel 
 
 Check:
 
-```
+```sh
 composer ci
 ```
 
@@ -5148,7 +5149,7 @@ Fix: leave `HELMET_SCOPE` at its default `global`, or set it to `global` again, 
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/a-page-that-does-not-exist
 ```
 
@@ -5164,7 +5165,7 @@ Fix: none needed; it is the expected behavior of the rename, and the `__Host-` p
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -5178,7 +5179,7 @@ Fix: boot with the `citadel` preset, so HELMET trusts the proxy's `X-Forwarded-P
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -5204,7 +5205,7 @@ Fix: correct the token the message names, or drop it.
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -5218,7 +5219,7 @@ Fix: keep the nonce, move the styles into files, or give the inline styles a non
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -5236,7 +5237,7 @@ echo helmet_csp_nonce_meta($helmet['nonce']);
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -5447,7 +5448,7 @@ Nothing is deprecated in 1.0.0.
 #### Steps [#](https://helmet.apps.wayne.edu/docs/upgrading.html#steps)
 
 1. Move the constraint in `composer.json` from `^0.4` to `^1.0`, then update:
-   ```
+   ```sh
    composer require waynestate/helmet:^1.0
    ```
 2. Read your `csp` option or `HELMET_CSP` value: every quoted source must be one CSP accepts (see Breaking).
@@ -5463,7 +5464,7 @@ Boot the app once on a test host. It starts, and `curl -sI` on a page shows the 
 
 No breaks: an ADVISOR module (`helmet_headers` and `helmet_php_support`, read-only), opt-in request metrics (`HELMET_METRICS_STORAGE`), PHP end-of-support and stack-info metrics, `extra.http` on web request log records, and fixes to the metrics and policy file readers. This is a pre-1.0 minor: apps that pin `^0.3` stay on 0.3.x until they move their constraint to `^0.4`. Upgrade with:
 
-```
+```sh
 composer require waynestate/helmet:^0.4
 ```
 
@@ -5473,7 +5474,7 @@ composer require waynestate/helmet:^0.4
 
 No breaks: a boot warning for a broad trusted-proxy list (`helmet.broad_trusted_proxy`), `helmet_csp_nonce_swap()` and `GenericErrorResponse::clientError()`, and the rest of the release is docs and deploy-layer refreshes. Upgrade with:
 
-```
+```sh
 composer update waynestate/helmet
 ```
 
@@ -5499,7 +5500,7 @@ None listed in the changelog for this release.
 #### Steps [#](https://helmet.apps.wayne.edu/docs/upgrading.html#steps-1)
 
 1. Move the constraint in `composer.json` from `^0.2` to `^0.3`, then update:
-   ```
+   ```sh
    composer update waynestate/helmet
    ```
 2. Check your environment for an explicitly empty `HELMET_PROXIES=`. If you want the preset's proxies, unset the variable entirely; if you want to trust nobody, keep it empty.
@@ -5508,13 +5509,13 @@ None listed in the changelog for this release.
 
 #### How to verify [#](https://helmet.apps.wayne.edu/docs/upgrading.html#how-to-verify-5)
 
-```
+```sh
 composer ci
 ```
 
 That runs `composer validate --strict`, the test suite, Pint, PHPStan, the agent-ready check, `composer docs:check` and `composer audit`. Then ask the load balancer's question:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -5526,7 +5527,7 @@ Expected: `200 ok`, the baseline headers, and `Strict-Transport-Security` on a r
 
 No breaks: HTML rewrites (CSP nonce meta, environment ribbon) keep the response's view object, so `assertInertia()` and `assertViewHas()` work in apps that use HELMET, and the rest of the release is fixes, deploy-layer refreshes and docs. Upgrade with:
 
-```
+```sh
 composer update waynestate/helmet
 ```
 
@@ -5536,7 +5537,7 @@ composer update waynestate/helmet
 
 No breaks: adds the agent-ready site (prompt blocks, Markdown twins, llms.txt) from Squire's kit and `HELMET_SESSION_SECURE=always`, which keeps the session cookie Secure even when HTTPS is not detected, and moves the proof page to a private site that needs a Wayne State sign-in. Upgrade with:
 
-```
+```sh
 composer update waynestate/helmet
 ```
 
@@ -5546,7 +5547,7 @@ composer update waynestate/helmet
 
 No breaks: `HELMET_PRESET` (Laravel) now also comes from the private `waynestate/playbook` package when the environment has no value; the config reads it through `Waynestate\Helmet\Support\Setting`, which checks the environment first, then Playbook, then gives up. A missing preset is still not an error, and `waynestate/playbook` is suggested, never required. Upgrade with:
 
-```
+```sh
 composer update waynestate/helmet
 ```
 
@@ -5556,7 +5557,7 @@ composer update waynestate/helmet
 
 No breaks: a fix. `helmet_boot()` removed `X-Powered-By` only after it had already answered the health check path, so a GET or HEAD to `/up` (the default `health_path`) still sent the header; the removal now runs before the health answer and the request-forgery rejection, so both early exits leave the response clean. Upgrade with:
 
-```
+```sh
 composer update waynestate/helmet
 ```
 
@@ -5566,7 +5567,7 @@ composer update waynestate/helmet
 
 No breaks: every JSON log record now carries a request ID in `extra.request_id`, 16 lowercase hex characters generated by HELMET (`Logging::requestId()`), stamped by a processor pushed before the redaction processor. An inbound header is never trusted for the ID. `Logging::create()` takes an optional fourth argument for a caller-supplied ID (8 to 64 letters, digits, dots, underscores or dashes; anything else is ignored), and `helmet_boot()` accepts it as `log.request_id`, which must be a string, and now also returns the ID as `request_id`. Upgrade with:
 
-```
+```sh
 composer update waynestate/helmet
 ```
 
@@ -5585,7 +5586,7 @@ None listed in the changelog for this release.
 #### Steps [#](https://helmet.apps.wayne.edu/docs/upgrading.html#steps-2)
 
 1. Update the package:
-   ```
+   ```sh
    composer update waynestate/helmet
    ```
 2. If your app chose its own session cookie name, nothing changes for it.
@@ -5593,7 +5594,7 @@ None listed in the changelog for this release.
 
 #### How to verify [#](https://helmet.apps.wayne.edu/docs/upgrading.html#how-to-verify-6)
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -5617,7 +5618,7 @@ None listed in the changelog for this release.
 #### Steps [#](https://helmet.apps.wayne.edu/docs/upgrading.html#steps-3)
 
 1. Update the package:
-   ```
+   ```sh
    composer update waynestate/helmet
    ```
 2. Check `HELMET_PRESET` for typos; the only names are `citadel` and `docker`.
@@ -5625,13 +5626,13 @@ None listed in the changelog for this release.
 
 #### How to verify [#](https://helmet.apps.wayne.edu/docs/upgrading.html#how-to-verify-7)
 
-```
+```sh
 composer ci
 ```
 
 Then check the headers:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -5643,7 +5644,7 @@ Expected: `200 ok`, the baseline headers, and the csp-nonce meta tag in the real
 
 First tagged release. There is nothing below it to upgrade from: install with
 
-```
+```sh
 composer require waynestate/helmet
 ```
 

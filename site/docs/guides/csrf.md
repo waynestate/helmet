@@ -73,7 +73,7 @@ The constructor validates its configuration. A trusted origin that is not a vali
 
 Set the config or the environment:
 
-```
+```dotenv
 HELMET_CSRF_ENABLED=true
 HELMET_CSRF_TRUSTED_ORIGINS=https://forms.example.edu
 HELMET_CSRF_EXCEPT=/api/webhooks/*

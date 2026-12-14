@@ -27,7 +27,7 @@ HELMET is the Wayne State app stack's baseline runtime: one small framework-free
 
 ## Install [#](https://helmet.apps.wayne.edu/docs/#install)
 
-```
+```sh
 composer require waynestate/helmet
 ```
 

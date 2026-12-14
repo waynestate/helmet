@@ -8,8 +8,8 @@
 <meta name="description" content="Install the ADVISOR module so a coding agent can ask HELMET which headers it sends and why, and how long the app&#039;s PHP floor stays supported, with the two read-only tools helmet_headers and helmet_php_support.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=a1ec998db3">
 <link rel="alternate" type="text/markdown" href="advisor.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -48,12 +48,12 @@ from HELMET's own code. Next, see <a href="headers.html">The headers</a> for the
 <h2 id="install-advisor">Install <span class="docs-heading-tail"><span>ADVISOR</span><a class="docs-heading-link" aria-label="Link to this section" href="#install-advisor">#</a></span></h2>
 <p>In the app, install ADVISOR as a dev dependency:</p>
 <!-- docs-test: skip needs a real project -->
-<pre tabindex="0"><code class="language-bash">composer require --dev waynestate/advisor
+<pre tabindex="0"><code class="language-bash"><span class="hl-function">composer</span> require <span class="hl-attribute">--dev</span> waynestate/advisor
 </code></pre>
 <p>Then add one line to the app's <code>modules.json</code> (or point <code>ADVISOR_MODULES_FILE</code> at a file that holds it):</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;modules&quot;: [
-        &quot;Waynestate\\Helmet\\Advisor\\HelmetModule&quot;
+    <span class="hl-property">&quot;modules&quot;</span>: [
+        <span class="hl-string">&quot;Waynestate</span><span class="hl-constant">\\</span><span class="hl-string">Helmet</span><span class="hl-constant">\\</span><span class="hl-string">Advisor</span><span class="hl-constant">\\</span><span class="hl-string">HelmetModule&quot;</span>
     ]
 }
 </code></pre>
@@ -80,9 +80,9 @@ them; it never reads their values.</li>
 </ul>
 <p>One directive, as it comes back:</p>
 <pre tabindex="0"><code class="language-json">{
-    &quot;directive&quot;: &quot;base-uri&quot;,
-    &quot;sources&quot;: [&quot;'self'&quot;],
-    &quot;reason&quot;: &quot;Stops an injected &lt;base&gt; tag from re-pointing every relative URL on the page; default-src does not cover it.&quot;
+    <span class="hl-property">&quot;directive&quot;</span>: <span class="hl-string">&quot;base-uri&quot;</span>,
+    <span class="hl-property">&quot;sources&quot;</span>: [<span class="hl-string">&quot;'self'&quot;</span>],
+    <span class="hl-property">&quot;reason&quot;</span>: <span class="hl-string">&quot;Stops an injected &lt;base&gt; tag from re-pointing every relative URL on the page; default-src does not cover it.&quot;</span>
 }
 </code></pre>
 <p>The reasons live in <code>src/Headers/HeaderReasons.php</code>, next to the policy they explain, and a test fails when a header or

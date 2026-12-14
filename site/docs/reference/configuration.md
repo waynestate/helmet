@@ -120,7 +120,7 @@ Seven of these variables are also read by the raw PHP path: `helmet_metrics_env(
 
 ## Example .env [#](https://helmet.apps.wayne.edu/docs/reference/configuration.html#example-env)
 
-```
+```dotenv
 HELMET_PRESET=citadel
 HELMET_CSP_REPORT_URI=https://app.apps.wayne.edu/csp-report
 HELMET_METRICS_ENABLED=true

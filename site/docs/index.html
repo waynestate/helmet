@@ -8,8 +8,8 @@
 <meta name="description" content="HELMET is the Wayne State app stack&#039;s baseline runtime: security headers, a hardened session, an honest proxy check, /up and structured logs.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../docs/theme/helmet.css?v=892cc07f0d">
+<link rel="stylesheet" href="../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../docs/theme/helmet.css?v=a1ec998db3">
 <link rel="alternate" type="text/markdown" href="index.md">
 <script src="../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -65,13 +65,13 @@ the headers HELMET sends and why, and how long the app's PHP floor stays support
 every <code>HELMET_</code> variable the package reads.</li>
 </ul>
 <h2 id="install"><span class="docs-heading-tail"><span>Install</span><a class="docs-heading-link" aria-label="Link to this section" href="#install">#</a></span></h2>
-<pre tabindex="0"><code>composer require waynestate/helmet
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">composer</span> require waynestate/helmet
 </code></pre>
 <p>Then boot it once at the top of the front controller, before anything is echoed:</p>
-<pre tabindex="0"><code class="language-php">use function Waynestate\Helmet\helmet_boot;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use function</span> Waynestate\Helmet\<span class="hl-type">helmet_boot</span>;
 
-$helmet = helmet_boot([
-    'preset' =&gt; 'citadel',
+<span class="hl-variable">$helmet</span> = <span class="hl-function">helmet_boot</span>([
+    <span class="hl-string">'preset'</span> =&gt; <span class="hl-string">'citadel'</span>,
 ]);
 </code></pre>
 <p><code>helmet_boot()</code> sends the headers, strips <code>X-Powered-By</code>, and answers <code>/up</code> with <code>200 ok</code> before your code runs.

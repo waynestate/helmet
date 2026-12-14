@@ -38,7 +38,7 @@ Fix: use a platform preset (for example `citadel`, which trusts the Docker bridg
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -52,7 +52,7 @@ Fix: correct the value in the environment (or in the Playbook values if Laravel 
 
 Check:
 
-```
+```sh
 composer ci
 ```
 
@@ -66,7 +66,7 @@ Fix: leave `HELMET_SCOPE` at its default `global`, or set it to `global` again, 
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/a-page-that-does-not-exist
 ```
 
@@ -82,7 +82,7 @@ Fix: none needed; it is the expected behavior of the rename, and the `__Host-` p
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -96,7 +96,7 @@ Fix: boot with the `citadel` preset, so HELMET trusts the proxy's `X-Forwarded-P
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -122,7 +122,7 @@ Fix: correct the token the message names, or drop it.
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -136,7 +136,7 @@ Fix: keep the nonce, move the styles into files, or give the inline styles a non
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 
@@ -154,7 +154,7 @@ echo helmet_csp_nonce_meta($helmet['nonce']);
 
 Check:
 
-```
+```sh
 curl -sI http://localhost/up
 ```
 

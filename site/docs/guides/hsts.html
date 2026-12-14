@@ -8,8 +8,8 @@
 <meta name="description" content="The default HSTS is max-age=31536000 with includeSubDomains, sent on HTTPS responses only, and it rolls out in stages.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=a1ec998db3">
 <link rel="alternate" type="text/markdown" href="hsts.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -47,10 +47,10 @@
 <p>Roll it out in stages: start with a short <code>max-age</code>, raise it once nothing breaks, and keep <code>includeSubDomains</code> only when every subdomain serves HTTPS.</p>
 <h2 id="raw-php">Raw <span class="docs-heading-tail"><span>PHP</span><a class="docs-heading-link" aria-label="Link to this section" href="#raw-php">#</a></span></h2>
 <p>Set <code>hsts_max_age</code> (seconds) and <code>hsts_include_subdomains</code> (raw PHP):</p>
-<pre tabindex="0"><code class="language-php">$helmet = helmet_boot([
-    'preset' =&gt; 'citadel',
-    'hsts_max_age' =&gt; 600,
-    'hsts_include_subdomains' =&gt; false,
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$helmet</span> = <span class="hl-function">helmet_boot</span>([
+    <span class="hl-string">'preset'</span> =&gt; <span class="hl-string">'citadel'</span>,
+    <span class="hl-string">'hsts_max_age'</span> =&gt; <span class="hl-constant">600</span>,
+    <span class="hl-string">'hsts_include_subdomains'</span> =&gt; <span class="hl-constant">false</span>,
 ]);
 </code></pre>
 <h2 id="middleware-and-laravel">Middleware and <span class="docs-heading-tail"><span>Laravel</span><a class="docs-heading-link" aria-label="Link to this section" href="#middleware-and-laravel">#</a></span></h2>
@@ -90,7 +90,7 @@
 <aside class="docs-callout docs-callout--warning" role="note"><p class="docs-callout__label">Warning</p><p>Preload is hard to undo: once a browser has preloaded the domain it refuses plain-HTTP connections until the entry is removed.</p></aside>
 <h2 id="check-the-header">Check the <span class="docs-heading-tail"><span>header</span><a class="docs-heading-link" aria-label="Link to this section" href="#check-the-header">#</a></span></h2>
 <p>Ask for a response over HTTPS and look at the header line:</p>
-<pre tabindex="0"><code>curl -sI https://app.example.edu/
+<pre tabindex="0"><code class="language-sh"><span class="hl-function">curl</span> <span class="hl-attribute">-sI</span> https://app.example.edu/
 </code></pre>
 <p>Expected: <code>Strict-Transport-Security: max-age=31536000; includeSubDomains</code> by default, or the value you configured. The same request over plain HTTP carries no HSTS header.</p>
 <h2 id="related"><span class="docs-heading-tail"><span>Related</span><a class="docs-heading-link" aria-label="Link to this section" href="#related">#</a></span></h2>

@@ -8,8 +8,8 @@
 <meta name="description" content="The &quot;send me traffic?&quot; answer on its own path, apart from the &quot;am I alive?&quot; answer on /up, for Citadel, OpenShift, Coolify and Docker.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=a1ec998db3">
 <link rel="alternate" type="text/markdown" href="readiness.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -43,7 +43,7 @@
 <p>Two questions, two paths. <strong>Liveness</strong> (<code>/up</code>) asks &quot;is the process running?&quot; and a failure means &quot;restart me&quot;. <strong>Readiness</strong> (<code>/ready</code>) asks &quot;should this instance get traffic right now?&quot; and a failure means &quot;skip me for a while&quot;. Mix them up and a database blip restarts every healthy instance at once, which turns a short outage into a long one.</p>
 <p>HELMET answers both. <code>/up</code> stays what it always was: <code>200</code>, <code>ok</code>, no checks, no config read. <code>/ready</code> is new and off until you turn it on.</p>
 <h2 id="what-ready-answers">What <code>/ready</code> <span class="docs-heading-tail"><span>answers</span><a class="docs-heading-link" aria-label="Link to this section" href="#what-ready-answers">#</a></span></h2>
-<pre tabindex="0"><code class="language-json">{&quot;status&quot;:&quot;ready&quot;,&quot;checks&quot;:{&quot;headers&quot;:{&quot;status&quot;:&quot;pass&quot;,&quot;csp&quot;:&quot;enforce&quot;,&quot;style_src_attr&quot;:&quot;inline&quot;},&quot;trusted_proxies&quot;:{&quot;status&quot;:&quot;pass&quot;,&quot;count&quot;:1,&quot;broad&quot;:0},&quot;debug_output&quot;:{&quot;status&quot;:&quot;pass&quot;},&quot;database&quot;:{&quot;status&quot;:&quot;pass&quot;}}}
+<pre tabindex="0"><code class="language-json">{<span class="hl-property">&quot;status&quot;</span>:<span class="hl-string">&quot;ready&quot;</span>,<span class="hl-property">&quot;checks&quot;</span>:{<span class="hl-property">&quot;headers&quot;</span>:{<span class="hl-property">&quot;status&quot;</span>:<span class="hl-string">&quot;pass&quot;</span>,<span class="hl-property">&quot;csp&quot;</span>:<span class="hl-string">&quot;enforce&quot;</span>,<span class="hl-property">&quot;style_src_attr&quot;</span>:<span class="hl-string">&quot;inline&quot;</span>},<span class="hl-property">&quot;trusted_proxies&quot;</span>:{<span class="hl-property">&quot;status&quot;</span>:<span class="hl-string">&quot;pass&quot;</span>,<span class="hl-property">&quot;count&quot;</span>:<span class="hl-constant">1</span>,<span class="hl-property">&quot;broad&quot;</span>:<span class="hl-constant">0</span>},<span class="hl-property">&quot;debug_output&quot;</span>:{<span class="hl-property">&quot;status&quot;</span>:<span class="hl-string">&quot;pass&quot;</span>},<span class="hl-property">&quot;database&quot;</span>:{<span class="hl-property">&quot;status&quot;</span>:<span class="hl-string">&quot;pass&quot;</span>}}}
 </code></pre>
 <ul>
 <li><code>200</code> and <code>&quot;ready&quot;</code> while no check failed; <code>503</code> and <code>&quot;not ready&quot;</code> once one did. A <code>warn</code> never fails the probe.</li>
@@ -89,21 +89,21 @@ The probe is as public as the app. The body names checks and statuses, never an 
 <p>Give every dependency check a short timeout (two seconds is plenty). A probe that hangs is a probe that fails, and it holds a worker while it does.</p>
 <h2 id="turn-it-on">Turn it <span class="docs-heading-tail"><span>on</span><a class="docs-heading-link" aria-label="Link to this section" href="#turn-it-on">#</a></span></h2>
 <h3 id="raw-php">Raw <span class="docs-heading-tail"><span>PHP</span><a class="docs-heading-link" aria-label="Link to this section" href="#raw-php">#</a></span></h3>
-<pre tabindex="0"><code class="language-php">use function Waynestate\Helmet\helmet_boot;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use function</span> Waynestate\Helmet\<span class="hl-type">helmet_boot</span>;
 
-$helmet = helmet_boot([
-    'preset' =&gt; 'citadel',
-    'readiness' =&gt; [
-        'enabled' =&gt; true,                       // default false
-        'path' =&gt; '/ready',                      // the default; must differ from health_path
-        'checks' =&gt; [
-            'database' =&gt; static function (): bool {
-                $pdo = new PDO(getenv('DB_DSN'), getenv('DB_USER') ?: null, getenv('DB_PASSWORD') ?: null, [
-                    PDO::ATTR_TIMEOUT =&gt; 2,
-                    PDO::ATTR_ERRMODE =&gt; PDO::ERRMODE_EXCEPTION,
+<span class="hl-variable">$helmet</span> = <span class="hl-function">helmet_boot</span>([
+    <span class="hl-string">'preset'</span> =&gt; <span class="hl-string">'citadel'</span>,
+    <span class="hl-string">'readiness'</span> =&gt; [
+        <span class="hl-string">'enabled'</span> =&gt; <span class="hl-constant">true</span>,                       <span class="hl-comment">// default false</span>
+        <span class="hl-string">'path'</span> =&gt; <span class="hl-string">'/ready'</span>,                      <span class="hl-comment">// the default; must differ from health_path</span>
+        <span class="hl-string">'checks'</span> =&gt; [
+            <span class="hl-string">'database'</span> =&gt; <span class="hl-keyword">static function</span> (): <span class="hl-keyword">bool</span> {
+                <span class="hl-variable">$pdo</span> = <span class="hl-keyword">new</span> <span class="hl-type">PDO</span>(<span class="hl-function">getenv</span>(<span class="hl-string">'DB_DSN'</span>), <span class="hl-function">getenv</span>(<span class="hl-string">'DB_USER'</span>) ?: <span class="hl-constant">null</span>, <span class="hl-function">getenv</span>(<span class="hl-string">'DB_PASSWORD'</span>) ?: <span class="hl-constant">null</span>, [
+                    <span class="hl-type">PDO</span>::<span class="hl-constant">ATTR_TIMEOUT</span> =&gt; <span class="hl-constant">2</span>,
+                    <span class="hl-type">PDO</span>::<span class="hl-constant">ATTR_ERRMODE</span> =&gt; <span class="hl-type">PDO</span>::<span class="hl-constant">ERRMODE_EXCEPTION</span>,
                 ]);
 
-                return $pdo-&gt;query('SELECT 1') !== false;
+                <span class="hl-keyword">return</span> <span class="hl-variable">$pdo</span>-&gt;<span class="hl-function">query</span>(<span class="hl-string">'</span><span class="hl-keyword">SELECT</span> <span class="hl-constant">1</span><span class="hl-string">'</span>) !== <span class="hl-constant">false</span>;
             },
         ],
     ],
@@ -111,49 +111,49 @@ $helmet = helmet_boot([
 </code></pre>
 <p><code>helmet_boot()</code> validates the <code>readiness</code> option on every request, so a typo (a relative path, a check name with a space, a name that clashes with <code>headers</code>) throws on the first page view, not only when the probe arrives. The answer goes out after the security headers and before the session starts, and <code>helmet_boot()</code> stops there.</p>
 <p>No front controller? Answer from a small public file instead:</p>
-<pre tabindex="0"><code class="language-php">&lt;?php // public/ready.php
-use Waynestate\Helmet\Health\Readiness;
-use function Waynestate\Helmet\helmet_ready;
+<pre tabindex="0"><code class="language-php">&lt;?<span class="hl-constant">php</span> <span class="hl-comment">// public/ready.php</span>
+<span class="hl-keyword">use</span> Waynestate\Helmet\Health\<span class="hl-type">Readiness</span>;
+<span class="hl-keyword">use function</span> Waynestate\Helmet\<span class="hl-type">helmet_ready</span>;
 
-require __DIR__ . '/../vendor/autoload.php';
+<span class="hl-keyword">require</span> <span class="hl-constant">__DIR__</span> . <span class="hl-string">'/../vendor/autoload.php'</span>;
 
-helmet_ready((new Readiness())-&gt;withCheck('database', static fn (): bool =&gt; db_ping()));
+<span class="hl-function">helmet_ready</span>((<span class="hl-keyword">new</span> <span class="hl-type">Readiness</span>())-&gt;<span class="hl-function">withCheck</span>(<span class="hl-string">'database'</span>, <span class="hl-keyword">static fn</span> (): <span class="hl-keyword">bool</span> =&gt; <span class="hl-function">db_ping</span>()));
 </code></pre>
 <h3 id="psr-15"><span class="docs-heading-tail"><span>PSR-15</span><a class="docs-heading-link" aria-label="Link to this section" href="#psr-15">#</a></span></h3>
-<pre tabindex="0"><code class="language-php">use Waynestate\Helmet\Health\Readiness;
-use Waynestate\Helmet\Health\ReadinessCheck;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">use</span> Waynestate\Helmet\Health\<span class="hl-type">Readiness</span>;
+<span class="hl-keyword">use</span> Waynestate\Helmet\Health\<span class="hl-type">ReadinessCheck</span>;
 
-$readiness = (new Readiness($logger))
-    -&gt;withTrustedProxies($proxies)
-    -&gt;withCheck('database', static fn (): bool =&gt; db_ping());
+<span class="hl-variable">$readiness</span> = (<span class="hl-keyword">new</span> <span class="hl-type">Readiness</span>(<span class="hl-variable">$logger</span>))
+    -&gt;<span class="hl-function">withTrustedProxies</span>(<span class="hl-variable">$proxies</span>)
+    -&gt;<span class="hl-function">withCheck</span>(<span class="hl-string">'database'</span>, <span class="hl-keyword">static fn</span> (): <span class="hl-keyword">bool</span> =&gt; <span class="hl-function">db_ping</span>());
 
-$app-&gt;add(new ReadinessCheck($responseFactory, $streamFactory, $readiness, '/ready'));
+<span class="hl-variable">$app</span>-&gt;<span class="hl-function">add</span>(<span class="hl-keyword">new</span> <span class="hl-type">ReadinessCheck</span>(<span class="hl-variable">$responseFactory</span>, <span class="hl-variable">$streamFactory</span>, <span class="hl-variable">$readiness</span>, <span class="hl-string">'/ready'</span>));
 </code></pre>
 <p><code>Readiness::standard($proxies, $buildHeaders)</code> adds all three HELMET checks when you have the header set's builder at hand.</p>
 <h3 id="laravel"><span class="docs-heading-tail"><span>Laravel</span><a class="docs-heading-link" aria-label="Link to this section" href="#laravel">#</a></span></h3>
-<pre tabindex="0"><code class="language-php">// bootstrap/app.php
--&gt;withRouting(
-    web: __DIR__.'/../routes/web.php',
-    health: '/up',
-    then: function () {
-        Route::helmetReady('/ready', [
-            'database' =&gt; \App\Health\DatabaseReady::class,
+<pre tabindex="0"><code class="language-php"><span class="hl-comment">// bootstrap/app.php</span>
+-&gt;<span class="hl-function">withRouting</span>(
+    <span class="hl-attribute">web</span>: <span class="hl-constant">__DIR__</span>.<span class="hl-string">'/../routes/web.php'</span>,
+    <span class="hl-attribute">health</span>: <span class="hl-string">'/up'</span>,
+    <span class="hl-attribute">then</span>: <span class="hl-keyword">function</span> () {
+        <span class="hl-type">Route</span>::<span class="hl-function">helmetReady</span>(<span class="hl-string">'/ready'</span>, [
+            <span class="hl-string">'database'</span> =&gt; \App\Health\<span class="hl-type">DatabaseReady</span>::<span class="hl-keyword">class</span>,
         ]);
     },
 )
 </code></pre>
 <p>Each check is an invokable class, resolved from the container and called with no arguments, so <code>php artisan route:cache</code> keeps working:</p>
-<pre tabindex="0"><code class="language-php">namespace App\Health;
+<pre tabindex="0"><code class="language-php"><span class="hl-keyword">namespace</span> <span class="hl-type">App\Health</span>;
 
-use Illuminate\Support\Facades\DB;
+<span class="hl-keyword">use</span> Illuminate\Support\Facades\<span class="hl-type">DB</span>;
 
-final class DatabaseReady
+<span class="hl-keyword">final class</span> <span class="hl-type">DatabaseReady</span>
 {
-    public function __invoke(): bool
+    <span class="hl-keyword">public function</span> <span class="hl-function">__invoke</span>(): <span class="hl-keyword">bool</span>
     {
-        DB::select('select 1');
+        <span class="hl-type">DB</span>::<span class="hl-function">select</span>(<span class="hl-string">'select 1'</span>);
 
-        return true;
+        <span class="hl-keyword">return</span> <span class="hl-constant">true</span>;
     }
 }
 </code></pre>
@@ -162,26 +162,26 @@ final class DatabaseReady
 <h3 id="citadel"><span class="docs-heading-tail"><span>Citadel</span><a class="docs-heading-link" aria-label="Link to this section" href="#citadel">#</a></span></h3>
 <p>Citadel apps keep answering <code>/up</code>, as they do today, for anything that restarts or replaces the app. When a monitor or balancer in front of the app asks &quot;send me traffic?&quot;, and the app has a dependency worth checking, give that check <code>/ready</code>. An app with nothing to check keeps <code>/up</code> everywhere and leaves readiness off.</p>
 <h3 id="openshift-and-kubernetes">OpenShift and <span class="docs-heading-tail"><span>Kubernetes</span><a class="docs-heading-link" aria-label="Link to this section" href="#openshift-and-kubernetes">#</a></span></h3>
-<pre tabindex="0"><code class="language-yaml">livenessProbe:
-  httpGet: { path: /up, port: 8080 }
-  periodSeconds: 10
-  failureThreshold: 3
-readinessProbe:
-  httpGet: { path: /ready, port: 8080 }
-  periodSeconds: 5
-  timeoutSeconds: 3
-  failureThreshold: 2
-startupProbe:
-  httpGet: { path: /up, port: 8080 }
-  failureThreshold: 30
-  periodSeconds: 2
+<pre tabindex="0"><code class="language-yaml"><span class="hl-property">livenessProbe</span>:
+  <span class="hl-property">httpGet</span>: { <span class="hl-property">path</span>: /up, <span class="hl-property">port</span>: <span class="hl-constant">8080</span> }
+  <span class="hl-property">periodSeconds</span>: <span class="hl-constant">10</span>
+  <span class="hl-property">failureThreshold</span>: <span class="hl-constant">3</span>
+<span class="hl-property">readinessProbe</span>:
+  <span class="hl-property">httpGet</span>: { <span class="hl-property">path</span>: /ready, <span class="hl-property">port</span>: <span class="hl-constant">8080</span> }
+  <span class="hl-property">periodSeconds</span>: <span class="hl-constant">5</span>
+  <span class="hl-property">timeoutSeconds</span>: <span class="hl-constant">3</span>
+  <span class="hl-property">failureThreshold</span>: <span class="hl-constant">2</span>
+<span class="hl-property">startupProbe</span>:
+  <span class="hl-property">httpGet</span>: { <span class="hl-property">path</span>: /up, <span class="hl-property">port</span>: <span class="hl-constant">8080</span> }
+  <span class="hl-property">failureThreshold</span>: <span class="hl-constant">30</span>
+  <span class="hl-property">periodSeconds</span>: <span class="hl-constant">2</span>
 </code></pre>
 <p>Never point <code>livenessProbe</code> at <code>/ready</code>: a database restart would then restart every pod.</p>
 <h3 id="coolify"><span class="docs-heading-tail"><span>Coolify</span><a class="docs-heading-link" aria-label="Link to this section" href="#coolify">#</a></span></h3>
 <p>Coolify has one health check per service, and a failing one keeps the new deploy from taking traffic. Point it at <code>/ready</code> (path <code>/ready</code>, expected status <code>200</code>) when you want a deploy held back until its database answers; keep <code>/up</code> when you would rather it went live and degraded.</p>
 <h3 id="docker"><span class="docs-heading-tail"><span>Docker</span><a class="docs-heading-link" aria-label="Link to this section" href="#docker">#</a></span></h3>
 <p>A Dockerfile <code>HEALTHCHECK</code> decides whether the container counts as healthy, and some orchestrators restart unhealthy containers, so it is a liveness check: keep it on <code>/up</code>.</p>
-<pre tabindex="0"><code class="language-dockerfile">HEALTHCHECK --interval=30s --timeout=3s CMD curl -fsS http://127.0.0.1:8080/up || exit 1
+<pre tabindex="0"><code class="language-dockerfile"><span class="hl-keyword">HEALTHCHECK</span> --interval=30s --timeout=3s CMD curl -fsS http://127.0.0.1:8080/up || exit 1
 </code></pre>
 <h2 id="reading-a-503">Reading a <span class="docs-heading-tail"><span>503</span><a class="docs-heading-link" aria-label="Link to this section" href="#reading-a-503">#</a></span></h2>
 <p>The body says which check failed; the log says why. Search the app log for <code>helmet.readiness_check_failed</code> and the <code>check</code> field. A <code>headers</code> failure means the header config does not build (the same error would break every page), and in Laravel it can also mean <code>SecurityHeaders</code> is not in the middleware stack.</p>

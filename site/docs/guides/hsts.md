@@ -52,7 +52,7 @@ Preload is hard to undo: once a browser has preloaded the domain it refuses plai
 
 Ask for a response over HTTPS and look at the header line:
 
-```
+```sh
 curl -sI https://app.example.edu/
 ```
 

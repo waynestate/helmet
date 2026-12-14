@@ -11,7 +11,7 @@ generator: Squire agent-ready
 This is the raw PHP path, the shortest one. Laravel and PSR-15 mount the same core as middleware; see the [Next steps](https://helmet.apps.wayne.edu/docs/guides/quick-start.html#next-steps) section at the bottom.
 
 1. **Add the package.**
-   ```
+   ```sh
    composer require waynestate/helmet
    ```
    Expected: Composer adds `waynestate/helmet` to `composer.json` and installs it with its dependencies.
@@ -25,7 +25,7 @@ This is the raw PHP path, the shortest one. Laravel and PSR-15 mount the same co
    ```
    Expected: `helmet_boot()` sends the headers, strips `X-Powered-By`, and answers `/up` with `200 ok` before your code runs. It returns the nonce, the logger and the request ID.
 3. **Ask the load balancer's question.**
-   ```
+   ```sh
    curl -sI http://localhost/up
    ```
    Expected: `200 ok`, with the baseline headers on the response and no `X-Powered-By`.

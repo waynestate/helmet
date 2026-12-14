@@ -8,8 +8,8 @@
 <meta name="description" content="A preset names a platform&#039;s trusted-proxy list, so an app does not hard-code an address that belongs to the platform, not the app.">
 <meta name="docs-version" content="1.6.0">
 <link rel="stylesheet" href="../../assets/wayne-ui/wayne-ui.css">
-<link rel="stylesheet" href="../../assets/docs.css?v=306b9bd0c8">
-<link rel="stylesheet" href="../../docs/theme/helmet.css?v=892cc07f0d">
+<link rel="stylesheet" href="../../assets/docs.css?v=7f0555a35d">
+<link rel="stylesheet" href="../../docs/theme/helmet.css?v=a1ec998db3">
 <link rel="alternate" type="text/markdown" href="platform-presets.md">
 <script src="../../assets/docs.js?v=2ea441f80f" defer></script>
 </head>
@@ -64,14 +64,14 @@
 <p><code>citadel</code> is the WSU container platform: the app container talks to the HA-Proxy front through the Docker bridge gateway <code>172.18.0.1</code>, the only address allowed to set <code>X-Forwarded-Proto</code>. <code>docker</code> is a plain Docker deployment with no front proxy in front of the app container: nothing is trusted, and HTTPS is detected from the direct connection only.</p>
 <h2 id="passing-a-preset">Passing a <span class="docs-heading-tail"><span>preset</span><a class="docs-heading-link" aria-label="Link to this section" href="#passing-a-preset">#</a></span></h2>
 <p>Raw PHP passes the preset name:</p>
-<pre tabindex="0"><code class="language-php">$helmet = helmet_boot([
-    'preset' =&gt; 'citadel',
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$helmet</span> = <span class="hl-function">helmet_boot</span>([
+    <span class="hl-string">'preset'</span> =&gt; <span class="hl-string">'citadel'</span>,
 ]);
 </code></pre>
 <p>Laravel reads it from <code>HELMET_PRESET</code> (Playbook supplies it when the environment has none); an explicit <code>HELMET_PROXIES</code> always wins over the preset.</p>
 <p>Off the WSU platform, skip the preset and pass your own list of the addresses your front proxy connects from:</p>
-<pre tabindex="0"><code class="language-php">$helmet = helmet_boot([
-    'trusted_proxies' =&gt; ['203.0.113.10'],
+<pre tabindex="0"><code class="language-php"><span class="hl-variable">$helmet</span> = <span class="hl-function">helmet_boot</span>([
+    <span class="hl-string">'trusted_proxies'</span> =&gt; [<span class="hl-string">'203.0.113.10'</span>],
 ]);
 </code></pre>
 <p>An unknown preset name throws at boot, so a typo fails loudly instead of silently trusting nothing.</p>
