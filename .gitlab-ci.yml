@@ -86,14 +86,14 @@ variables:
 # These two jobs are HELMET's own, not Preflight components, so they name the proxy themselves.
 wayneui-copies:
   extends: .composer-cache
-  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/composer:2.11.3@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f
+  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/composer:2.11.4@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e
   script:
     - composer install --working-dir=deploy --no-interaction --no-progress --prefer-dist
     - deploy/vendor/bin/proctor check --path=.
 
 composer-ci:
   extends: .composer-cache
-  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/composer:2.11.3@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f
+  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/composer:2.11.4@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e
   script:
     - composer install --no-interaction --no-progress --prefer-dist
     - composer ci
@@ -127,7 +127,7 @@ browser-headers-json:
   needs: [vue-fixture-build]
   rules:
     - if: '$PREFLIGHT_TIER == "full"'
-  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/composer:2.11.3@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f
+  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/composer:2.11.4@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e
   script:
     - composer install --no-interaction --no-progress --prefer-dist
     - mkdir -p build
@@ -161,7 +161,7 @@ browser-headers:
 # ADVISOR release.
 stack-parts:
   extends: .composer-cache
-  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/composer:2.11.3@sha256:7300b1d7254fa3d1db0d6b30f006f7898fc768f28db6720607cb66e59566032f
+  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/composer:2.11.4@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e
   script:
     - rm -rf ../advisor
     - composer create-project waynestate/advisor ../advisor 1.0.3 --no-dev --no-scripts --no-interaction --no-progress --prefer-dist
