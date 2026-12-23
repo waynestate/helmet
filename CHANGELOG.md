@@ -22,6 +22,8 @@ All notable changes to this project are documented in this file.
 
 - Docs: "Run it locally" drops `parity init --from-squire` (the Squire kit left in 0.12.0 and `deploy/parity.json` is committed) and runs `parity check`, `parity up`, `parity test`, `parity down`.
 
+- Changed: The Composer package no longer carries `site/` and `deploy/`, the project's website and its server files. Nothing in the library reads them.
+
 ## 1.6.0 (2026-12-03)
 
 ### Added
